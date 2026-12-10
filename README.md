@@ -245,7 +245,7 @@ You can find some ideas of what you can do to improve this template by taking a 
 
 ---
 ## Bu repoya özel ayarlar (Eren)
-- LLM: ücretsiz Gemini API (`GEMINI_API_KEY` secret). Model `GEMINI_MODEL` repo değişkeniyle seçilir (varsayılan `gemini-2.5-flash`).
-- Araştırma: Gemini'nin Google Search grounding özelliği (`GEMINI_GROUNDING`, varsayılan `true`); başarısız olursa düz LLM'e düşer.
+- LLM: ücretsiz Gemini API (`GEMINI_API_KEY` secret). Tahmin modeli `gemini-3.5-flash`, ayrıştırıcı `gemini-3.5-flash-lite` (repo değişkenleri `GEMINI_MODEL`, `GEMINI_PARSER_MODEL` ile değiştirilebilir).
+- Araştırma: `ASKNEWS_API_KEY` (veya `ASKNEWS_CLIENT_ID`+`ASKNEWS_SECRET`) varsa AskNews; yoksa canlı arama olmadan modelin kendi bilgisi. Ücretsiz katmanda Google Search grounding kotası 0 olduğu için kapalı (`GEMINI_GROUNDING=false`).
 - Turnuvadaki zamanlanmış çalıştırma, `BOT_ENABLED=true` repo değişkeni ayarlanana kadar kapalı (katılım formu doldurulmadan tahmin gönderilmez).
 - Metaculus Cup çalıştırması kapalı (botlar ödül alamıyor).

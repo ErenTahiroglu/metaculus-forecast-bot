@@ -192,6 +192,10 @@ class FallTemplateBot2026(ForecastBot):
             {question.resolution_criteria}
 
             {question.fine_print}
+
+            Today is {datetime.now().strftime("%Y-%m-%d")}. If you have no live search access, your knowledge may be out of date:
+            say clearly what you do not know about recent developments and focus on base rates and stable background facts.
+            Never present remembered information as recent news.
             """
         )
         return prompt
@@ -717,18 +721,20 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     # Free-tier Gemini setup (no paid APIs). Models are set via repository
     # variables (GEMINI_MODEL, GEMINI_PARSER_MODEL) so they can change without code edits.
-    _model = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
-    _parser = (os.getenv("GEMINI_PARSER_MODEL") or _model).strip()
+    _model = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash").strip()
+    _parser = (os.getenv("GEMINI_PARSER_MODEL") or "gemini-3.5-flash-lite").strip()
     gemini_model = "gemini/" + _model
     parser_model = "gemini/" + _parser
-    use_grounding = (os.getenv("GEMINI_GROUNDING") or "true").lower() == "true"
+    use_grounding = (os.getenv("GEMINI_GROUNDING") or "false").lower() == "true"  # free tier: grounding quota is 0
+    has_asknews = bool(os.getenv("ASKNEWS_API_KEY") or (os.getenv("ASKNEWS_CLIENT_ID") and os.getenv("ASKNEWS_SECRET")))
     default_llm = GeneralLlm(model=gemini_model, temperature=0.3, timeout=180, allowed_tries=4)
-    researcher_llm = (
-        GeneralLlm(model=gemini_model, temperature=0, timeout=180, allowed_tries=2,
-                   tools=[{"googleSearch": {}}])
-        if use_grounding
-        else default_llm
-    )
+    if has_asknews:
+        researcher_llm = "asknews/news-summaries"  # free for registered Metaculus bot makers
+    elif use_grounding:
+        researcher_llm = GeneralLlm(model=gemini_model, temperature=0, timeout=180, allowed_tries=2,
+                                    tools=[{"googleSearch": {}}])
+    else:
+        researcher_llm = default_llm  # no live search: background knowledge only
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
         predictions_per_research_report=int(os.getenv("PREDICTIONS_PER_REPORT") or "3"),
