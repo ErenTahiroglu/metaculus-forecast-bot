@@ -721,13 +721,13 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     # Free-tier Gemini setup (no paid APIs). Models are set via repository
     # variables (GEMINI_MODEL, GEMINI_PARSER_MODEL) so they can change without code edits.
-    _model = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash").strip()
-    _parser = (os.getenv("GEMINI_PARSER_MODEL") or "gemini-3.5-flash-lite").strip()
+    _model = (os.getenv("GEMINI_MODEL") or "gemma-4-31b-it").strip()  # free tier: Flash is capped at 20 req/day, Gemma is not
+    _parser = (os.getenv("GEMINI_PARSER_MODEL") or "gemma-4-31b-it").strip()
     gemini_model = "gemini/" + _model
     parser_model = "gemini/" + _parser
     use_grounding = (os.getenv("GEMINI_GROUNDING") or "false").lower() == "true"  # free tier: grounding quota is 0
     has_asknews = bool(os.getenv("ASKNEWS_API_KEY") or (os.getenv("ASKNEWS_CLIENT_ID") and os.getenv("ASKNEWS_SECRET")))
-    default_llm = GeneralLlm(model=gemini_model, temperature=0.3, timeout=180, allowed_tries=4)
+    default_llm = GeneralLlm(model=gemini_model, temperature=0.3, timeout=240, allowed_tries=6)
     if has_asknews:
         researcher_llm = "asknews/news-summaries"  # free for registered Metaculus bot makers
     elif use_grounding:
@@ -745,9 +745,9 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": default_llm,
-            "summarizer": GeneralLlm(model=parser_model, temperature=0, timeout=120, allowed_tries=4),
+            "summarizer": GeneralLlm(model=parser_model, temperature=0, timeout=180, allowed_tries=6),
             "researcher": researcher_llm,
-            "parser": GeneralLlm(model=parser_model, temperature=0, timeout=120, allowed_tries=4),
+            "parser": GeneralLlm(model=parser_model, temperature=0, timeout=180, allowed_tries=6),
         },
     )
 
