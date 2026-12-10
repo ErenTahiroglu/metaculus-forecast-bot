@@ -732,7 +732,7 @@ if __name__ == "__main__":
     gemini_model = "gemini/" + _model
     parser_model = "gemini/" + _parser
     use_grounding = (os.getenv("GEMINI_GROUNDING") or "false").lower() == "true"  # free tier: grounding quota is 0
-    has_asknews = bool(os.getenv("ASKNEWS_API_KEY") or (os.getenv("ASKNEWS_CLIENT_ID") and os.getenv("ASKNEWS_SECRET")))
+    has_asknews = (os.getenv("ASKNEWS_ENABLED") or "false").lower() == "true" and bool(os.getenv("ASKNEWS_API_KEY") or (os.getenv("ASKNEWS_CLIENT_ID") and os.getenv("ASKNEWS_SECRET")))  # off until free bot-maker access is confirmed: paid wallet otherwise
     default_llm = GeneralLlm(model=gemini_model, temperature=0.3, timeout=240, allowed_tries=6)
     if has_asknews:
         researcher_llm = "asknews/news-summaries"  # free for registered Metaculus bot makers
