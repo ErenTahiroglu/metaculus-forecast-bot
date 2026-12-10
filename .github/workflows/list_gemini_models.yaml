@@ -1,0 +1,27 @@
+name: List Gemini models (diagnostic)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  list_models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List models available to this API key (key is never printed)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl -s -H "x-goog-api-key: $GEMINI_API_KEY" \
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" \
+          | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps(d.get('error'),indent=1)) if 'error' in d else [print(m['name'], '|', ','.join(m.get('supportedGenerationMethods',[]))) for m in d.get('models',[]) if 'generateContent' in m.get('supportedGenerationMethods',[])]"
+      - name: Tiny free-tier test call
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          M="${GEMINI_MODEL:-gemini-2.5-flash}"
+          echo "Testing model: $M"
+          curl -s -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+            "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent" \
+            -d '{"contents":[{"parts":[{"text":"Reply with the single word: ok"}]}]}' \
+          | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps(d.get('error') or d['candidates'][0]['content'],indent=1))"
