@@ -14,14 +14,17 @@ jobs:
           curl -s -H "x-goog-api-key: $GEMINI_API_KEY" \
             "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" \
           | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps(d.get('error'),indent=1)) if 'error' in d else [print(m['name'], '|', ','.join(m.get('supportedGenerationMethods',[]))) for m in d.get('models',[]) if 'generateContent' in m.get('supportedGenerationMethods',[])]"
-      - name: Tiny free-tier test call
+      - name: Free-tier test calls (plain + Google Search grounding)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
-          M="${GEMINI_MODEL:-gemini-2.5-flash}"
-          echo "Testing model: $M"
-          curl -s -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
-            "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent" \
-            -d '{"contents":[{"parts":[{"text":"Reply with the single word: ok"}]}]}' \
-          | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps(d.get('error') or d['candidates'][0]['content'],indent=1))"
+          for M in gemini-3.8-flash gemini-3.7-flash gemini-3.5-flash gemini-3.5-flash-lite gemini-flash-latest gemini-flash-lite-latest gemini-4-hydrogen gemini-4-neon gemini-3.1-pro-preview; do
+            for G in plain grounded; do
+              if [ "$G" = grounded ]; then T=',"tools":[{"google_search":{}}]'; else T=''; fi
+              R=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+                "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent" \
+                -d "{\"contents\":[{\"parts\":[{\"text\":\"What is today's date? Answer in one short line.\"}]}]$T}")
+              echo "$R" | python3 -c "import sys,json; d=json.load(sys.stdin); e=d.get('error'); print('$M', '$G', ('ERR '+str(e.get('code'))+' '+e.get('message','')[:150]) if e else ('OK: '+d['candidates'][0]['content']['parts'][0].get('text','')[:80].replace(chr(10),' ')))"
+              sleep 2
+            done
+          done
