@@ -1,0 +1,28 @@
+name: Quota probe (diagnostic)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe free-tier daily quota per model (key never printed)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for M in gemma-4-31b-it gemma-4-26b-a4b-it gemini-3.5-flash-lite; do
+            OK=0; FIRST_ERR=""
+            for i in $(seq 1 30); do
+              R=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+                "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent" \
+                -d '{"contents":[{"parts":[{"text":"Give a probability between 0 and 100 that it rains in Paris tomorrow. Reply only: Probability: NN%"}]}]}')
+              if echo "$R" | grep -q '"candidates"'; then OK=$((OK+1)); else
+                E=$(echo "$R" | python3 -c "import sys,json,re; d=json.load(sys.stdin); m=d.get('error',{}).get('message',''); print(d.get('error',{}).get('code'), re.sub(r'\s+',' ',m)[:220])")
+                [ -z "$FIRST_ERR" ] && FIRST_ERR="call $i: $E"
+                echo "$E" | grep -q "per day" && break
+              fi
+              sleep 4
+            done
+            echo "RESULT $M ok=$OK firsterr=[$FIRST_ERR]"
+          done
