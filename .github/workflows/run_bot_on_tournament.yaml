@@ -14,8 +14,9 @@ concurrency:
 # Daily job to run the simple forecast bot
 jobs:
   forecast_job:
-    # Scheduled runs are off until the participation form is filled: set repo variable BOT_ENABLED=true
-    if: vars.BOT_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
+    # Participation form submitted on 2026-12-10: scheduled runs enabled.
+    # To pause: set repo variable BOT_PAUSED=true
+    if: vars.BOT_PAUSED != 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
     steps: # sets up the steps that will be run in order
       # setup repository with all necessary dependencies - keep as is

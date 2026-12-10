@@ -149,9 +149,15 @@ class FallTemplateBot2026(ForecastBot):
                 or researcher == "asknews/deep-research/medium-depth"
                 or researcher == "asknews/deep-research/high-depth"
             ):
-                research = await AskNewsSearcher().call_preconfigured_version(
-                    researcher, prompt
-                )
+                try:
+                    research = await AskNewsSearcher().call_preconfigured_version(
+                        researcher, prompt
+                    )
+                except Exception as e:  # AskNews quota/auth problem -> plain LLM research
+                    logger.warning(f"AskNews research failed ({e}); falling back to plain LLM research")
+                    research = await self.get_llm("default", "llm").invoke(
+                        self._get_research_prompt(question, self.get_llm("default", "llm"))
+                    )
             elif researcher.startswith("smart-searcher"):
                 model_name = researcher.removeprefix("smart-searcher/")
                 searcher = SmartSearcher(

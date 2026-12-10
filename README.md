@@ -247,5 +247,6 @@ You can find some ideas of what you can do to improve this template by taking a 
 ## Bu repoya özel ayarlar (Eren)
 - LLM: ücretsiz Gemini API (`GEMINI_API_KEY` secret). Tahmin ve ayrıştırma modeli `gemma-4-31b-it` (ücretsiz katmanda Gemini Flash günde 20 istekle sınırlı; Gemma'da 25 denemede günlük sınıra takılmadık) (repo değişkenleri `GEMINI_MODEL`, `GEMINI_PARSER_MODEL` ile değiştirilebilir).
 - Araştırma: `ASKNEWS_API_KEY` (veya `ASKNEWS_CLIENT_ID`+`ASKNEWS_SECRET`) varsa AskNews; yoksa canlı arama olmadan modelin kendi bilgisi. Ücretsiz katmanda Google Search grounding kotası 0 olduğu için kapalı (`GEMINI_GROUNDING=false`).
-- Turnuvadaki zamanlanmış çalıştırma, `BOT_ENABLED=true` repo değişkeni ayarlanana kadar kapalı (katılım formu doldurulmadan tahmin gönderilmez).
+- Katılım formu 10 Aralık 2026'da gönderildi; turnuva çalıştırması açık (her 20 dk). Durdurmak için `BOT_PAUSED=true` repo değişkeni.
+- AskNews hata verirse bot o soruda düz LLM araştırmasına düşer.
 - Metaculus Cup çalıştırması kapalı (botlar ödül alamıyor).
