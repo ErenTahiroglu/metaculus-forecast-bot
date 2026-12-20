@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 def estimate_tokens(prompt) -> int:
     text = prompt if isinstance(prompt, str) else str(prompt)
-    return int(len(text) / 3.2) + 300  # conservative: under-counting causes 429s
+    return int(len(text) / 2.8) + 400  # conservative: under-counting causes 429s
 
 
 class SlidingTokenBudget:
@@ -60,15 +60,30 @@ def install(tokens_per_minute: int | None = None) -> None:
     global _installed
     if _installed:
         return
-    cap = tokens_per_minute or int(os.getenv("GEMINI_TPM") or "13000")
+    cap = tokens_per_minute or int(os.getenv("GEMINI_TPM") or "11000")
     original = GeneralLlm.invoke
 
     async def limited_invoke(self, prompt, *args, **kwargs):
         model = str(getattr(self, "model", ""))
-        if model.startswith("gemini/"):
-            budget = _budgets.setdefault(model, SlidingTokenBudget(cap))  # quota is per model
+        if not model.startswith("gemini/"):
+            return await original(self, prompt, *args, **kwargs)
+        # Gemini models are created with allowed_tries=1, so every attempt,
+        # including retries, goes through the token budget here.
+        budget = _budgets.setdefault(model, SlidingTokenBudget(cap))  # quota is per model
+        attempts = int(os.getenv("GEMINI_ATTEMPTS") or "5")
+        for attempt in range(1, attempts + 1):
             await budget.acquire(estimate_tokens(prompt))
-        return await original(self, prompt, *args, **kwargs)
+            try:
+                return await original(self, prompt, *args, **kwargs)
+            except Exception as e:
+                text = f"{type(e).__name__} {e}"
+                rate_limited = "429" in text or "RateLimit" in text or "RESOURCE_EXHAUSTED" in text
+                overloaded = "503" in text or "ServiceUnavailable" in text or "overloaded" in text.lower()
+                if attempt == attempts or not (rate_limited or overloaded):
+                    raise
+                wait = 65 if rate_limited else 20 * attempt
+                logger.warning(f"{model} attempt {attempt} failed ({'quota' if rate_limited else 'overloaded'}); retrying in {wait}s")
+                await asyncio.sleep(wait)
 
     GeneralLlm.invoke = limited_invoke
     _installed = True
