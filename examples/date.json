@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "question_id": 41237,
+  "post_id": 47048,
+  "type": "date",
+  "percentiles": {"10": "2027-01-20", "20": "2027-02-05", "40": "2027-03-01", "60": "2027-03-25", "80": "2027-05-01", "90": "2027-06-10"},
+  "model": "assistant name and model",
+  "rationale": "At least 200 characters ..."
+}

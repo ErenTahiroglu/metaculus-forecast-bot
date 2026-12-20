@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "question_id": 41236,
+  "post_id": 47047,
+  "type": "numeric",
+  "percentiles": {"10": 182, "20": 188, "40": 195, "60": 201, "80": 210, "90": 218},
+  "model": "assistant name and model",
+  "rationale": "At least 200 characters ..."
+}

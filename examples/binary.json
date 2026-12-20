@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "question_id": 41234,
+  "post_id": 47045,
+  "type": "binary",
+  "probability": 0.27,
+  "model": "assistant name and model",
+  "rationale": "At least 200 characters: what the resolution source currently shows (with dates), the base rate, the main reasons for and against, and how they produce the final probability."
+}

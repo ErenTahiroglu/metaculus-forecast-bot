@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "question_id": 41235,
+  "post_id": 47046,
+  "type": "multiple_choice",
+  "probabilities": {"Option text exactly as in the queue": 0.55, "Second option": 0.30, "Third option": 0.15},
+  "model": "assistant name and model",
+  "rationale": "At least 200 characters ..."
+}
