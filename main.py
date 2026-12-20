@@ -17,6 +17,7 @@ from bot_helpers import (
 
 silence_noisy_dependencies()
 
+from source_reader import extract_urls, fetch_page_text
 from forecasting_tools import (
     AskNewsSearcher,
     BinaryQuestion,
@@ -128,6 +129,43 @@ class FallTemplateBot2026(ForecastBot):
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
     _structure_output_validation_samples = 1
 
+    # Optional second and third model families for the forecast step. With an
+    # OPENROUTER_API_KEY (free account, no card: 50 free-model requests a day),
+    # the predictions for each question rotate through Gemma and these models,
+    # and the template aggregates them (median for binary). Any failure, such as
+    # the daily free quota running out, falls back to the default model.
+    _forecast_calls = 0
+    _extra_forecasters: list[GeneralLlm] | None = None
+
+    def _get_extra_forecasters(self) -> list[GeneralLlm]:
+        if self._extra_forecasters is None:
+            models = []
+            if os.getenv("OPENROUTER_API_KEY"):
+                names = os.getenv("OPENROUTER_FORECAST_MODELS") or (
+                    "nvidia/nemotron-3-ultra-550b-a55b:free,z-ai/glm-5.3:free"
+                )
+                for name in [n.strip() for n in names.split(",") if n.strip()]:
+                    models.append(GeneralLlm(model="openrouter/" + name, temperature=0.3, timeout=300, allowed_tries=2))
+            type(self)._extra_forecasters = models
+        return self._extra_forecasters
+
+    async def _forecast_invoke(self, prompt: str) -> str:
+        default = self.get_llm("default", "llm")
+        extras = self._get_extra_forecasters()
+        slot = type(self)._forecast_calls % (len(extras) + 1)
+        type(self)._forecast_calls += 1
+        if slot == 0:
+            return await default.invoke(prompt)
+        llm = extras[slot - 1]
+        try:
+            text = await llm.invoke(prompt)
+            if text and text.strip():
+                return f"[model: {llm.model}]\n{text}"
+            raise ValueError("empty response")
+        except Exception as e:
+            logger.warning(f"Extra forecaster {llm.model} failed ({type(e).__name__}: {e}); using {default.model}")
+            return await default.invoke(prompt)
+
     ##################################### RESEARCH #####################################
 
     async def run_research(self, question: MetaculusQuestion) -> str:
@@ -174,8 +212,55 @@ class FallTemplateBot2026(ForecastBot):
                 research = ""
             else:
                 research = await self.get_llm("researcher", "llm").invoke(prompt)
+            sources = await self._read_resolution_sources(question)
+            if sources:
+                research = f"{research}\n\n{sources}"
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
+
+    async def _read_resolution_sources(self, question: MetaculusQuestion) -> str:
+        """Read the page(s) named in the resolution criteria and extract the facts that decide the question."""
+        if (os.getenv("READ_RESOLUTION_SOURCES") or "true").lower() != "true":
+            return ""
+        urls = extract_urls(
+            question.resolution_criteria, question.fine_print, question.background_info, limit=2
+        )
+        notes = []
+        for url in urls:
+            page = await fetch_page_text(url)
+            if not page:
+                continue
+            prompt = clean_indents(
+                f"""
+                You read the official source named by a forecasting question and report only what it says.
+
+                Question: {question.question_text}
+                Resolution criteria: {question.resolution_criteria}
+                {question.fine_print}
+
+                Source URL: {url}
+                Today is {datetime.now().strftime("%Y-%m-%d")}.
+                Page text (start and end of the page; the middle may be cut):
+                <<<
+                {page}
+                >>>
+
+                Report, in at most 8 short bullet points:
+                - the most recent values, counts, dates or statuses on this page that bear on the resolution, each with the date or period it refers to;
+                - whether the page already shows the question's threshold or outcome being met;
+                - if the page does not contain the needed data, say exactly that.
+                Quote numbers exactly as written. Do not guess, forecast or add outside knowledge.
+                """
+            )
+            try:
+                summary = await self.get_llm("default", "llm").invoke(prompt)
+            except Exception as e:
+                logger.warning(f"Reading resolution source {url} failed ({e})")
+                continue
+            notes.append(f"Source: {url}\n{summary.strip()}")
+        if not notes:
+            return ""
+        return "Resolution source readings (the page that decides this question):\n" + "\n\n".join(notes)
 
     @staticmethod
     def _get_research_prompt(
@@ -253,7 +338,7 @@ class FallTemplateBot2026(ForecastBot):
         question: BinaryQuestion,
         prompt: str,
     ) -> ReasonedPrediction[float]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._forecast_invoke(prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         parsing_instructions = clean_indents(
             f"""
@@ -268,7 +353,7 @@ class FallTemplateBot2026(ForecastBot):
             num_validation_samples=self._structure_output_validation_samples,
             additional_instructions=parsing_instructions,
         )
-        decimal_pred = max(0.01, min(0.99, binary_prediction.prediction_in_decimal))
+        decimal_pred = max(0.03, min(0.97, binary_prediction.prediction_in_decimal))  # log score: a wrong 99% costs far more than a right 97% gains
 
         logger.info(
             f"Forecasted URL {question.page_url} with prediction: {decimal_pred}."
@@ -335,7 +420,7 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._forecast_invoke(prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         predicted_option_list: PredictedOptionList = await structure_output(
             text_to_structure=reasoning,
@@ -345,12 +430,24 @@ class FallTemplateBot2026(ForecastBot):
             additional_instructions=parsing_instructions,
         )
 
+        predicted_option_list = self._floor_options(predicted_option_list, floor=0.01)
         logger.info(
             f"Forecasted URL {question.page_url} with prediction: {predicted_option_list}."
         )
         return ReasonedPrediction(
             prediction_value=predicted_option_list, reasoning=reasoning
         )
+
+    @staticmethod
+    def _floor_options(options: PredictedOptionList, floor: float = 0.01) -> PredictedOptionList:
+        """Give every option at least `floor` and renormalize, so a surprise outcome never scores near -inf."""
+        probs = [max(o.probability, floor) for o in options.predicted_options]
+        total = sum(probs)
+        if total <= 0:
+            return options
+        for o, p in zip(options.predicted_options, probs):
+            o.probability = p / total
+        return options
 
     ##################################### NUMERIC QUESTIONS #####################################
 
@@ -418,7 +515,7 @@ class FallTemplateBot2026(ForecastBot):
         question: NumericQuestion,
         prompt: str,
     ) -> ReasonedPrediction[NumericDistribution]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._forecast_invoke(prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         parsing_instructions = clean_indents(
             f"""
@@ -514,7 +611,7 @@ class FallTemplateBot2026(ForecastBot):
         question: DateQuestion,
         prompt: str,
     ) -> ReasonedPrediction[NumericDistribution]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._forecast_invoke(prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         parsing_instructions = clean_indents(
             f"""
