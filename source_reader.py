@@ -20,7 +20,7 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-URL_RE = re.compile(r"https?://[^\s<>\"'\)\]\}]+")
+URL_RE = re.compile(r"https?://(?:[^\s<>\"'\(\)\[\]\{\}]|\([^\s<>\"'\(\)]*\))+")
 SKIP_HOSTS = (
     "metaculus.com",
     "polymarket.com",
@@ -33,8 +33,8 @@ SKIP_HOSTS = (
     "futuur.com",
 )
 MAX_BYTES = 3_000_000
-HEAD_CHARS = 8_000
-TAIL_CHARS = 16_000
+HEAD_CHARS = 3_000
+TAIL_CHARS = 7_000  # free Gemma allows 16k input tokens/min
 USER_AGENT = (
     "Mozilla/5.0 (compatible; forecasting-bot/1.0; "
     "+https://github.com/ErenTahiroglu/metaculus-forecast-bot)"
@@ -45,8 +45,8 @@ def extract_urls(*texts: str | None, limit: int = 2) -> list[str]:
     """Distinct http(s) links in order of appearance, skipping markets and Metaculus."""
     seen: list[str] = []
     for text in texts:
-        for raw in URL_RE.findall(text or ""):
-            url = raw.rstrip(".,;:!?*_")
+        for raw in URL_RE.findall((text or "").replace("\\(", "(").replace("\\)", ")").replace("\\_", "_")):
+            url = raw.rstrip(".,;:!?*")
             host = (urlparse(url).hostname or "").lower()
             if not host or any(host == h or host.endswith("." + h) for h in SKIP_HOSTS):
                 continue

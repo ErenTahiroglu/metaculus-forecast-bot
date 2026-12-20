@@ -18,6 +18,7 @@ from bot_helpers import (
 silence_noisy_dependencies()
 
 from source_reader import extract_urls, fetch_page_text
+import rate_limit
 from forecasting_tools import (
     AskNewsSearcher,
     BinaryQuestion,
@@ -815,6 +816,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     run_mode: Literal["tournament", "metaculus_cup", "test_questions"] = args.mode
 
+    rate_limit.install()  # free Gemma: 16k input tokens/min per model
     check_environment(strict=True)
     publish_to_metaculus = True
     print_startup_banner(run_mode, will_publish=publish_to_metaculus)
