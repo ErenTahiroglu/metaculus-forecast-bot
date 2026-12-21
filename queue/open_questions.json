@@ -17,12 +17,12 @@
       "cp_reveal_time": "2026-12-21T21:00:00Z",
       "spot_scoring_time": "2026-12-21T21:00:00Z",
       "scheduled_resolution_time": "2027-01-01T00:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "lower_bound": 245.0,
       "upper_bound": 320.0,
       "open_lower_bound": true,
       "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-21T18:02:38.950836Z"
+  "generated_at": "2026-12-21T19:07:48.543582Z"
 }
