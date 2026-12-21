@@ -1,28 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47301,
-      "post_id": 47050,
-      "url": "https://www.metaculus.com/questions/47050",
-      "tournament": "seasonal",
-      "type": "numeric",
-      "title": "What will the total stablecoin market capitalization be on December 31, 2026?",
-      "resolution_criteria": "This question resolves as the value of the total stablecoin market capitalization, in billions of US dollars, of the point labelled December 31, 2026 on the [DefiLlama](https://defillama.com/stablecoins) chart, as displayed when first accessed by Metaculus in the Eastern USA time zone on or after January 1, 2027.",
-      "fine_print": "In the event of issues with accessing the resolution source, other [credible sources](https://www.metaculus.com/help/faq/#definitions) may be used.",
-      "background_info": "From the resolution source: \"As of Dec 11, 2026, the total stablecoin market cap is $278.523b; the largest are USDT ($172.185b), USDC ($69.604b), USDe ($4.6b).\"\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"b29d8b4c60378953\", \"sheet_id\": \"198\"}}`",
-      "unit": "Billions of USD",
-      "open_time": "2026-12-21T18:00:00Z",
-      "close_time": "2026-12-21T21:00:00Z",
-      "cp_reveal_time": "2026-12-21T21:00:00Z",
-      "spot_scoring_time": "2026-12-21T21:00:00Z",
-      "scheduled_resolution_time": "2027-01-01T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 245.0,
-      "upper_bound": 320.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    }
-  ],
-  "generated_at": "2026-12-21T19:07:48.543582Z"
+  "questions": [],
+  "generated_at": "2026-12-21T23:06:55.501840Z"
 }
