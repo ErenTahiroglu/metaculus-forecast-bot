@@ -1,5 +1,24 @@
 {
   "schema_version": 1,
-  "questions": [],
-  "generated_at": "2026-12-22T11:47:04.094383Z"
+  "questions": [
+    {
+      "question_id": 47304,
+      "post_id": 47053,
+      "url": "https://www.metaculus.com/questions/47053",
+      "tournament": "seasonal",
+      "type": "binary",
+      "title": "Will AMD announce a Zen 6 desktop Ryzen processor before January 6, 2027?",
+      "resolution_criteria": "This question resolves as Yes if, before January 6, 2027 (US Pacific Standard Time), AMD publicly announces at least one Ryzen desktop processor model or family based on its Zen 6 architecture and identifies it by its commercial name.",
+      "fine_print": "",
+      "background_info": "AMD technical documentation has already identified its Zen 6 desktop processors by the codename Olympic Ridge. AMD is scheduled to present at CES on January 5, 2027, at 10 a.m. Las Vegas time, giving it an opportunity to announce the commercial product name before the deadline.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"113989dfd870f9df\", \"sheet_id\": \"207\"}}`",
+      "unit": "",
+      "open_time": "2026-12-22T15:00:00Z",
+      "close_time": "2026-12-22T18:00:00Z",
+      "cp_reveal_time": "2026-12-22T18:00:00Z",
+      "spot_scoring_time": "2026-12-22T18:00:00Z",
+      "scheduled_resolution_time": "2027-01-06T00:00:00Z",
+      "already_forecasted_by_bot": false
+    }
+  ],
+  "generated_at": "2026-12-22T15:06:12.352189Z"
 }
