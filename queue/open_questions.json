@@ -17,7 +17,7 @@
       "cp_reveal_time": "2026-12-22T06:00:00Z",
       "spot_scoring_time": "2026-12-22T06:00:00Z",
       "scheduled_resolution_time": "2027-01-01T00:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "options": [
         "1",
         "2",
@@ -27,5 +27,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-22T03:07:07.009587Z"
+  "generated_at": "2026-12-22T03:41:58.251579Z"
 }
