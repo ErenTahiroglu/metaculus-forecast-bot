@@ -1,32 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47303,
-      "post_id": 47052,
-      "url": "https://www.metaculus.com/questions/47052",
-      "tournament": "seasonal",
-      "type": "multiple_choice",
-      "title": "Which lab's model will rank #1 on the LMArena (arena.ai) Text leaderboard (overall, default view) on January 5, 2027?",
-      "resolution_criteria": "This resolves to the lab Arena credits with the first model listed in its default Text → Overall → Models ranking. Use the latest [leaderboard](https://arena.ai/leaderboard/chat/text) dated before January 6, 2027. A lab outside Google, OpenAI, Anthropic, Meta, and xAI resolves as Other.",
-      "fine_print": "",
-      "background_info": "Google as of December 3, 2026 holds the top three spots, but its lead is small (about 6–11 Elo), and several releases are expected in December: Gemini 4.1 variants (around Dec 16), OpenAI GPT-6.x, xAI Grok 4.8, Meta Muse Spark 1.5. Anthropic's release pause weakens its chances. Resolve with a snapshot of the leaderboard page or the lmarena-ai Hugging Face leaderboard dataset on the stated date, with ties broken by displayed rank.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"4ea6a5f153bd13ae\", \"sheet_id\": \"204\"}}`",
-      "unit": "",
-      "open_time": "2026-12-22T06:00:00Z",
-      "close_time": "2026-12-22T09:00:00Z",
-      "cp_reveal_time": "2026-12-22T09:00:00Z",
-      "spot_scoring_time": "2026-12-22T09:00:00Z",
-      "scheduled_resolution_time": "2027-01-05T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "options": [
-        "Google",
-        "OpenAI",
-        "Anthropic",
-        "Meta",
-        "xAI",
-        "Other"
-      ]
-    }
-  ],
-  "generated_at": "2026-12-22T06:44:04.224375Z"
+  "questions": [],
+  "generated_at": "2026-12-22T11:47:04.094383Z"
 }
