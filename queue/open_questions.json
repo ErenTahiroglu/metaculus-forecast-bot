@@ -2,30 +2,31 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47302,
-      "post_id": 47051,
-      "url": "https://www.metaculus.com/questions/47051",
+      "question_id": 47303,
+      "post_id": 47052,
+      "url": "https://www.metaculus.com/questions/47052",
       "tournament": "seasonal",
       "type": "multiple_choice",
-      "title": "How many additional US states will enter litigation against Kalshi or Polymarket during December 2026?",
-      "resolution_criteria": "This question will resolve as the number of US states which enter litigation against Kalshi or Polymarket during December 2026.\n\nStates which are already in litigation against either Kalshi or Polymarket (including pending appeals) before December 2026 will not be considered for this question.",
-      "fine_print": "A lawsuit will count regardless of whether the State, or Kalshi/Polymarket file it.\n\nThis question will resolve based upon credible sources. Trackers such as [predictionmarketlaws.com](https://predictionmarketlaws.com/) may be used, but will be supplemented by media sources.",
-      "background_info": "LA Times:[California sues Kalshi, alleging it operates an ‘illegal sports gambling platform’](https://www.latimes.com/business/story/2026-12-02/california-sues-kalshi-alleging-it-operates-illegal-sports-gambling-platform)\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"e98586b67a770a10\", \"sheet_id\": \"195\"}}`",
+      "title": "Which lab's model will rank #1 on the LMArena (arena.ai) Text leaderboard (overall, default view) on January 5, 2027?",
+      "resolution_criteria": "This resolves to the lab Arena credits with the first model listed in its default Text → Overall → Models ranking. Use the latest [leaderboard](https://arena.ai/leaderboard/chat/text) dated before January 6, 2027. A lab outside Google, OpenAI, Anthropic, Meta, and xAI resolves as Other.",
+      "fine_print": "",
+      "background_info": "Google as of December 3, 2026 holds the top three spots, but its lead is small (about 6–11 Elo), and several releases are expected in December: Gemini 4.1 variants (around Dec 16), OpenAI GPT-6.x, xAI Grok 4.8, Meta Muse Spark 1.5. Anthropic's release pause weakens its chances. Resolve with a snapshot of the leaderboard page or the lmarena-ai Hugging Face leaderboard dataset on the stated date, with ties broken by displayed rank.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"4ea6a5f153bd13ae\", \"sheet_id\": \"204\"}}`",
       "unit": "",
-      "open_time": "2026-12-22T03:00:00Z",
-      "close_time": "2026-12-22T06:00:00Z",
-      "cp_reveal_time": "2026-12-22T06:00:00Z",
-      "spot_scoring_time": "2026-12-22T06:00:00Z",
-      "scheduled_resolution_time": "2027-01-01T00:00:00Z",
-      "already_forecasted_by_bot": true,
+      "open_time": "2026-12-22T06:00:00Z",
+      "close_time": "2026-12-22T09:00:00Z",
+      "cp_reveal_time": "2026-12-22T09:00:00Z",
+      "spot_scoring_time": "2026-12-22T09:00:00Z",
+      "scheduled_resolution_time": "2027-01-05T00:00:00Z",
+      "already_forecasted_by_bot": false,
       "options": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5+"
+        "Google",
+        "OpenAI",
+        "Anthropic",
+        "Meta",
+        "xAI",
+        "Other"
       ]
     }
   ],
-  "generated_at": "2026-12-22T03:41:58.251579Z"
+  "generated_at": "2026-12-22T06:04:22.705927Z"
 }
