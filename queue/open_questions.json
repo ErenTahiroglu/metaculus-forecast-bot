@@ -1,5 +1,31 @@
 {
   "schema_version": 1,
-  "questions": [],
-  "generated_at": "2026-12-21T23:06:55.501840Z"
+  "questions": [
+    {
+      "question_id": 47302,
+      "post_id": 47051,
+      "url": "https://www.metaculus.com/questions/47051",
+      "tournament": "seasonal",
+      "type": "multiple_choice",
+      "title": "How many additional US states will enter litigation against Kalshi or Polymarket during December 2026?",
+      "resolution_criteria": "This question will resolve as the number of US states which enter litigation against Kalshi or Polymarket during December 2026.\n\nStates which are already in litigation against either Kalshi or Polymarket (including pending appeals) before December 2026 will not be considered for this question.",
+      "fine_print": "A lawsuit will count regardless of whether the State, or Kalshi/Polymarket file it.\n\nThis question will resolve based upon credible sources. Trackers such as [predictionmarketlaws.com](https://predictionmarketlaws.com/) may be used, but will be supplemented by media sources.",
+      "background_info": "LA Times:[California sues Kalshi, alleging it operates an ‘illegal sports gambling platform’](https://www.latimes.com/business/story/2026-12-02/california-sues-kalshi-alleging-it-operates-illegal-sports-gambling-platform)\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"e98586b67a770a10\", \"sheet_id\": \"195\"}}`",
+      "unit": "",
+      "open_time": "2026-12-22T03:00:00Z",
+      "close_time": "2026-12-22T06:00:00Z",
+      "cp_reveal_time": "2026-12-22T06:00:00Z",
+      "spot_scoring_time": "2026-12-22T06:00:00Z",
+      "scheduled_resolution_time": "2027-01-01T00:00:00Z",
+      "already_forecasted_by_bot": false,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5+"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-22T03:07:07.009587Z"
 }
