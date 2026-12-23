@@ -2,23 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47489,
-      "post_id": 47243,
-      "url": "https://www.metaculus.com/questions/47243",
+      "question_id": 47490,
+      "post_id": 47244,
+      "url": "https://www.metaculus.com/questions/47244",
       "tournament": "seasonal",
       "type": "binary",
-      "title": "Will any Democrat file with the Kentucky Secretary of State to run for Attorney General before the January 8, 2027 filing deadline?",
-      "resolution_criteria": "Resolves YES if at least one candidate affiliated with the Democratic Party files candidacy papers with the Kentucky Secretary of State for the 2027 Democratic primary for Kentucky Attorney General before the filing deadline (4:00 p.m. local time, January 8, 2027). The authoritative source is the Secretary of State's candidate filings page for Attorney General (https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=7), and its \"Date Filed\" column determines the filing date. If that page is unavailable, or no longer shows a filing because the candidate was removed, archived snapshots of the page or [credible sources](https://www.metaculus.com/faq/#definitions) are used instead. Resolves NO if no Democrat has filed by the deadline.",
-      "fine_print": "If any Democrat's \"Date Filed\" for Attorney General is before December 23, 2026, the question is annulled. A filing counts even if the candidate later withdraws, is disqualified, or is removed from the ballot. Registering with the Kentucky Registry of Election Finance (KREF), or announcing publicly without filing with the Secretary of State, does not count.",
-      "background_info": "Kentucky elects its Attorney General in odd-numbered years. The next general election is November 2, 2027, and the party primaries are on May 18, 2027. To get on a Republican or Democratic primary ballot, candidates file with the Kentucky Secretary of State. They submit Form SBE 66, a $500 fee, and the signatures of two registered voters from the same party. The filing window opened November 4, 2026 and closes at 4:00 p.m. local time on Friday, January 8, 2027.\n\nRepublican Attorney General Russell Coleman announced his reelection bid on June 26, 2026, reporting $500,000 cash on hand. He filed on November 30, 2026, the same day as gubernatorial candidate James Comer and the other Republican statewide incumbents. As of mid-December 2026, Coleman is the only candidate on the Secretary of State's Attorney General filings page. Recent coverage found no Democratic challenger who had announced or registered with the state campaign finance registry (KREF). That includes the Courier-Journal (Nov 30), Hellbender Newsroom (Nov 24), KentuckyTalks (Dec 1) and politics.ky. Democrats have announced candidates for some other statewide offices: Lt. Gov. Jacqueline Coleman and Rocky Adkins for governor, Adam Moore for the open Secretary of State seat, and Erin Petrey for Treasurer.\n\nKentucky Democrats have run an Attorney General candidate in every recent cycle: Andy Beshear in 2015, Greg Stumbo in 2019 and Pamela Stevenson in 2023. Kentucky candidates often file close to the deadline. On the other hand, the party's down-ballot bench has weakened, and Coleman is a well-funded incumbent in a strongly Republican state.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"7551814c6386e62d\", \"sheet_id\": \"231\"}}`",
+      "title": "Will North Korea's Supreme People's Assembly elect a Chairman of its Standing Committee between December 24, 2026 and January 7, 2027?",
+      "resolution_criteria": "This question resolves Yes if North Korea’s Supreme People’s Assembly (SPA), meeting in session, elects anyone to chair its Standing Committee from December 24, 2026 through January 7, 2027 inclusive, Pyongyang time. Otherwise it resolves No, including if no session occurs in the window.",
+      "fine_print": "Use KCNA, other North Korean state media or [credible sources](https://www.metaculus.com/faq/#definitions) citing those media. The election date controls, even if reported later. If sources attribute an election only to a multi-day session and do not identify the day, use the last day of the session. A renamed office heading the same committee qualifies. Exclude decisions by the party alone, acting designations without election and election solely as speaker of the SPA.",
+      "background_info": "[KCNA](https://koreanewsservice.com/en-news/notice-about-convocation-of-dprk-spa-2/) announced that the second session of the 15th SPA would meet in late December 2026. The announcement did not specify an exact date.        \nOn November 29, 2026, the SPA Standing Committee decided to convene the 2nd Session of the 15th SPA in Pyongyang in \"late December 2026\" (no exact date given), with an agenda of approving sectoral laws adopted during the recess, the state budget, and the work of the Cabinet and the Supreme Procuratorate (https://en.yna.co.kr/view/AEN20261130001700315). Personnel (\"organizational\") matters were not explicitly listed, though North Korea frequently handles elections at SPA sessions even when not pre-announced. South Korean outlets (Donga, Newsis, News1) expect the vacancy to be filled at this session, and some reporting says state media indicated a new chairman would be elected at a future SPA session. South Korea's Unification Ministry expects the year-end party plenum (3rd Plenary Meeting of the 9th Central Committee) around the week of December 20, and the SPA session in the final week of December (https://mbiz.heraldcorp.com/article/10962563). Historically, some year-end SPA sessions have slipped into January (e.g., January 2021 and January 2024), which would push the session past the question window. KCNA typically reports SPA session outcomes, including elections, the day after each meeting day.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"e170b610d8c23f64\", \"sheet_id\": \"225\"}}`",
       "unit": "",
-      "open_time": "2026-12-23T12:00:00Z",
-      "close_time": "2026-12-23T15:00:00Z",
-      "cp_reveal_time": "2026-12-23T15:00:00Z",
-      "spot_scoring_time": "2026-12-23T15:00:00Z",
+      "open_time": "2026-12-23T15:00:00Z",
+      "close_time": "2026-12-23T18:00:00Z",
+      "cp_reveal_time": "2026-12-23T18:00:00Z",
+      "spot_scoring_time": "2026-12-23T18:00:00Z",
       "scheduled_resolution_time": "2027-01-08T00:00:00Z",
       "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-23T12:01:18.118804Z"
+  "generated_at": "2026-12-23T15:52:19.414156Z"
 }
