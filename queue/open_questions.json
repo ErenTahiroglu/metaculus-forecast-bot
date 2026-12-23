@@ -2,23 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47305,
-      "post_id": 47054,
-      "url": "https://www.metaculus.com/questions/47054",
+      "question_id": 47306,
+      "post_id": 47055,
+      "url": "https://www.metaculus.com/questions/47055",
       "tournament": "seasonal",
       "type": "binary",
-      "title": "Will Anthropic make a successor to Claude Opus 5.5 or Claude Fable 5.2 generally available before January 7, 2027?",
-      "resolution_criteria": "This resolves as Yes if, after this question opens and before January 7, 2027, Pacific Time, Anthropic makes a successor to Claude Opus 5.5 or Claude Fable 5.2 generally available through Claude.ai or its API, according to [credible sources](https://www.metaculus.com/faq/#definitions).",
-      "fine_print": "",
-      "background_info": "This tests a newly announced, open-ended safety pause; the uncertainty is the event itself. On November 30, Dario Amodei said Anthropic had paused the general release of new frontier models until its misuse classifiers improve, with no end date. Release trackers had expected the next Anthropic model in early-to-mid December, and rumors point to an Opus 5.6.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"129c4499459a805c\", \"sheet_id\": \"203\"}}`",
+      "title": "Will Nvidia announce a GeForce RTX 50 SUPER desktop graphics card before January 7, 2027?",
+      "resolution_criteria": "This question resolves as Yes if, before January 7, 2027, Las Vegas time, Nvidia publicly announces a GeForce RTX 50-series desktop graphics card with “SUPER” in its official model name.",
+      "fine_print": "The card may go on sale later.",
+      "background_info": "January 6 is the first full show-floor day of CES 2027. At CES 2024, Nvidia announced three RTX 40 SUPER cards that went on sale later that month. Reports in November 2026 disagreed about whether a 24 GB RTX 5080 would arrive in early 2027. Under these criteria, that card would qualify only if Nvidia includes “SUPER” in its name.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"bfc3cc9f5a1ab255\", \"sheet_id\": \"208\"}}`",
       "unit": "",
-      "open_time": "2026-12-23T00:00:00Z",
-      "close_time": "2026-12-23T03:00:00Z",
-      "cp_reveal_time": "2026-12-23T03:00:00Z",
-      "spot_scoring_time": "2026-12-23T03:00:00Z",
+      "open_time": "2026-12-23T03:00:00Z",
+      "close_time": "2026-12-23T06:00:00Z",
+      "cp_reveal_time": "2026-12-23T06:00:00Z",
+      "spot_scoring_time": "2026-12-23T06:00:00Z",
       "scheduled_resolution_time": "2027-01-07T00:00:00Z",
       "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-23T00:09:06.418715Z"
+  "generated_at": "2026-12-23T03:05:27.612765Z"
 }
