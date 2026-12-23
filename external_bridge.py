@@ -223,7 +223,7 @@ def build_and_post(client: MetaculusClient, data: dict) -> str:
             raise Invalid(f"probabilities must have exactly these keys: {q.options}")
         keys = list(q.options)
         try:
-            fixed = floor_and_normalize([probs[k] for k in keys], MC_FLOOR)
+            fixed = floor_and_normalize([probs[k] for k in keys], MC_FLOOR, strict_sum=0.02)
         except ValueError as e:
             raise Invalid(str(e))
         vals = dict(zip(keys, fixed))

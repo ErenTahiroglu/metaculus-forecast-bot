@@ -26,7 +26,8 @@ jobs:
   forecast_job:
     # Participation form submitted on 2026-12-10: scheduled runs enabled.
     # To pause: set repo variable BOT_PAUSED=true
-    if: vars.BOT_PAUSED != 'true' || github.event_name == 'workflow_dispatch'
+    # One switch for every trigger: SUBMISSIONS_ENABLED must be 'true' and BOT_PAUSED not 'true'.
+    if: vars.SUBMISSIONS_ENABLED == 'true' && vars.BOT_PAUSED != 'true'
     runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
     timeout-minutes: 345
     steps: # sets up the steps that will be run in order
@@ -117,4 +118,6 @@ jobs:
           PREDICTIONS_PER_REPORT: ${{ vars.PREDICTIONS_PER_REPORT }}
           GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
           EXTERNAL_BRIDGE: ${{ vars.EXTERNAL_BRIDGE }}
+          SUBMISSIONS_ENABLED: ${{ vars.SUBMISSIONS_ENABLED }}
+          BOT_PAUSED: ${{ vars.BOT_PAUSED }}
           WATCH_MINUTES: ${{ github.event.inputs.minutes }}

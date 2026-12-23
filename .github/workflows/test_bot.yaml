@@ -44,6 +44,8 @@ jobs:
           ASKNEWS_ENABLED: ${{ vars.ASKNEWS_ENABLED }}
           KEENABLE_API_KEY: ${{ secrets.KEENABLE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUBMISSIONS_ENABLED: ${{ vars.SUBMISSIONS_ENABLED }}
+          BOT_PAUSED: ${{ vars.BOT_PAUSED }}
           READ_RESOLUTION_SOURCES: ${{ vars.READ_RESOLUTION_SOURCES }}
           OPENROUTER_FORECAST_MODELS: ${{ vars.OPENROUTER_FORECAST_MODELS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}

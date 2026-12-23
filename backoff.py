@@ -1,10 +1,16 @@
-"""Stop re-running a question that keeps failing, without giving up near its deadline.
+"""Bounded, deadline-aware retry policy per question.
 
-Each watcher pass is a new process, so the failure history lives in a small
-JSON file in the runner's workspace (never committed). After MAX_FAILURES
-consecutive failures a question is skipped for COOLDOWN_MIN minutes, unless it
-closes within LAST_CHANCE_MIN minutes. One success clears its history.
-Run 51209440690 retried question 47054 27 times in one job (parser errors).
+State lives in a JSON file (BACKOFF file). On the Windows service it sits next
+to the gateway journal and survives restarts. On a GitHub-hosted runner it
+lasts only for the job, which is acceptable for a fallback.
+
+Policy for a question that keeps failing:
+- after MAX_FAILURES consecutive failures: cooldown of COOLDOWN_MIN minutes;
+- inside the last LAST_CHANCE_MIN minutes before the effective deadline
+  (earliest of spot scoring time and close time): at most one attempt per
+  LAST_CHANCE_SPACING_MIN, not unlimited;
+- never more than MAX_TOTAL_ATTEMPTS attempts in total.
+Keys are immutable question IDs.
 """
 from __future__ import annotations
 
@@ -16,6 +22,8 @@ from pathlib import Path
 MAX_FAILURES = int(os.getenv("QUESTION_MAX_FAILURES") or "3")
 COOLDOWN_MIN = int(os.getenv("QUESTION_COOLDOWN_MIN") or "60")
 LAST_CHANCE_MIN = int(os.getenv("QUESTION_LAST_CHANCE_MIN") or "45")
+LAST_CHANCE_SPACING_MIN = 15
+MAX_TOTAL_ATTEMPTS = int(os.getenv("QUESTION_MAX_TOTAL_ATTEMPTS") or "8")
 
 
 def _path() -> Path:
@@ -32,25 +40,43 @@ def load() -> dict:
 def save(state: dict) -> None:
     p = _path()
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(state, indent=1))
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=1))
+    os.replace(tmp, p)  # atomic on Windows and POSIX
 
 
-def should_skip(state: dict, qid: int, close_time: datetime | None, now: datetime) -> bool:
+def _utc(dt):
+    if dt is None:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def effective_deadline(close_time, spot_time) -> datetime | None:
+    times = [t for t in (_utc(close_time), _utc(spot_time)) if t is not None]
+    return min(times) if times else None
+
+
+def should_skip(state: dict, qid: int, deadline: datetime | None, now: datetime) -> bool:
     rec = state.get(str(qid))
-    if not rec or rec.get("count", 0) < MAX_FAILURES:
+    if not rec:
         return False
-    if close_time is not None:
-        ct = close_time if close_time.tzinfo else close_time.replace(tzinfo=timezone.utc)
-        if ct - now <= timedelta(minutes=LAST_CHANCE_MIN):
-            return False
-    last = datetime.fromisoformat(rec["last"])
-    return now - last < timedelta(minutes=COOLDOWN_MIN)
+    if rec.get("total", 0) >= MAX_TOTAL_ATTEMPTS:
+        return True
+    if deadline is not None and deadline <= now:
+        return True
+    last = datetime.fromisoformat(rec["last"]) if rec.get("last") else None
+    if deadline is not None and deadline - now <= timedelta(minutes=LAST_CHANCE_MIN):
+        return last is not None and now - last < timedelta(minutes=LAST_CHANCE_SPACING_MIN)
+    if rec.get("count", 0) < MAX_FAILURES:
+        return False
+    return last is not None and now - last < timedelta(minutes=COOLDOWN_MIN)
 
 
 def record(state: dict, qid: int, ok: bool, now: datetime) -> None:
     if ok:
         state.pop(str(qid), None)
-    else:
-        rec = state.setdefault(str(qid), {"count": 0})
-        rec["count"] = rec.get("count", 0) + 1
-        rec["last"] = now.isoformat()
+        return
+    rec = state.setdefault(str(qid), {"count": 0, "total": 0})
+    rec["count"] = rec.get("count", 0) + 1
+    rec["total"] = rec.get("total", 0) + 1
+    rec["last"] = now.isoformat()

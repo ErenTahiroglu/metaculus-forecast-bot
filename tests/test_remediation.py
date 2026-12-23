@@ -101,7 +101,8 @@ class Backoff(unittest.TestCase):
         for _ in range(3):
             backoff.record(st, 7, False, NOW)
         self.assertTrue(backoff.should_skip(st, 7, NOW + timedelta(hours=5), NOW + timedelta(minutes=10)))
-        self.assertFalse(backoff.should_skip(st, 7, NOW + timedelta(minutes=30), NOW + timedelta(minutes=10)))
+        self.assertTrue(backoff.should_skip(st, 7, NOW + timedelta(minutes=30), NOW + timedelta(minutes=10)))  # spacing
+        self.assertFalse(backoff.should_skip(st, 7, NOW + timedelta(minutes=40), NOW + timedelta(minutes=20)))
         self.assertFalse(backoff.should_skip(st, 7, NOW + timedelta(hours=5), NOW + timedelta(minutes=70)))
         backoff.record(st, 7, True, NOW)
         self.assertNotIn("7", st)

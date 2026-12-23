@@ -20,6 +20,7 @@ silence_noisy_dependencies()
 from source_reader import extract_urls, fetch_page_text
 import rate_limit
 import backoff
+from submission_control import submissions_allowed
 from probability import floor_and_normalize
 from forecasting_tools import (
     AskNewsSearcher,
@@ -133,18 +134,26 @@ class FallTemplateBot2026(ForecastBot):
     _structure_output_validation_samples = 1
 
     async def forecast_questions(self, questions, return_exceptions: bool = False):
-        """Skip questions in failure cooldown (see backoff.py), then record outcomes."""
+        """One question at a time, keyed by question ID; skip per backoff.py; record each outcome."""
         if self.skip_previously_forecasted_questions:
             questions = [q for q in questions if not q.already_forecasted]
-        now = datetime.now(timezone.utc)
         state = backoff.load()
-        kept = [q for q in questions if not backoff.should_skip(state, q.id_of_question, q.close_time, now)]
-        if len(kept) != len(questions):
-            logger.info(f"Backoff: skipping {len(questions) - len(kept)} question(s) after repeated failures")
-        reports = await super().forecast_questions(kept, return_exceptions)
-        for q, r in zip(kept, reports):
-            backoff.record(state, q.id_of_question, not isinstance(r, BaseException), now)
-        backoff.save(state)
+        reports = []
+        for q in questions:
+            now = datetime.now(timezone.utc)
+            spot = (q.api_json or {}).get("question", {}).get("spot_scoring_time")
+            spot_dt = datetime.fromisoformat(str(spot).replace("Z", "+00:00")) if spot else None
+            deadline = backoff.effective_deadline(q.close_time, spot_dt)
+            if backoff.should_skip(state, q.id_of_question, deadline, now):
+                logger.info(f"Backoff: skipping question {q.id_of_question}")
+                continue
+            results = await super().forecast_questions([q], return_exceptions)
+            if not results:
+                continue
+            result = results[0]
+            backoff.record(state, q.id_of_question, not isinstance(result, BaseException), now)
+            backoff.save(state)
+            reports.append(result)
         return reports
 
     # Optional second and third model families for the forecast step. With an
@@ -834,7 +843,7 @@ if __name__ == "__main__":
 
     rate_limit.install()  # free Gemma: 16k input tokens/min per model
     check_environment(strict=True)
-    publish_to_metaculus = True
+    publish_to_metaculus = submissions_allowed()  # fail closed: SUBMISSIONS_ENABLED=true and no stop file
     print_startup_banner(run_mode, will_publish=publish_to_metaculus)
 
     # Configure the bot. The `llms=` block below is commented out to use

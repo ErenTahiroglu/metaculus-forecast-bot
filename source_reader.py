@@ -11,6 +11,7 @@ cannot be read just means no extra context.
 
 from __future__ import annotations
 
+import asyncio
 import ipaddress
 import logging
 import re
@@ -104,46 +105,72 @@ def clip_middle(text: str, head: int = HEAD_CHARS, tail: int = TAIL_CHARS) -> st
 
 
 MAX_REDIRECTS = 5
+ALLOWED_PORTS = {80, 443}
+TOTAL_TIMEOUT = 30.0
 
 
-def is_public_http_url(url: str) -> bool:
-    """Only http(s) to hosts whose every resolved address is public (no SSRF to private networks)."""
+def _host_allowed(host: str) -> bool:
+    return not any(host == h or host.endswith("." + h) for h in SKIP_HOSTS)
+
+
+def resolve_public(url: str) -> tuple[str, int] | None:
+    """Return (ip, port) if the URL is http(s) on port 80/443 and EVERY resolved address is public."""
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
-        return False
-    host = parsed.hostname.lower()
-    if any(host == h or host.endswith("." + h) for h in SKIP_HOSTS):
-        return False
+        return None
     try:
-        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    except ValueError:
+        return None
+    if port not in ALLOWED_PORTS or not _host_allowed(parsed.hostname.lower()):
+        return None
+    try:
+        infos = socket.getaddrinfo(parsed.hostname, port, type=socket.SOCK_STREAM)
     except OSError:
-        return False
+        return None
+    ips = []
     for info in infos:
         ip = ipaddress.ip_address(info[4][0])
         if not ip.is_global or ip.is_multicast:
-            return False
-    return True
+            return None
+        ips.append(str(ip))
+    return (ips[0], port) if ips else None
 
 
-async def fetch_page_text(url: str, timeout: float = 20.0) -> str | None:
-    try:
-        async with httpx.AsyncClient(
-            follow_redirects=False,
-            timeout=timeout,
-            headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,text/csv,application/json;q=0.9,*/*;q=0.5"},
-        ) as client:
-            for _ in range(MAX_REDIRECTS + 1):
-                if not is_public_http_url(url):
-                    logger.info(f"Resolution source {url} refused (not a public http(s) address)")
-                    return None
-                head = await client.request("GET", url, headers={"Range": "bytes=0-0"})
-                if head.is_redirect and head.headers.get("location"):
-                    url = urljoin(url, head.headers["location"])
-                    continue
-                break
-            else:
+def is_public_http_url(url: str) -> bool:
+    return resolve_public(url) is not None
+
+
+def _pinned(url: str, ip: str, port: int) -> tuple[str, dict, dict]:
+    """URL that connects to the already-validated IP, with Host header and TLS SNI/verification for the name."""
+    parsed = urlparse(url)
+    host = parsed.hostname
+    ip_part = f"[{ip}]" if ":" in ip else ip
+    pinned = parsed._replace(netloc=f"{ip_part}:{port}").geturl()
+    default = 443 if parsed.scheme == "https" else 80
+    headers = {"Host": host if port == default else f"{host}:{port}"}
+    ext = {"sni_hostname": host} if parsed.scheme == "https" else {}
+    return pinned, headers, ext
+
+
+async def _fetch(url: str, timeout: float, transport=None) -> tuple[str, str] | None:
+    async with httpx.AsyncClient(
+        follow_redirects=False, timeout=timeout, trust_env=False, transport=transport,
+        headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,text/csv,application/json;q=0.9,*/*;q=0.5"},
+    ) as client:
+        for _ in range(MAX_REDIRECTS + 1):
+            target = resolve_public(url)
+            if target is None:
+                logger.info(f"Resolution source {url} refused (not a public http(s) address on 80/443)")
                 return None
-            async with client.stream("GET", url) as resp:
+            pinned, headers, ext = _pinned(url, *target)
+            async with client.stream("GET", pinned, headers=headers, extensions=ext) as resp:
+                if resp.is_redirect:
+                    loc = resp.headers.get("location")
+                    if not loc:
+                        return None
+                    url = urljoin(url, loc)
+                    continue
                 if resp.status_code >= 400:
                     logger.info(f"Resolution source {url} returned HTTP {resp.status_code}")
                     return None
@@ -154,9 +181,20 @@ async def fetch_page_text(url: str, timeout: float = 20.0) -> str | None:
                 body = bytearray()
                 async for chunk in resp.aiter_bytes():
                     body.extend(chunk)
-                    if len(body) > MAX_BYTES:
+                    if len(body) >= MAX_BYTES:
+                        del body[MAX_BYTES:]
                         break
-                text = body.decode(resp.encoding or "utf-8", errors="replace")
+                return body.decode(resp.encoding or "utf-8", errors="replace"), ctype
+        return None
+
+
+async def fetch_page_text(url: str, timeout: float = 20.0, transport=None) -> str | None:
+    """One bounded streaming GET per hop, connected to the validated IP (no DNS rebinding window)."""
+    try:
+        raw = await asyncio.wait_for(_fetch(url, timeout, transport), TOTAL_TIMEOUT)
+        if raw is None:
+            return None
+        text, ctype = raw
         if "html" in ctype or text.lstrip()[:200].lower().startswith(("<!doctype", "<html")):
             text = html_to_text(text)
         text = text.strip()
