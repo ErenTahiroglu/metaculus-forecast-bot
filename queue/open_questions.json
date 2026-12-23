@@ -2,23 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47490,
-      "post_id": 47244,
-      "url": "https://www.metaculus.com/questions/47244",
+      "question_id": 47491,
+      "post_id": 47245,
+      "url": "https://www.metaculus.com/questions/47245",
       "tournament": "seasonal",
       "type": "binary",
-      "title": "Will North Korea's Supreme People's Assembly elect a Chairman of its Standing Committee between December 24, 2026 and January 7, 2027?",
-      "resolution_criteria": "This question resolves Yes if North Korea’s Supreme People’s Assembly (SPA), meeting in session, elects anyone to chair its Standing Committee from December 24, 2026 through January 7, 2027 inclusive, Pyongyang time. Otherwise it resolves No, including if no session occurs in the window.",
-      "fine_print": "Use KCNA, other North Korean state media or [credible sources](https://www.metaculus.com/faq/#definitions) citing those media. The election date controls, even if reported later. If sources attribute an election only to a multi-day session and do not identify the day, use the last day of the session. A renamed office heading the same committee qualifies. Exclude decisions by the party alone, acting designations without election and election solely as speaker of the SPA.",
-      "background_info": "[KCNA](https://koreanewsservice.com/en-news/notice-about-convocation-of-dprk-spa-2/) announced that the second session of the 15th SPA would meet in late December 2026. The announcement did not specify an exact date.        \nOn November 29, 2026, the SPA Standing Committee decided to convene the 2nd Session of the 15th SPA in Pyongyang in \"late December 2026\" (no exact date given), with an agenda of approving sectoral laws adopted during the recess, the state budget, and the work of the Cabinet and the Supreme Procuratorate (https://en.yna.co.kr/view/AEN20261130001700315). Personnel (\"organizational\") matters were not explicitly listed, though North Korea frequently handles elections at SPA sessions even when not pre-announced. South Korean outlets (Donga, Newsis, News1) expect the vacancy to be filled at this session, and some reporting says state media indicated a new chairman would be elected at a future SPA session. South Korea's Unification Ministry expects the year-end party plenum (3rd Plenary Meeting of the 9th Central Committee) around the week of December 20, and the SPA session in the final week of December (https://mbiz.heraldcorp.com/article/10962563). Historically, some year-end SPA sessions have slipped into January (e.g., January 2021 and January 2024), which would push the session past the question window. KCNA typically reports SPA session outcomes, including elections, the day after each meeting day.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"e170b610d8c23f64\", \"sheet_id\": \"225\"}}`",
+      "title": "Will Levent Alpöge's \"anonymous-for-now\" collaborator on the December 2026 abc conjecture proofs be publicly named between December 24, 2026 and January 7, 2027?",
+      "resolution_criteria": "This question resolves Yes if the “anonymous-for-now colleague” in [Levent Alpöge’s December 7 post](https://x.com/__alpoge__/status/2130080183470411888) is first publicly identified by name from December 24, 2026 through January 7, 2027 inclusive, UTC. The disclosure must come from Alpöge, the collaborator or Anthropic. A report by [credible sources](https://www.metaculus.com/faq/#definitions) explicitly confirming the identity with one of those parties also qualifies. If there is no qualifying disclosure by the end of the window, it resolves No.",
+      "fine_print": "The disclosure must unambiguously link the name to that colleague. A byline or repository credit can qualify only if it establishes that link. Guesses and unconfirmed claims do not qualify. A nonhuman collaborator must be specifically identified. Use the earliest qualifying public disclosure, even if documented later. If it precedes December 24, annul the question.",
+      "background_info": "Alpöge announced several results with a colleague he did not name. [Andrew Sutherland’s verification page](https://math.mit.edu/~drew/alpoge-anon-claude/index.html) labels the collaborator Anonymous. This question concerns attribution alone.        \nOn December 12, Alpöge supplied 15 Lean projects (~14.6 million lines) to MIT's Andrew Sutherland, whose verification page — titled \"Verification of the Alpöge–Anonymous–Claude Lean proofs\" (https://math.mit.edu/~drew/alpoge-anon-claude/index.html) — reported on December 14 that all 41 statements pass checks (only standard axioms, kernel-accepted). The proofs' identifiers were deliberately obfuscated (e.g. `w490576.w765667`), drawing criticism such as Daniel Litt's \"anti-scientific behavior.\" Also on December 12, OpenAI posted its own manuscripts and Lean proofs on abc and related problems. As of December 15, 2026, news coverage (Scientific American, Quanta, and others) consistently reports that the collaborator remains unnamed, no human-readable paper has appeared, and Anthropic has not commented publicly on the identity.\n\nKey considerations: \"anonymous-for-now\" implies eventual disclosure, plausibly alongside a paper/arXiv release; but the holiday period, deliberate obfuscation, and Alpöge's slow release pattern could delay it past early January.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"fa99cbe5152aba9d\", \"sheet_id\": \"227\"}}`",
       "unit": "",
-      "open_time": "2026-12-23T15:00:00Z",
-      "close_time": "2026-12-23T18:00:00Z",
-      "cp_reveal_time": "2026-12-23T18:00:00Z",
-      "spot_scoring_time": "2026-12-23T18:00:00Z",
+      "open_time": "2026-12-23T18:00:00Z",
+      "close_time": "2026-12-23T21:00:00Z",
+      "cp_reveal_time": "2026-12-23T21:00:00Z",
+      "spot_scoring_time": "2026-12-23T21:00:00Z",
       "scheduled_resolution_time": "2027-01-08T00:00:00Z",
-      "already_forecasted_by_bot": true
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-23T16:27:21.127092Z"
+  "generated_at": "2026-12-23T18:01:51.052141Z"
 }
