@@ -11,10 +11,12 @@ cannot be read just means no extra context.
 
 from __future__ import annotations
 
+import ipaddress
 import logging
 import re
+import socket
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 
@@ -101,13 +103,46 @@ def clip_middle(text: str, head: int = HEAD_CHARS, tail: int = TAIL_CHARS) -> st
     return text[:head] + "\n[... middle of page omitted ...]\n" + text[-tail:]
 
 
+MAX_REDIRECTS = 5
+
+
+def is_public_http_url(url: str) -> bool:
+    """Only http(s) to hosts whose every resolved address is public (no SSRF to private networks)."""
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
+        return False
+    host = parsed.hostname.lower()
+    if any(host == h or host.endswith("." + h) for h in SKIP_HOSTS):
+        return False
+    try:
+        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
+    except OSError:
+        return False
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if not ip.is_global or ip.is_multicast:
+            return False
+    return True
+
+
 async def fetch_page_text(url: str, timeout: float = 20.0) -> str | None:
     try:
         async with httpx.AsyncClient(
-            follow_redirects=True,
+            follow_redirects=False,
             timeout=timeout,
             headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,text/csv,application/json;q=0.9,*/*;q=0.5"},
         ) as client:
+            for _ in range(MAX_REDIRECTS + 1):
+                if not is_public_http_url(url):
+                    logger.info(f"Resolution source {url} refused (not a public http(s) address)")
+                    return None
+                head = await client.request("GET", url, headers={"Range": "bytes=0-0"})
+                if head.is_redirect and head.headers.get("location"):
+                    url = urljoin(url, head.headers["location"])
+                    continue
+                break
+            else:
+                return None
             async with client.stream("GET", url) as resp:
                 if resp.status_code >= 400:
                     logger.info(f"Resolution source {url} returned HTTP {resp.status_code}")

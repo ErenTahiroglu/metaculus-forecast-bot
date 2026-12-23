@@ -43,6 +43,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
       - name: Check out the external-forecaster branch
+        if: ${{ vars.EXTERNAL_BRIDGE == 'export' || vars.EXTERNAL_BRIDGE == 'live' }}
         run: |
           git config --global user.name "forecast-bot"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,9 +56,13 @@ jobs:
         # fallback model; questions without a posted forecast are retried.
         run: |
           bridge() {
+            # Fail closed. EXTERNAL_BRIDGE: off (default) = nothing; export = publish the
+            # open-question queue only; live = also post validated external forecasts.
+            mode="$(echo "${EXTERNAL_BRIDGE:-off}" | tr 'A-Z' 'a-z')"
+            case "$mode" in export|live) ;; *) return 0 ;; esac
             [ -d ext ] || return 0
             git -C ext pull -q --rebase origin external || return 1
-            uv run python external_bridge.py post ext || return 1
+            if [ "$mode" = live ]; then uv run python external_bridge.py post ext || return 1; fi
             uv run python external_bridge.py export ext || return 1
             git -C ext add -A queue state
             git -C ext diff --cached --quiet && return 0
@@ -111,4 +116,5 @@ jobs:
           GEMINI_GROUNDING: ${{ vars.GEMINI_GROUNDING }}
           PREDICTIONS_PER_REPORT: ${{ vars.PREDICTIONS_PER_REPORT }}
           GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+          EXTERNAL_BRIDGE: ${{ vars.EXTERNAL_BRIDGE }}
           WATCH_MINUTES: ${{ github.event.inputs.minutes }}

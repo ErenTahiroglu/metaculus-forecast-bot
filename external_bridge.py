@@ -19,6 +19,8 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +35,22 @@ from forecasting_tools import (
 )
 
 logger = logging.getLogger("external_bridge")
+
+from probability import clip_binary, floor_and_normalize  # noqa: E402
+
+FILENAME_RE = re.compile(r"^\d{1,9}-\d{8}T\d{4}Z\.json$")
+MAX_FILE_BYTES = 64_000
+SPOT_MARGIN_MIN = 5
+
+
+def posting_enabled() -> bool:
+    """Fail closed: posting needs EXTERNAL_BRIDGE=live, set only by an owner-approved change."""
+    return (os.getenv("EXTERNAL_BRIDGE") or "off").strip().lower() == "live"
+
+
+def allowed_tournaments(client) -> set:
+    extra = {x.strip() for x in (os.getenv("ALLOWED_TOURNAMENT_SLUGS") or "fall-futureeval-2026").split(",") if x.strip()}
+    return {str(client.CURRENT_AI_COMPETITION_ID), str(client.CURRENT_MINIBENCH_ID)} | extra
 
 SCHEMA_VERSION = 1
 PERCENTILES = [10, 20, 40, 60, 80, 90]
@@ -175,30 +193,40 @@ def build_and_post(client: MetaculusClient, data: dict) -> str:
     model = str(data.get("model") or "unknown model")[:80]
 
     q = _find_question(client, pid, qid)
-    if q.close_time and q.close_time.replace(tzinfo=q.close_time.tzinfo or timezone.utc) <= now_utc():
+    now = now_utc()
+    if q.close_time and q.close_time.replace(tzinfo=q.close_time.tzinfo or timezone.utc) <= now:
         raise Invalid("question already closed")
+    spot = _find_key(q.api_json or {}, "spot_scoring_time")
+    if spot:
+        spot_dt = datetime.fromisoformat(str(spot).replace("Z", "+00:00"))
+        if spot_dt.tzinfo is None:
+            spot_dt = spot_dt.replace(tzinfo=timezone.utc)
+        if (spot_dt - now).total_seconds() < SPOT_MARGIN_MIN * 60:
+            raise Invalid("past (or within 5 min of) the spot scoring time")
+    slugs = {str(x) for x in (q.tournament_slugs or [])} | {str(q.default_project_id)}
+    if not slugs & allowed_tournaments(client):
+        raise Invalid(f"question is not in an allowed tournament ({sorted(slugs)})")
     qtype = q.get_api_type_name()
     if data.get("type") != qtype:
         raise Invalid(f"type mismatch: file says {data.get('type')}, question is {qtype}")
 
     if isinstance(q, BinaryQuestion):
-        p = data.get("probability")
-        if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 1:
-            raise Invalid("probability must be a number from 0 to 1")
-        p = min(max(float(p), BINARY_CLIP[0]), BINARY_CLIP[1])
+        try:
+            p = clip_binary(data.get("probability"), *BINARY_CLIP)
+        except ValueError as e:
+            raise Invalid(str(e))
         summary = f"Probability: {p:.1%}"
         client.post_binary_question_prediction(qid, p)
     elif isinstance(q, MultipleChoiceQuestion):
         probs = data.get("probabilities")
         if not isinstance(probs, dict) or set(probs) != set(q.options):
             raise Invalid(f"probabilities must have exactly these keys: {q.options}")
-        vals = {}
-        for k, v in probs.items():
-            if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
-                raise Invalid("probabilities must be non-negative numbers")
-            vals[k] = max(float(v), MC_FLOOR)
-        total = sum(vals.values())
-        vals = {k: v / total for k, v in vals.items()}
+        keys = list(q.options)
+        try:
+            fixed = floor_and_normalize([probs[k] for k in keys], MC_FLOOR)
+        except ValueError as e:
+            raise Invalid(str(e))
+        vals = dict(zip(keys, fixed))
         summary = "; ".join(f"{k}: {v:.1%}" for k, v in vals.items())
         client.post_multiple_choice_question_prediction(qid, vals)
     elif isinstance(q, NumericQuestion) or qtype == "date":
@@ -208,6 +236,12 @@ def build_and_post(client: MetaculusClient, data: dict) -> str:
         values = [_to_value(pct[str(k)] if str(k) in pct else pct[k], qtype) for k in PERCENTILES]
         if any(b <= a for a, b in zip(values, values[1:])):
             raise Invalid("percentile values must strictly increase")
+        lo = q.lower_bound.timestamp() if isinstance(q.lower_bound, datetime) else q.lower_bound
+        hi = q.upper_bound.timestamp() if isinstance(q.upper_bound, datetime) else q.upper_bound
+        if not q.open_lower_bound and lo is not None and values[0] < lo:
+            raise Invalid("10th percentile is below the closed lower bound")
+        if not q.open_upper_bound and hi is not None and values[-1] > hi:
+            raise Invalid("90th percentile is above the closed upper bound")
         plist = [Percentile(percentile=k / 100, value=v) for k, v in zip(PERCENTILES, values)]
         dist = NumericDistribution.from_question(plist, q)
         cdf = [p.percentile for p in dist.get_cdf()]
@@ -216,47 +250,112 @@ def build_and_post(client: MetaculusClient, data: dict) -> str:
     else:
         raise Invalid(f"question type {qtype} is not supported by the bridge")
 
-    comment = (
-        f"Forecast by the bot's external forecaster ({model}), posted automatically through the API.\n"
-        f"{summary}\n\n{rationale}"
-    )
-    client.post_question_comment(pid, comment)
     return summary
 
 
+def comment_text(data: dict, summary: str) -> str:
+    model = str(data.get("model") or "unknown model")[:80]
+    return (
+        f"Forecast by the bot's external forecaster ({model}), posted automatically through the API.\n"
+        f"{summary}\n\n{(data.get('rationale') or '').strip()}"
+    )
+
+
+def _safe_inbox_files(inbox: Path) -> list[Path]:
+    out = []
+    if not inbox.is_dir() or inbox.is_symlink():
+        return out
+    for f in sorted(inbox.iterdir()):
+        if f.name == ".gitkeep":
+            continue
+        if not FILENAME_RE.match(f.name) or f.is_symlink() or not f.is_file():
+            logger.warning(f"Ignoring unexpected inbox entry {f.name!r}")
+            continue
+        if f.resolve().parent != inbox.resolve():
+            continue
+        out.append(f)
+    return out
+
+
 def post(dir_: Path) -> int:
+    """Post validated external forecasts. Fail closed unless EXTERNAL_BRIDGE=live.
+
+    One final prediction per question: a question that already has a posted
+    external prediction is never posted again, whatever the file name. The
+    prediction and the comment are separate steps: a prediction whose comment
+    failed is recorded as comment_pending and only the comment is retried. An
+    API error with an unknown outcome is recorded as uncertain and not retried
+    automatically, so it cannot double-post; it needs a human check.
+    """
+    if not posting_enabled():
+        logger.info("External posting is off (EXTERNAL_BRIDGE != live); nothing posted")
+        return 0
     inbox = dir_ / "inbox"
     state_file = dir_ / "state" / "posted.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
-    files = sorted(inbox.glob("*.json")) if inbox.exists() else []
+    done_questions = {str(v.get("question_id")) for v in state.values()
+                      if v.get("status") in {"posted", "comment_pending", "uncertain"}}
     client = None
     posted = failed = 0
-    for f in files:
+    for f in _safe_inbox_files(inbox):
         key = f.name
-        if key in state:
+        rec = state.get(key)
+        if rec and rec.get("status") == "comment_pending":
+            client = client or MetaculusClient()
+            try:
+                data = json.loads(f.read_text())
+                client.post_question_comment(rec["post_id"], comment_text(data, rec.get("summary_ref", "")))
+                rec.update(status="posted", at=iso(now_utc()))
+            except Exception as e:
+                logger.warning(f"Comment for {key} still pending ({type(e).__name__})")
+            continue
+        if rec:
+            continue
+        if f.stat().st_size > MAX_FILE_BYTES:
+            state[key] = {"status": "invalid", "error": "file too large", "at": iso(now_utc())}
+            failed += 1
             continue
         try:
             data = json.loads(f.read_text())
+            if not isinstance(data, dict):
+                raise ValueError("top level must be an object")
         except Exception as e:
             state[key] = {"status": "invalid", "error": f"not valid JSON: {e}", "at": iso(now_utc())}
+            failed += 1
+            continue
+        if str(data.get("question_id")) in done_questions:
+            state[key] = {"status": "invalid", "error": "question already has a posted external forecast",
+                          "question_id": data.get("question_id"), "at": iso(now_utc())}
             failed += 1
             continue
         client = client or MetaculusClient()
         try:
             summary = build_and_post(client, data)
-            state[key] = {"status": "posted", "summary": summary, "question_id": data.get("question_id"), "at": iso(now_utc())}
-            posted += 1
-            logger.info(f"Posted external forecast {key}: {summary}")
         except Invalid as e:
             state[key] = {"status": "invalid", "error": str(e), "question_id": data.get("question_id"), "at": iso(now_utc())}
             failed += 1
             logger.warning(f"Rejected {key}: {e}")
-        except Exception as e:  # network / API: leave unrecorded so the next pass retries
-            logger.warning(f"Could not post {key} this pass ({type(e).__name__}: {e}); will retry")
-    if posted or failed:
-        state_file.parent.mkdir(parents=True, exist_ok=True)
-        state_file.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
-    logger.info(f"External forecasts: {posted} posted, {failed} rejected, {len(files)} files in inbox")
+            continue
+        except Exception as e:
+            # The prediction may or may not have reached Metaculus.
+            state[key] = {"status": "uncertain", "error": type(e).__name__, "question_id": data.get("question_id"), "at": iso(now_utc())}
+            done_questions.add(str(data.get("question_id")))
+            logger.warning(f"Prediction for {key} has an unknown outcome ({type(e).__name__}); not retrying")
+            continue
+        done_questions.add(str(data.get("question_id")))
+        comment = comment_text(data, summary)
+        try:
+            client.post_question_comment(data["post_id"], comment)
+            state[key] = {"status": "posted", "question_id": data.get("question_id"), "at": iso(now_utc())}
+        except Exception as e:
+            # The comment is rebuilt from the inbox file on retry, so no forecast content is kept in state.
+            state[key] = {"status": "comment_pending", "question_id": data.get("question_id"),
+                          "post_id": data["post_id"], "at": iso(now_utc())}
+            logger.warning(f"Prediction posted for {key}, comment pending ({type(e).__name__})")
+        posted += 1
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    state_file.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+    logger.info(f"External forecasts: {posted} posted, {failed} rejected")
     return posted
 
 
