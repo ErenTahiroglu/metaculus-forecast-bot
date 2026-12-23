@@ -2,23 +2,30 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47307,
-      "post_id": 47056,
-      "url": "https://www.metaculus.com/questions/47056",
+      "question_id": 47308,
+      "post_id": 47057,
+      "url": "https://www.metaculus.com/questions/47057",
       "tournament": "seasonal",
-      "type": "binary",
-      "title": "Will the Ninth Circuit issue its decision in xAI's appeal challenging California's AB 2013 (generative-AI training-data transparency law) before January 8, 2027?",
-      "resolution_criteria": "This resolves as Yes if the Ninth Circuit files an opinion, memorandum, or order disposing of the appeal in X.AI LLC v. Bonta, No. 26-1591, on or before January 7, 2027, according to the court docket.",
-      "fine_print": "An order dismissing the appeal counts.",
-      "background_info": "[Musk's xAI urges US appeals court to block California AI disclosure law](https://www.reuters.com/legal/government/musks-xai-urges-us-appeals-court-block-california-ai-disclosure-law-2026-11-18/)\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"ac63c878b0b63894\", \"sheet_id\": \"205\"}}`",
+      "type": "multiple_choice",
+      "title": "How many Democratic members-elect will vote for someone other than Hakeem Jeffries or answer “Present” on the first Speaker ballot of the 120th Congress?",
+      "resolution_criteria": "This question resolves to the number of Democratic members-elect the House Clerk records in the final tally of the first ballot as voting for someone other than Jeffries or answering “Present.” Members listed as “Not Voting” are excluded.",
+      "fine_print": "If no vote takes place before January 7, 2027, the question resolves as 0.",
+      "background_info": "The House elects its Speaker when the 120th Congress convenes on Jan 3, 2027. Jeffries is almost certain to win because Democrats hold about 260 seats, so the interesting uncertainty is how big the protest is. Eleven Democrats opposed him in the Nov 18 caucus vote, a twelfth said he would have, and some freshmen (e.g. Angela Gonzales-Torres, Don Leonard) have said publicly they will oppose him on the floor. Floor protest votes often shrink once leadership offers concessions, so the count could plausibly be anywhere from 0 to about 15. Count Democrats who vote for someone else, vote \"present,\" per the House Clerk's official roll call.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"6174d2a2f6444f20\", \"sheet_id\": \"209\"}}`",
       "unit": "",
-      "open_time": "2026-12-23T06:00:00Z",
-      "close_time": "2026-12-23T09:00:00Z",
-      "cp_reveal_time": "2026-12-23T09:00:00Z",
-      "spot_scoring_time": "2026-12-23T09:00:00Z",
+      "open_time": "2026-12-23T09:00:00Z",
+      "close_time": "2026-12-23T12:00:00Z",
+      "cp_reveal_time": "2026-12-23T12:00:00Z",
+      "spot_scoring_time": "2026-12-23T12:00:00Z",
       "scheduled_resolution_time": "2027-01-08T00:00:00Z",
-      "already_forecasted_by_bot": true
+      "already_forecasted_by_bot": false,
+      "options": [
+        "0",
+        "1–2",
+        "3–5",
+        "6–10",
+        "11 or more"
+      ]
     }
   ],
-  "generated_at": "2026-12-23T07:50:32.789257Z"
+  "generated_at": "2026-12-23T09:03:47.201142Z"
 }
