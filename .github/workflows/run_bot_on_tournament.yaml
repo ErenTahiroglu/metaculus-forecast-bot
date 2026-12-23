@@ -14,7 +14,7 @@ on:
 
 # Add concurrency group to prevent parallel runs
 permissions:
-  contents: write # the bridge commits the question queue and posting log to the `external` branch
+  contents: read # no repository writes from production runs
 
 concurrency:
   group: ${{ github.workflow }}
@@ -43,33 +43,12 @@ jobs:
           version: "0.13.1"
       - name: Install dependencies
         run: uv sync --locked
-      - name: Check out the external-forecaster branch
-        if: ${{ vars.EXTERNAL_BRIDGE == 'export' || vars.EXTERNAL_BRIDGE == 'live' }}
-        run: |
-          git config --global user.name "forecast-bot"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin external && git worktree add ext origin/external && git -C ext checkout -B external origin/external \
-            || echo "::warning::No external branch; the bridge is off"
       - name: Run bot (watch for new questions every 10 min)
         # Public repo: Actions minutes are free. Polling costs no LLM calls;
         # main.py only calls Gemini when an open question has no forecast yet.
         # A failed pass (e.g. Gemini 503) is retried 2 min later on the
         # fallback model; questions without a posted forecast are retried.
         run: |
-          bridge() {
-            # Fail closed. EXTERNAL_BRIDGE: off (default) = nothing; export = publish the
-            # open-question queue only; live = also post validated external forecasts.
-            mode="$(echo "${EXTERNAL_BRIDGE:-off}" | tr 'A-Z' 'a-z')"
-            case "$mode" in export|live) ;; *) return 0 ;; esac
-            [ -d ext ] || return 0
-            git -C ext pull -q --rebase origin external || return 1
-            if [ "$mode" = live ]; then uv run python external_bridge.py post ext || return 1; fi
-            uv run python external_bridge.py export ext || return 1
-            git -C ext add -A queue state
-            git -C ext diff --cached --quiet && return 0
-            git -C ext commit -q -m "bridge: queue and posting log $(date -u +%Y-%m-%dT%H:%MZ)"
-            git -C ext push -q origin external || { git -C ext pull -q --rebase origin external && git -C ext push -q origin external; }
-          }
           minutes="${WATCH_MINUTES:-290}"; [ "$minutes" -gt 290 ] && minutes=290
           end=$(( $(date +%s) + minutes*60 ))
           primary="${GEMINI_MODEL:-gemma-4-31b-it}"
@@ -78,7 +57,6 @@ jobs:
           fails=0; passes=0; failed_passes=0
           while :; do
             passes=$((passes+1))
-            bridge || echo "::warning::External bridge failed this pass"
             if [ "$fails" -ge 1 ]; then m="$fallback"; p="$fallback"; else m="$primary"; p="$primary_parser"; fi
             echo "::group::Pass $passes $(date -u +%H:%M) model=$m"
             if GEMINI_MODEL="$m" GEMINI_PARSER_MODEL="$p" timeout 45m uv run python main.py; then
@@ -117,7 +95,6 @@ jobs:
           GEMINI_GROUNDING: ${{ vars.GEMINI_GROUNDING }}
           PREDICTIONS_PER_REPORT: ${{ vars.PREDICTIONS_PER_REPORT }}
           GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
-          EXTERNAL_BRIDGE: ${{ vars.EXTERNAL_BRIDGE }}
           SUBMISSIONS_ENABLED: ${{ vars.SUBMISSIONS_ENABLED }}
           BOT_PAUSED: ${{ vars.BOT_PAUSED }}
           WATCH_MINUTES: ${{ github.event.inputs.minutes }}

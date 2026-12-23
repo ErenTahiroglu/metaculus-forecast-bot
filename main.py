@@ -17,7 +17,7 @@ from bot_helpers import (
 
 silence_noisy_dependencies()
 
-from source_reader import extract_urls, fetch_page_text
+from source_reader import extract_urls, fetch_page_text, source_reader_enabled
 import rate_limit
 import backoff
 from submission_control import submissions_allowed
@@ -133,10 +133,14 @@ class FallTemplateBot2026(ForecastBot):
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
     _structure_output_validation_samples = 1
 
+    gateway = None  # set in __main__; None = dry run (nothing is ever sent)
+
     async def forecast_questions(self, questions, return_exceptions: bool = False):
-        """One question at a time, keyed by question ID; skip per backoff.py; record each outcome."""
+        """One question at a time, keyed by question ID; skip per backoff.py; submit only via the gateway."""
         if self.skip_previously_forecasted_questions:
             questions = [q for q in questions if not q.already_forecasted]
+        if self.gateway is not None:
+            questions = [q for q in questions if self.gateway.should_forecast(q.id_of_question)]
         state = backoff.load()
         reports = []
         for q in questions:
@@ -151,10 +155,32 @@ class FallTemplateBot2026(ForecastBot):
             if not results:
                 continue
             result = results[0]
-            backoff.record(state, q.id_of_question, not isinstance(result, BaseException), now)
+            ok = not isinstance(result, BaseException)
+            if ok and self.gateway is not None:
+                ok = await asyncio.to_thread(self._submit_via_gateway, result)
+            backoff.record(state, q.id_of_question, ok, now)
             backoff.save(state)
             reports.append(result)
         return reports
+
+    def _submit_via_gateway(self, report) -> bool:
+        """True when no further forecasting is useful for this question (sent, existing, ambiguous, ...)."""
+        from candidates import Unsupported, report_to_candidate
+        from gateway import Rejected, Transient
+        qid = report.question.id_of_question
+        try:
+            outcome = self.gateway.submit(report_to_candidate(report, source="gemma"))
+        except Unsupported as e:
+            logger.warning(f"Gateway: q{qid} not submitted ({e})")
+            return True
+        except Rejected as e:
+            logger.warning(f"Gateway: q{qid} rejected: {e}")
+            return False
+        except Transient as e:
+            logger.warning(f"Gateway: q{qid} deferred: {e}")
+            return False
+        logger.info(f"Gateway: q{qid} -> {outcome}")
+        return outcome not in {"not_delivered", "claiming"}
 
     # Optional second and third model families for the forecast step. With an
     # OPENROUTER_API_KEY (free account, no card: 50 free-model requests a day),
@@ -247,7 +273,7 @@ class FallTemplateBot2026(ForecastBot):
 
     async def _read_resolution_sources(self, question: MetaculusQuestion) -> str:
         """Read the page(s) named in the resolution criteria and extract the facts that decide the question."""
-        if (os.getenv("READ_RESOLUTION_SOURCES") or "true").lower() != "true":
+        if (os.getenv("READ_RESOLUTION_SOURCES") or "true").lower() != "true" or not source_reader_enabled():
             return ""
         urls = extract_urls(
             question.resolution_criteria, question.fine_print, question.background_info, limit=2
@@ -824,6 +850,28 @@ class FallTemplateBot2026(ForecastBot):
         )
 
 
+def build_gateway(run_mode: str, client, shadow: bool = False):
+    """Journal + strict API adapter + coordinator, with the allow-list taken from the run mode."""
+    from coordination import GitHubCoordinator, LocalCoordinator
+    from gateway import Gateway, Journal
+    from metaculus_adapter import MetaculusAdapter
+    allowed = {
+        "tournament": {client.CURRENT_AI_COMPETITION_ID, client.CURRENT_MINIBENCH_ID},
+        "metaculus_cup": {client.CURRENT_METACULUS_CUP_ID},
+        "test_questions": {"bot-testing-area"},
+    }[run_mode]
+    allowed |= {a.strip() for a in (os.getenv("EXTRA_ALLOWED_TOURNAMENTS") or "").split(",") if a.strip()}
+    state_dir = os.getenv("BOT_STATE_DIR") or ".bot_state"
+    os.makedirs(state_dir, exist_ok=True)
+    journal = Journal(os.path.join(state_dir, "journal-shadow.sqlite" if shadow else "journal.sqlite"))
+    if (os.getenv("COORDINATION") or "local").strip().lower() == "github":
+        coord = GitHubCoordinator(os.getenv("COORD_REPO", ""), os.getenv("COORD_TOKEN", ""),
+                                  os.getenv("RUNTIME_ID", ""))
+    else:
+        coord = LocalCoordinator(os.getenv("RUNTIME_ID") or "local")
+    return Gateway(journal, MetaculusAdapter(), coord, allowed, shadow=shadow)
+
+
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
@@ -869,7 +917,7 @@ if __name__ == "__main__":
         research_reports_per_question=1,
         predictions_per_research_report=int(os.getenv("PREDICTIONS_PER_REPORT") or "3"),
         use_research_summary_to_forecast=False,
-        publish_reports_to_metaculus=publish_to_metaculus,
+        publish_reports_to_metaculus=False,  # never: every submission goes through gateway.py
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
@@ -894,6 +942,10 @@ if __name__ == "__main__":
     # exceptions, since return_exceptions=True) which then flows into the
     # summary printers below.
     client = MetaculusClient()
+    shadow = (os.getenv("SHADOW_MODE") or "").strip().lower() == "true"
+    if publish_to_metaculus or shadow:
+        template_bot.gateway = build_gateway(run_mode, client, shadow=shadow)
+        logger.info(f"Gateway resume: {template_bot.gateway.resume()}")
     if run_mode == "tournament":
         seasonal_tournament_reports = asyncio.run(
             template_bot.forecast_on_tournament(

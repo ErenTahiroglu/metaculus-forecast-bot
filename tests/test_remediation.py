@@ -14,7 +14,6 @@ from pathlib import Path
 os.environ.setdefault("METACULUS_TOKEN", "test-not-a-token")
 
 import backoff  # noqa: E402
-import external_bridge as eb  # noqa: E402
 import source_reader  # noqa: E402
 from forecasting_tools import BinaryQuestion, DateQuestion, MultipleChoiceQuestion, NumericQuestion  # noqa: E402
 from probability import clip_binary, floor_and_normalize  # noqa: E402
@@ -106,97 +105,6 @@ class Backoff(unittest.TestCase):
         self.assertFalse(backoff.should_skip(st, 7, NOW + timedelta(hours=5), NOW + timedelta(minutes=70)))
         backoff.record(st, 7, True, NOW)
         self.assertNotIn("7", st)
-
-
-class Bridge(unittest.TestCase):
-    def setUp(self):
-        self.d = Path(tempfile.mkdtemp())
-        os.environ["EXTERNAL_BRIDGE"] = "live"
-
-    def tearDown(self):
-        os.environ.pop("EXTERNAL_BRIDGE", None)
-
-    def run_post(self, client):
-        eb.MetaculusClient = lambda: client
-        eb.post(self.d)
-        return json.loads((self.d / "state" / "posted.json").read_text())
-
-    def test_fail_closed_by_default(self):
-        os.environ.pop("EXTERNAL_BRIDGE")
-        write(self.d, "1-20261223T0000Z.json", binary())
-        client = FakeClient(make_questions())
-        eb.MetaculusClient = lambda: client
-        self.assertEqual(eb.post(self.d), 0)
-        self.assertEqual(client.calls, [])
-        os.environ["EXTERNAL_BRIDGE"] = "LIVE "
-        self.assertTrue(eb.posting_enabled())
-
-    def test_single_prediction_per_question_any_filename(self):
-        write(self.d, "1-20261223T0000Z.json", binary(p=0.4))
-        write(self.d, "1-20261223T0100Z.json", binary(p=0.6))
-        client = FakeClient(make_questions())
-        st = self.run_post(client)
-        self.assertEqual([c for c in client.calls if c[0] == "bin"], [("bin", 1)])
-        self.assertIn("already has a posted", st["1-20261223T0100Z.json"]["error"])
-
-    def test_untrusted_filenames_symlinks_size(self):
-        write(self.d, "../evil.json", binary()) if False else None
-        write(self.d, "notes.json", binary())
-        write(self.d, "1-20261223T0000Z.json", "x" * (eb.MAX_FILE_BYTES + 1))
-        target = self.d / "secret.json"
-        target.write_text(json.dumps(binary()))
-        (self.d / "inbox" / "1-20261223T0200Z.json").symlink_to(target)
-        client = FakeClient(make_questions())
-        st = self.run_post(client)
-        self.assertNotIn("notes.json", st)
-        self.assertNotIn("1-20261223T0200Z.json", st)
-        self.assertEqual(st["1-20261223T0000Z.json"]["error"], "file too large")
-        self.assertEqual(client.calls, [])
-
-    def test_spot_deadline_and_tournament(self):
-        soon = (NOW + timedelta(minutes=2)).isoformat()
-        write(self.d, "1-20261223T0000Z.json", binary())
-        st = self.run_post(FakeClient(make_questions(spot=soon)))
-        self.assertIn("spot scoring", st["1-20261223T0000Z.json"]["error"])
-        self.d = Path(tempfile.mkdtemp())
-        write(self.d, "1-20261223T0000Z.json", binary())
-        st = self.run_post(FakeClient(make_questions(slugs=("metaculus-cup",))))
-        self.assertIn("not in an allowed tournament", st["1-20261223T0000Z.json"]["error"])
-
-    def test_numeric_bounds_and_mc_floor(self):
-        bad = dict(schema_version=1, question_id=3, post_id=13, type="numeric", rationale=R, model="m",
-                   percentiles={"10": -5, "20": 10, "40": 20, "60": 30, "80": 45, "90": 60})
-        write(self.d, "3-20261223T0000Z.json", bad)
-        mc = dict(schema_version=1, question_id=2, post_id=12, type="multiple_choice", rationale=R, model="m",
-                  probabilities={"A": 0.9, "B": 0.1, "C": 0})
-        write(self.d, "2-20261223T0000Z.json", mc)
-        nan = binary(p=float("nan"))
-        write(self.d, "1-20261223T0000Z.json", json.dumps(nan).replace("NaN", "NaN"))
-        st = self.run_post(FakeClient(make_questions()))
-        self.assertIn("closed lower bound", st["3-20261223T0000Z.json"]["error"])
-        self.assertEqual(st["2-20261223T0000Z.json"]["status"], "posted")
-        self.assertEqual(st["1-20261223T0000Z.json"]["status"], "invalid")
-
-    def test_comment_is_separate_and_state_has_no_forecast(self):
-        write(self.d, "1-20261223T0000Z.json", binary(p=0.4))
-        st = self.run_post(FakeClient(make_questions(), fail_comment=True))
-        rec = st["1-20261223T0000Z.json"]
-        self.assertEqual(rec["status"], "comment_pending")
-        self.assertNotIn("0.4", json.dumps(st))
-        self.assertNotIn("Evidence", json.dumps(st))
-        client = FakeClient(make_questions())
-        st = self.run_post(client)
-        self.assertEqual(st["1-20261223T0000Z.json"]["status"], "posted")
-        self.assertEqual(client.calls, [("comment", 11)])  # no second prediction
-
-    def test_uncertain_prediction_is_not_retried(self):
-        write(self.d, "1-20261223T0000Z.json", binary())
-        st = self.run_post(FakeClient(make_questions(), fail_predict=True))
-        self.assertEqual(st["1-20261223T0000Z.json"]["status"], "uncertain")
-        client = FakeClient(make_questions())
-        write(self.d, "1-20261223T0100Z.json", binary())
-        self.run_post(client)
-        self.assertEqual(client.calls, [])
 
 
 class SourceReader(unittest.TestCase):

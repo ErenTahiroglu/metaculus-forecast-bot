@@ -14,8 +14,10 @@ from __future__ import annotations
 import asyncio
 import ipaddress
 import logging
+import os
 import re
 import socket
+import threading
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
@@ -107,6 +109,17 @@ def clip_middle(text: str, head: int = HEAD_CHARS, tail: int = TAIL_CHARS) -> st
 MAX_REDIRECTS = 5
 ALLOWED_PORTS = {80, 443}
 TOTAL_TIMEOUT = 30.0
+DNS_TIMEOUT = 5.0
+
+
+def source_reader_enabled() -> bool:
+    """Off on personal hosts unless explicitly enabled (RT-38). On by default only on GitHub-hosted runners."""
+    v = (os.getenv("SOURCE_READER") or "").strip().lower()
+    if v in {"on", "true", "1"}:
+        return True
+    if v in {"off", "false", "0"}:
+        return False
+    return os.getenv("GITHUB_ACTIONS") == "true"
 
 
 def _host_allowed(host: str) -> bool:
@@ -153,45 +166,72 @@ def _pinned(url: str, ip: str, port: int) -> tuple[str, dict, dict]:
     return pinned, headers, ext
 
 
-async def _fetch(url: str, timeout: float, transport=None) -> tuple[str, str] | None:
-    async with httpx.AsyncClient(
-        follow_redirects=False, timeout=timeout, trust_env=False, transport=transport,
-        headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,text/csv,application/json;q=0.9,*/*;q=0.5"},
-    ) as client:
-        for _ in range(MAX_REDIRECTS + 1):
-            target = resolve_public(url)
-            if target is None:
-                logger.info(f"Resolution source {url} refused (not a public http(s) address on 80/443)")
-                return None
-            pinned, headers, ext = _pinned(url, *target)
-            async with client.stream("GET", pinned, headers=headers, extensions=ext) as resp:
-                if resp.is_redirect:
-                    loc = resp.headers.get("location")
-                    if not loc:
-                        return None
-                    url = urljoin(url, loc)
-                    continue
-                if resp.status_code >= 400:
-                    logger.info(f"Resolution source {url} returned HTTP {resp.status_code}")
-                    return None
-                ctype = resp.headers.get("content-type", "").lower()
-                if any(t in ctype for t in ("pdf", "image/", "video/", "audio/", "zip", "octet-stream")):
-                    logger.info(f"Resolution source {url} skipped (content-type {ctype})")
-                    return None
-                body = bytearray()
-                async for chunk in resp.aiter_bytes():
-                    body.extend(chunk)
-                    if len(body) >= MAX_BYTES:
-                        del body[MAX_BYTES:]
-                        break
-                return body.decode(resp.encoding or "utf-8", errors="replace"), ctype
+async def _resolve_bounded(url: str, resolver=None):
+    """Bounded DNS: getaddrinfo runs in a worker thread and is abandoned after DNS_TIMEOUT."""
+    fn = resolver or resolve_public
+    loop = asyncio.get_running_loop()
+    fut = loop.create_future()
+
+    def work():  # a daemon thread, so an abandoned lookup never delays shutdown
+        try:
+            res = fn(url)
+            loop.call_soon_threadsafe(lambda: fut.done() or fut.set_result(res))
+        except Exception:
+            loop.call_soon_threadsafe(lambda: fut.done() or fut.set_result(None))
+
+    threading.Thread(target=work, daemon=True).start()
+    try:
+        return await asyncio.wait_for(fut, DNS_TIMEOUT)
+    except asyncio.TimeoutError:
+        logger.info(f"Resolution source {url}: DNS timed out")
         return None
 
 
-async def fetch_page_text(url: str, timeout: float = 20.0, transport=None) -> str | None:
+async def _fetch(url: str, timeout: float, transport=None, verify=True, resolver=None) -> tuple[str, str] | None:
+    for _ in range(MAX_REDIRECTS + 1):
+        target = await _resolve_bounded(url, resolver)
+        if target is None:
+            logger.info(f"Resolution source {url} refused (not a public http(s) address on 80/443)")
+            return None
+        pinned, headers, ext = _pinned(url, *target)
+        headers["Accept-Encoding"] = "identity"  # no compression: the byte cap then bounds memory
+        # A fresh client (and connection pool) per hop: a TLS connection made for one
+        # hostname is never reused for another hostname that resolves to the same IP.
+        async with httpx.AsyncClient(
+            follow_redirects=False, timeout=timeout, trust_env=False, transport=transport, verify=verify,
+            headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,text/csv,application/json;q=0.9,*/*;q=0.5"},
+        ) as client, client.stream("GET", pinned, headers=headers, extensions=ext) as resp:
+            if resp.is_redirect:
+                loc = resp.headers.get("location")
+                if not loc:
+                    return None
+                url = urljoin(url, loc)
+                continue
+            if resp.status_code >= 400:
+                logger.info(f"Resolution source {url} returned HTTP {resp.status_code}")
+                return None
+            enc = resp.headers.get("content-encoding", "").strip().lower()
+            if enc not in {"", "identity"}:
+                logger.info(f"Resolution source {url} refused (compressed body: {enc})")
+                return None
+            ctype = resp.headers.get("content-type", "").lower()
+            if any(t in ctype for t in ("pdf", "image/", "video/", "audio/", "zip", "octet-stream")):
+                logger.info(f"Resolution source {url} skipped (content-type {ctype})")
+                return None
+            body = bytearray()
+            async for chunk in resp.aiter_bytes():  # identity encoding only, so these are the raw bytes
+                body.extend(chunk)
+                if len(body) >= MAX_BYTES:
+                    del body[MAX_BYTES:]
+                    break
+            return body.decode(resp.encoding or "utf-8", errors="replace"), ctype
+    return None
+
+
+async def fetch_page_text(url: str, timeout: float = 20.0, transport=None, verify=True, resolver=None) -> str | None:
     """One bounded streaming GET per hop, connected to the validated IP (no DNS rebinding window)."""
     try:
-        raw = await asyncio.wait_for(_fetch(url, timeout, transport), TOTAL_TIMEOUT)
+        raw = await asyncio.wait_for(_fetch(url, timeout, transport, verify, resolver), TOTAL_TIMEOUT)
         if raw is None:
             return None
         text, ctype = raw

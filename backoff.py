@@ -57,12 +57,12 @@ def effective_deadline(close_time, spot_time) -> datetime | None:
 
 
 def should_skip(state: dict, qid: int, deadline: datetime | None, now: datetime) -> bool:
+    if deadline is not None and deadline <= now:  # checked first, also for questions with no failure record
+        return True
     rec = state.get(str(qid))
     if not rec:
         return False
     if rec.get("total", 0) >= MAX_TOTAL_ATTEMPTS:
-        return True
-    if deadline is not None and deadline <= now:
         return True
     last = datetime.fromisoformat(rec["last"]) if rec.get("last") else None
     if deadline is not None and deadline - now <= timedelta(minutes=LAST_CHANCE_MIN):
