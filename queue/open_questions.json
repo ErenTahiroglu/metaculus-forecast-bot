@@ -2,30 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47308,
-      "post_id": 47057,
-      "url": "https://www.metaculus.com/questions/47057",
+      "question_id": 47489,
+      "post_id": 47243,
+      "url": "https://www.metaculus.com/questions/47243",
       "tournament": "seasonal",
-      "type": "multiple_choice",
-      "title": "How many Democratic members-elect will vote for someone other than Hakeem Jeffries or answer “Present” on the first Speaker ballot of the 120th Congress?",
-      "resolution_criteria": "This question resolves to the number of Democratic members-elect the House Clerk records in the final tally of the first ballot as voting for someone other than Jeffries or answering “Present.” Members listed as “Not Voting” are excluded.",
-      "fine_print": "If no vote takes place before January 7, 2027, the question resolves as 0.",
-      "background_info": "The House elects its Speaker when the 120th Congress convenes on Jan 3, 2027. Jeffries is almost certain to win because Democrats hold about 260 seats, so the interesting uncertainty is how big the protest is. Eleven Democrats opposed him in the Nov 18 caucus vote, a twelfth said he would have, and some freshmen (e.g. Angela Gonzales-Torres, Don Leonard) have said publicly they will oppose him on the floor. Floor protest votes often shrink once leadership offers concessions, so the count could plausibly be anywhere from 0 to about 15. Count Democrats who vote for someone else, vote \"present,\" per the House Clerk's official roll call.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"6174d2a2f6444f20\", \"sheet_id\": \"209\"}}`",
+      "type": "binary",
+      "title": "Will any Democrat file with the Kentucky Secretary of State to run for Attorney General before the January 8, 2027 filing deadline?",
+      "resolution_criteria": "Resolves YES if at least one candidate affiliated with the Democratic Party files candidacy papers with the Kentucky Secretary of State for the 2027 Democratic primary for Kentucky Attorney General before the filing deadline (4:00 p.m. local time, January 8, 2027). The authoritative source is the Secretary of State's candidate filings page for Attorney General (https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=7), and its \"Date Filed\" column determines the filing date. If that page is unavailable, or no longer shows a filing because the candidate was removed, archived snapshots of the page or [credible sources](https://www.metaculus.com/faq/#definitions) are used instead. Resolves NO if no Democrat has filed by the deadline.",
+      "fine_print": "If any Democrat's \"Date Filed\" for Attorney General is before December 23, 2026, the question is annulled. A filing counts even if the candidate later withdraws, is disqualified, or is removed from the ballot. Registering with the Kentucky Registry of Election Finance (KREF), or announcing publicly without filing with the Secretary of State, does not count.",
+      "background_info": "Kentucky elects its Attorney General in odd-numbered years. The next general election is November 2, 2027, and the party primaries are on May 18, 2027. To get on a Republican or Democratic primary ballot, candidates file with the Kentucky Secretary of State. They submit Form SBE 66, a $500 fee, and the signatures of two registered voters from the same party. The filing window opened November 4, 2026 and closes at 4:00 p.m. local time on Friday, January 8, 2027.\n\nRepublican Attorney General Russell Coleman announced his reelection bid on June 26, 2026, reporting $500,000 cash on hand. He filed on November 30, 2026, the same day as gubernatorial candidate James Comer and the other Republican statewide incumbents. As of mid-December 2026, Coleman is the only candidate on the Secretary of State's Attorney General filings page. Recent coverage found no Democratic challenger who had announced or registered with the state campaign finance registry (KREF). That includes the Courier-Journal (Nov 30), Hellbender Newsroom (Nov 24), KentuckyTalks (Dec 1) and politics.ky. Democrats have announced candidates for some other statewide offices: Lt. Gov. Jacqueline Coleman and Rocky Adkins for governor, Adam Moore for the open Secretary of State seat, and Erin Petrey for Treasurer.\n\nKentucky Democrats have run an Attorney General candidate in every recent cycle: Andy Beshear in 2015, Greg Stumbo in 2019 and Pamela Stevenson in 2023. Kentucky candidates often file close to the deadline. On the other hand, the party's down-ballot bench has weakened, and Coleman is a well-funded incumbent in a strongly Republican state.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"7551814c6386e62d\", \"sheet_id\": \"231\"}}`",
       "unit": "",
-      "open_time": "2026-12-23T09:00:00Z",
-      "close_time": "2026-12-23T12:00:00Z",
-      "cp_reveal_time": "2026-12-23T12:00:00Z",
-      "spot_scoring_time": "2026-12-23T12:00:00Z",
+      "open_time": "2026-12-23T12:00:00Z",
+      "close_time": "2026-12-23T15:00:00Z",
+      "cp_reveal_time": "2026-12-23T15:00:00Z",
+      "spot_scoring_time": "2026-12-23T15:00:00Z",
       "scheduled_resolution_time": "2027-01-08T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "options": [
-        "0",
-        "1–2",
-        "3–5",
-        "6–10",
-        "11 or more"
-      ]
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-23T09:24:18.285901Z"
+  "generated_at": "2026-12-23T12:01:18.118804Z"
 }
