@@ -2,23 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47492,
-      "post_id": 47246,
-      "url": "https://www.metaculus.com/questions/47246",
+      "question_id": 47493,
+      "post_id": 47247,
+      "url": "https://www.metaculus.com/questions/47247",
       "tournament": "seasonal",
       "type": "binary",
-      "title": "Will the Lean FRO and/or the Mathlib Initiative publish a statement confirming OpenAI's Lean proof of the extended Riemann hypothesis between December 24, 2026 and January 7, 2027?",
-      "resolution_criteria": "This question resolves Yes if, from December 24, 2026 through January 7, 2027 inclusive, UTC, Lean FRO or the Mathlib Initiative, alone or jointly, publishes an official statement affirming that [OpenAI’s family 384 Lean proof](https://github.com/openai/math/blob/main/lean/docs/384.md) establishes the extended Riemann hypothesis (ERH) for the Dedekind zeta functions of all number fields. Otherwise it resolves No.",
-      "fine_print": "Use the [Lean community blog](https://leanprover-community.github.io/blog/), [Lean FRO](https://lean-lang.org/fro/), [Mathlib Initiative](https://mathlib-initiative.org/) or [credible sources](https://www.metaculus.com/faq/#definitions) documenting an official statement. Exclude personal views, unchanged reposts, third-party checks alone, reports of compilation or kernel acceptance alone, and endorsements limited to the classical RH or Dirichlet GRH. A statement leaving open whether the formal theorem expresses the intended ERH does not qualify. A disclaimer limited to the informal paper does not disqualify an endorsement.",
-      "background_info": "[MIT’s verification report](https://math.mit.edu/~drew/erh/) distinguishes successful machine checks from the question of whether the checked statements express the intended mathematical claim. The organizations previously [commented on a different proof](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).        \nOn December 12, 2026, OpenAI released a separate Lean proof in its openai/math repository (https://github.com/openai/math/blob/main/lean/docs/384.md). This is family 384: about 1,081–1,083 modules and roughly 200,000 lines. It claims the extended Riemann hypothesis for the Dedekind zeta functions of all number fields. It also claims the classical RH, GRH for primitive Dirichlet characters, and results on Hecke and Artin L-functions. Two independent checks were run the same day, and neither found a failure:\n- Drew Sutherland at MIT (https://math.mit.edu/~drew/erh) reported \"all pass\".\n- Michael Rubinstein at Waterloo (https://www.math.uwaterloo.ca/~mrubinst/openai_erh) reported \"complete; every check passed\". Comparator and five kernel checkers accepted the proof, and the RH statement uses Mathlib's own definition.\n\nCommentators such as riemann.wiki point out that no one has formally reviewed whether OpenAI's custom ERH challenge definitions faithfully capture the ERH. As of mid-December 2026, the newest Lean community blog post was dated December 9 and was about cache infrastructure. Neither organization had issued a statement about OpenAI's files. The question window covers the holiday period.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"41600532d2f0c145\", \"sheet_id\": \"230\"}}`",
+      "title": "Will the Case-Shiller home price index for Tampa rise year over year in October 2026?",
+      "resolution_criteria": "This question resolves Yes if the 1-Year Change (%) shown for Tampa in the metropolitan-area table of the first [S&P Cotality Case-Shiller release](https://press.spglobal.com/) reporting that city’s October 2026 annual change is greater than zero. Otherwise it resolves No.",
+      "fine_print": "Use the displayed annual percentage change for the series without seasonal adjustment. Both 0.00% and −0.00% resolve No. If the figure is missing, wait for its first publication. An exact copy of the S&P table may be used. Do not recompute the change from index levels. Ignore subsequent revisions.",
+      "background_info": "In [September 2026](https://press.spglobal.com/2026-11-24-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-September-2026), Tampa’s annual change was −0.16%. [FRED](https://fred.stlouisfed.org/data/TPXRNSA) showed an October 2025 index level of about 368.20 as of December 17, 2026. S&P can revise prior values.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"fb92efc23e5056c0\", \"sheet_id\": \"223\"}}`",
       "unit": "",
-      "open_time": "2026-12-23T21:00:00Z",
-      "close_time": "2026-12-24T00:00:00Z",
-      "cp_reveal_time": "2026-12-24T00:00:00Z",
-      "spot_scoring_time": "2026-12-24T00:00:00Z",
-      "scheduled_resolution_time": "2027-01-08T00:00:00Z",
-      "already_forecasted_by_bot": true
+      "open_time": "2026-12-24T00:00:00Z",
+      "close_time": "2026-12-24T03:00:00Z",
+      "cp_reveal_time": "2026-12-24T03:00:00Z",
+      "spot_scoring_time": "2026-12-24T03:00:00Z",
+      "scheduled_resolution_time": "2026-12-29T00:00:00Z",
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-23T22:11:01.744112Z"
+  "generated_at": "2026-12-24T00:06:32.459115Z"
 }
