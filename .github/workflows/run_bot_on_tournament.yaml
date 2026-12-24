@@ -14,7 +14,7 @@ on:
 
 # Add concurrency group to prevent parallel runs
 permissions:
-  contents: write # the bridge commits the question queue and posting log to the `external` branch
+  contents: read # no repository writes; the external bridge stays off (PR #4)
 
 concurrency:
   group: ${{ github.workflow }}
@@ -26,7 +26,7 @@ jobs:
   forecast_job:
     # Participation form submitted on 2026-12-10: scheduled runs enabled.
     # To pause: set repo variable BOT_PAUSED=true
-    if: vars.BOT_PAUSED != 'true' || github.event_name == 'workflow_dispatch'
+    if: vars.BOT_PAUSED != 'true' # applies to manual dispatch too
     runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
     timeout-minutes: 345
     steps: # sets up the steps that will be run in order
