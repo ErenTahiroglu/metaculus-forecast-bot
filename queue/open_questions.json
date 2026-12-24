@@ -2,23 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47495,
-      "post_id": 47249,
-      "url": "https://www.metaculus.com/questions/47249",
+      "question_id": 47496,
+      "post_id": 47250,
+      "url": "https://www.metaculus.com/questions/47250",
       "tournament": "seasonal",
       "type": "binary",
-      "title": "Will the Case-Shiller home price index for Phoenix fall year over year in October 2026?",
-      "resolution_criteria": "This question resolves Yes if the 1-Year Change (%) shown for Phoenix in the metropolitan-area table of the first [S&P Cotality Case-Shiller release](https://press.spglobal.com/) reporting that city’s October 2026 annual change is less than zero. Otherwise it resolves No.",
-      "fine_print": "Use the displayed annual percentage change for the series without seasonal adjustment. Both 0.00% and −0.00% resolve No. If the figure is missing, wait for its first publication. An exact copy of the S&P table may be used. Do not recompute the change from index levels. Ignore subsequent revisions.",
-      "background_info": "In [September 2026](https://press.spglobal.com/2026-11-24-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-September-2026), Phoenix’s annual change was +0.44%. [FRED](https://fred.stlouisfed.org/data/PHXRNSA) showed an October 2025 index level of about 324.68 as of December 17, 2026. S&P can revise prior values.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"15964d123d64d1d7\", \"sheet_id\": \"224\"}}`",
+      "title": "Will Arbor Realty Trust declare dividends on all of its Series D, E and F preferred stock between December 20, 2026 and January 7, 2027?",
+      "resolution_criteria": "This question resolves YES if, between December 20, 2026 and January 7, 2027 (inclusive, US Eastern Time), Arbor Realty Trust, Inc. (NYSE: ABR) publicly announces that its Board of Directors has declared dividends on **each** of its Series D, Series E, and Series F cumulative redeemable preferred stock for the dividend period ending January 29, 2027 (i.e., accruing from October 30, 2026; normally payable on or around January 30, 2027). Resolution will be based on Arbor's [preferred dividends page](https://ir.arbor.com/investor-relations/dividends/preferred-dividends), its press releases, or its SEC filings, or else on [credible sources](https://www.metaculus.com/faq/#definitions). The question resolves NO if no such declaration covering all three series is announced in that window, including if Arbor declares dividends on only some of the series, announces a suspension or deferral of preferred dividends, or makes no announcement before January 8, 2027.",
+      "fine_print": "If Arbor announces the declaration for this dividend period for all three series before December 20, 2026, the question is annulled. The dividend amount per share does not matter (the Series F amount will differ from prior quarters because of its switch to a floating rate). A declaration that covers only earlier periods, such as one that only pays arrears, does not count.",
+      "background_info": "Arbor Realty Trust (ABR) is a multifamily-focused commercial mortgage REIT. It has three series of cumulative redeemable preferred stock outstanding: Series D (6.375%), Series E (6.25%) and Series F (6.25% fixed-to-floating; since October 30, 2026 it accrues at 3-month term SOFR + 5.442%, with a 6.125% floor). Quarterly preferred dividends total about $10.3 million and are paid around the 30th of January, April, July and October. Record dates are usually the 15th of the payment month.\n\nRecent declaration dates for the January payment were December 30, 2024 and December 29, 2025. Later 2026 declarations came on March 30 and June 29, 2026. The October 2026 dividend was declared on October 5, 2026, later than the usual end-of-quarter timing, with a record date of October 15 and payment on October 30, 2026. This question asks whether a declaration comes by January 8, 2027. A late declaration (for example on January 9–14, before a January 15 record date) would still resolve this question NO, so both whether Arbor declares and when it declares matter. Every scheduled preferred dividend has been paid so far. Per-share amounts have been Series D $0.3984375, Series E $0.390625 and Series F $0.390625.\n\nArbor is under serious financial stress. It reported a Q3 2026 GAAP net loss of about $85 million. On October 30, 2026 it suspended its common dividend \"to preserve capital\" ahead of upcoming debt maturities. The Q3 10-Q shows about $889 million of debt due by December 31, 2026 and about $5.4 billion due in 2027. In early December 2026, Fitch downgraded Arbor to B+ from BB and placed it on Rating Watch Negative. Fitch cited $275 million of notes due March 2027 and $250 million due October 2027, with near-term liquidity covering maturities only about 1.1 times. Non-performing loans were about $648 million, plus about $500 million of REO. Quarter-end cash was about $440 million. The common stock closed at about $0.67 on December 14, 2026. The Series D and E preferreds were trading around $5.10–$5.20 on December 11, 2026, against $25 par. Because the preferreds are cumulative, any skipped dividends would accrue as arrears. A December 7, 2026 Seeking Alpha article noted that the preferred dividends \"remain current, but management has not clarified their future.\"\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"b66b05d7de80267e\", \"sheet_id\": \"220\"}}`",
       "unit": "",
-      "open_time": "2026-12-24T06:00:00Z",
-      "close_time": "2026-12-24T09:00:00Z",
-      "cp_reveal_time": "2026-12-24T09:00:00Z",
-      "spot_scoring_time": "2026-12-24T09:00:00Z",
-      "scheduled_resolution_time": "2026-12-29T00:00:00Z",
-      "already_forecasted_by_bot": true
+      "open_time": "2026-12-24T09:00:00Z",
+      "close_time": "2026-12-24T12:00:00Z",
+      "cp_reveal_time": "2026-12-24T12:00:00Z",
+      "spot_scoring_time": "2026-12-24T12:00:00Z",
+      "scheduled_resolution_time": "2027-01-08T00:00:00Z",
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-24T06:40:44.073879Z"
+  "generated_at": "2026-12-24T10:40:18.135693Z"
 }
