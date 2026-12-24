@@ -2,23 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47493,
-      "post_id": 47247,
-      "url": "https://www.metaculus.com/questions/47247",
+      "question_id": 47494,
+      "post_id": 47248,
+      "url": "https://www.metaculus.com/questions/47248",
       "tournament": "seasonal",
       "type": "binary",
-      "title": "Will the Case-Shiller home price index for Tampa rise year over year in October 2026?",
-      "resolution_criteria": "This question resolves Yes if the 1-Year Change (%) shown for Tampa in the metropolitan-area table of the first [S&P Cotality Case-Shiller release](https://press.spglobal.com/) reporting that city’s October 2026 annual change is greater than zero. Otherwise it resolves No.",
-      "fine_print": "Use the displayed annual percentage change for the series without seasonal adjustment. Both 0.00% and −0.00% resolve No. If the figure is missing, wait for its first publication. An exact copy of the S&P table may be used. Do not recompute the change from index levels. Ignore subsequent revisions.",
-      "background_info": "In [September 2026](https://press.spglobal.com/2026-11-24-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-September-2026), Tampa’s annual change was −0.16%. [FRED](https://fred.stlouisfed.org/data/TPXRNSA) showed an October 2025 index level of about 368.20 as of December 17, 2026. S&P can revise prior values.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"fb92efc23e5056c0\", \"sheet_id\": \"223\"}}`",
+      "title": "Will the Bank of Japan’s December 2026 Summary of Opinions use the word “neutral” at least five times?",
+      "resolution_criteria": "This question resolves Yes if the word “neutral” appears at least five times in the Bank of Japan’s first official English [Summary of Opinions](https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/index.htm) for its December 17–18, 2026 Monetary Policy Meeting. Otherwise it resolves No.",
+      "fine_print": "Count every occurrence of the word in the published document, including footnotes, regardless of capitalization or context. Count words separated by punctuation or hyphens, but exclude longer words such as “neutrality.” Use the document text only, excluding metadata and the surrounding webpage. Wait for the English text if delayed and ignore later revisions.",
+      "background_info": "The Bank of Japan [scheduled the summary](https://www.boj.or.jp/en/about/calendar/index.htm) for December 28 at 8:50 a.m. Japan time. The English summaries used the word five times in [June](https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260616.pdf), once in [July](https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260731.pdf), four times in [September](https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260918.pdf) and six times in [October](https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261030.pdf).        \nThe BoJ has since raised its policy rate to around 1.25% (September 2026). Ahead of the December 17–18, 2026 Monetary Policy Meeting, 53 of 54 economists surveyed by Bloomberg expected a hike to 1.5%, and many expect another hike in March 2027. As rates rise, market debate about how far the BoJ will go has centred on the \"neutral\" rate: the level that neither stimulates nor restrains the economy. Ueda has often discussed it out loud. In December 2025 he told parliament the neutral rate can only be estimated within a \"fairly wide range\". At his October 30, 2026 press conference he said the BoJ still needs \"to work towards narrowing the gap between our policy rate and the neutral rate.\" Reuters (Nov 2, 2026) reported that uncertainty about the neutral rate makes the BoJ's outlook harder to read. A former BoJ economist expects rates to peak around 2%.\n\nUeda's prepared speeches, however, often describe policy in terms of \"real interest rates\" and \"accommodative financial conditions\" without explicitly naming the neutral rate. Some earlier BoJ speeches have used phrases such as \"neutral range\" or \"natural rate of interest\". His November 30, 2026 Nagoya speech (https://www.boj.or.jp/en/about/press/koen_2026/ko261130a.htm) said underlying CPI inflation is \"generally consistent\" with 2%, that real rates remain low, and that the Bank \"will continue to raise the policy interest rate.\" The BoJ usually posts the English text of a speech on its website the same day. Ueda's post-meeting press conference happens before the question window and does not count.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"db61732339c5da75\", \"sheet_id\": \"219\"}}`",
       "unit": "",
-      "open_time": "2026-12-24T00:00:00Z",
-      "close_time": "2026-12-24T03:00:00Z",
-      "cp_reveal_time": "2026-12-24T03:00:00Z",
-      "spot_scoring_time": "2026-12-24T03:00:00Z",
-      "scheduled_resolution_time": "2026-12-29T00:00:00Z",
-      "already_forecasted_by_bot": true
+      "open_time": "2026-12-24T03:00:00Z",
+      "close_time": "2026-12-24T06:00:00Z",
+      "cp_reveal_time": "2026-12-24T06:00:00Z",
+      "spot_scoring_time": "2026-12-24T06:00:00Z",
+      "scheduled_resolution_time": "2026-12-28T00:00:00Z",
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-24T00:33:18.032808Z"
+  "generated_at": "2026-12-24T03:06:05.303118Z"
 }
