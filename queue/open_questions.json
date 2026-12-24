@@ -2,27 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47498,
-      "post_id": 47252,
-      "url": "https://www.metaculus.com/questions/47252",
+      "question_id": 47499,
+      "post_id": 47253,
+      "url": "https://www.metaculus.com/questions/47253",
       "tournament": "seasonal",
-      "type": "numeric",
-      "title": "What will be the closing price of Praxis Precision Medicines (NASDAQ: PRAX) stock on December 29, 2026?",
-      "resolution_criteria": "This question resolves to the official closing price, in US dollars per share, of Praxis Precision Medicines, Inc. common stock (NASDAQ: PRAX) for the trading session of December 29, 2026, as shown in the \"Close\" column of the Yahoo Finance historical data page (https://finance.yahoo.com/quote/PRAX/history/). For example, a close of $374.47 resolves as 374.47. If Yahoo Finance is unavailable, the closing price reported by Nasdaq or other [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
-      "fine_print": "If a stock split or reverse split takes effect between December 12 and December 29, 2026, the closing price will be adjusted to pre-split share terms. If PRAX is acquired or delisted before December 29, 2026, the question resolves to the last official closing price on NASDAQ before delisting; if the acquisition is completed in cash, the per-share cash consideration is used instead.",
-      "background_info": "On [December 15](https://www.globenewswire.com/news-release/2026/12/15/3422233/0/en/praxis-precision-medicines-provides-regulatory-and-clinical-update.html), Praxis announced that the FDA had issued a Complete Response Letter for relutrigine. PRAX closed at $388.65 that day and $355.35 on December 16. The company said the target action date for ulixacaltamide remained January 29, 2027.        \nRecent PRAX closes: Nov 4, 2026 $284.79; Nov 24 $344.49 (+12.2% that day); Dec 1 $389.36; Dec 2 $401.71 (52-week intraday high of $408.74); Dec 3 $387.12; Dec 4 $392.43; Dec 7 $392.89; Dec 8 $374.47. The year-end 2025 close was $294.74. The stock dropped about 32% from early September to mid-October 2026 before rallying about 38% in the 30 days to December 4. Market cap is about $11 billion, and cash, equivalents and marketable securities were about $1.3 billion as of September 30, 2026 (runway into 2028). Q3 2026 net loss was $94.2 million.\n\nDecember 29, 2026 is a Tuesday and a regular NASDAQ trading day.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"bf0221d0f306c7df\", \"sheet_id\": \"214\"}}`",
-      "unit": "$",
-      "open_time": "2026-12-24T15:00:00Z",
-      "close_time": "2026-12-24T18:00:00Z",
-      "cp_reveal_time": "2026-12-24T18:00:00Z",
-      "spot_scoring_time": "2026-12-24T18:00:00Z",
-      "scheduled_resolution_time": "2026-12-29T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 250.0,
-      "upper_bound": 500.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
+      "type": "binary",
+      "title": "Will Maariv publish a Lazar Research Knesset seat projection from December 26, 2026 through January 6, 2027?",
+      "resolution_criteria": "This question resolves Yes if [Maariv](https://www.maariv.co.il/news/politics) publishes a new Lazar Research poll on maariv.co.il from December 26, 2026 through January 6, 2027 inclusive, Israel time. The poll must be conducted for Maariv and project Knesset seats for the current party lineup, including a seat total for Likud. Otherwise it resolves No.",
+      "fine_print": "Use the original online publication time. Lazar Research may work with Panel4All or another fieldwork partner. Exclude polls limited to approval, voting percentages or hypothetical party lineups, and exclude reposts or updates of polls first published before the window. If the article is inaccessible, [credible sources](https://www.metaculus.com/faq/#definitions) identifying the poll, its original publication date and a qualifying seat projection may be used.",
+      "background_info": "The [December 11 Maariv survey](https://www.jpost.com/israel-news/politics-and-diplomacy/article-917854) asked about the new government. The proposed window contains one Friday, January 1, a usual publication day for Maariv polls.\nOn December 10, 2026, the Knesset approved Eisenkot's government (Israel's 38th) by 58–50, relying on outside support from Arab parties. Post-election seat polls have shown Likud rising: Direct Polls (Nov 3) Likud 28; TrendZone (late Nov) Likud 31; Kantar/Dudi Hasid (Dec 8) Likud 31, Yashar 24, Netanyahu bloc 57; and a DRI poll (Dec 7) Likud 32 with the Netanyahu bloc at 63.\n\nMaariv has commissioned weekly polls from Lazar Research (with Panel4All) since 2023, usually published on Fridays (December 25, 2026 and January 1, 2027 are Fridays). Since the election, Maariv/Lazar has published at least one opinion survey (Dec 11: 47% oppose the Eisenkot government, 43% support it; only 19% expect it to serve a full term; 35% of Eisenkot-bloc voters would change their vote), but it is not clear that Maariv/Lazar has resumed regular seat projections; historically Lazar's numbers for Likud have been somewhat lower than other pollsters'. Poll aggregator: https://israelielections.com/2026/polls/.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"2fdb2f75a8737b93\", \"sheet_id\": \"221\"}}`",
+      "unit": "",
+      "open_time": "2026-12-24T18:00:00Z",
+      "close_time": "2026-12-24T21:00:00Z",
+      "cp_reveal_time": "2026-12-24T21:00:00Z",
+      "spot_scoring_time": "2026-12-24T21:00:00Z",
+      "scheduled_resolution_time": "2027-01-07T00:00:00Z",
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-24T17:50:21.333030Z"
+  "generated_at": "2026-12-24T18:00:49.835578Z"
 }
