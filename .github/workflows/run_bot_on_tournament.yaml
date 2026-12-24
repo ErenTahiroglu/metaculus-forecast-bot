@@ -14,7 +14,7 @@ on:
 
 # Add concurrency group to prevent parallel runs
 permissions:
-  contents: write # the bridge commits the question queue and posting log to the `external` branch
+  contents: read # no repository writes; the external bridge stays off (PR #4)
 
 concurrency:
   group: ${{ github.workflow }}
@@ -26,7 +26,7 @@ jobs:
   forecast_job:
     # Participation form submitted on 2026-12-10: scheduled runs enabled.
     # To pause: set repo variable BOT_PAUSED=true
-    if: vars.BOT_PAUSED != 'true' || github.event_name == 'workflow_dispatch'
+    if: vars.BOT_PAUSED != 'true' # applies to manual dispatch too
     runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
     timeout-minutes: 345
     steps: # sets up the steps that will be run in order
@@ -43,6 +43,8 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
       - name: Check out the external-forecaster branch
+        # Off unless the repo variable EXTERNAL_BRIDGE is "export" or "live".
+        if: ${{ vars.EXTERNAL_BRIDGE == 'export' || vars.EXTERNAL_BRIDGE == 'live' }}
         run: |
           git config --global user.name "forecast-bot"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,9 +57,13 @@ jobs:
         # fallback model; questions without a posted forecast are retried.
         run: |
           bridge() {
+            # Fail closed. EXTERNAL_BRIDGE unset/other = do nothing; export = queue only;
+            # live = also post external forecasts.
+            mode="$(printf '%s' "${EXTERNAL_BRIDGE:-off}" | tr 'A-Z' 'a-z')"
+            case "$mode" in export|live) ;; *) return 0 ;; esac
             [ -d ext ] || return 0
             git -C ext pull -q --rebase origin external || return 1
-            uv run python external_bridge.py post ext || return 1
+            if [ "$mode" = live ]; then uv run python external_bridge.py post ext || return 1; fi
             uv run python external_bridge.py export ext || return 1
             git -C ext add -A queue state
             git -C ext diff --cached --quiet && return 0
@@ -111,4 +117,5 @@ jobs:
           GEMINI_GROUNDING: ${{ vars.GEMINI_GROUNDING }}
           PREDICTIONS_PER_REPORT: ${{ vars.PREDICTIONS_PER_REPORT }}
           GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+          EXTERNAL_BRIDGE: ${{ vars.EXTERNAL_BRIDGE }}
           WATCH_MINUTES: ${{ github.event.inputs.minutes }}
