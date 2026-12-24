@@ -2,23 +2,27 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47497,
-      "post_id": 47251,
-      "url": "https://www.metaculus.com/questions/47251",
+      "question_id": 47498,
+      "post_id": 47252,
+      "url": "https://www.metaculus.com/questions/47252",
       "tournament": "seasonal",
-      "type": "binary",
-      "title": "Will a Met Office snow or ice warning be in force anywhere in the UK on New Year’s Day 2027?",
-      "resolution_criteria": "This question resolves as Yes if a yellow, amber or red [Met Office warning](https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings) listing snow or ice is in force anywhere in the UK at any point for January 1, 2027. This includes combined hazards and warnings issued earlier. It excludes cancelled warnings that never took effect that day.",
-      "fine_print": "",
-      "background_info": "The Met Office issues National Severe Weather Warnings (yellow, amber, red) for hazards including rain, wind, snow, ice, fog, thunderstorms and extreme heat; snow and ice can be warned separately or in combination. Warnings are published on the Met Office UK warnings page (https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings), which shows a seven-day outlook.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"e3a6ab8400c35c83\", \"sheet_id\": \"217\"}}`",
-      "unit": "",
-      "open_time": "2026-12-24T12:00:00Z",
-      "close_time": "2026-12-24T15:00:00Z",
-      "cp_reveal_time": "2026-12-24T15:00:00Z",
-      "spot_scoring_time": "2026-12-24T15:00:00Z",
-      "scheduled_resolution_time": "2027-01-01T00:00:00Z",
-      "already_forecasted_by_bot": true
+      "type": "numeric",
+      "title": "What will be the closing price of Praxis Precision Medicines (NASDAQ: PRAX) stock on December 29, 2026?",
+      "resolution_criteria": "This question resolves to the official closing price, in US dollars per share, of Praxis Precision Medicines, Inc. common stock (NASDAQ: PRAX) for the trading session of December 29, 2026, as shown in the \"Close\" column of the Yahoo Finance historical data page (https://finance.yahoo.com/quote/PRAX/history/). For example, a close of $374.47 resolves as 374.47. If Yahoo Finance is unavailable, the closing price reported by Nasdaq or other [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
+      "fine_print": "If a stock split or reverse split takes effect between December 12 and December 29, 2026, the closing price will be adjusted to pre-split share terms. If PRAX is acquired or delisted before December 29, 2026, the question resolves to the last official closing price on NASDAQ before delisting; if the acquisition is completed in cash, the per-share cash consideration is used instead.",
+      "background_info": "On [December 15](https://www.globenewswire.com/news-release/2026/12/15/3422233/0/en/praxis-precision-medicines-provides-regulatory-and-clinical-update.html), Praxis announced that the FDA had issued a Complete Response Letter for relutrigine. PRAX closed at $388.65 that day and $355.35 on December 16. The company said the target action date for ulixacaltamide remained January 29, 2027.        \nRecent PRAX closes: Nov 4, 2026 $284.79; Nov 24 $344.49 (+12.2% that day); Dec 1 $389.36; Dec 2 $401.71 (52-week intraday high of $408.74); Dec 3 $387.12; Dec 4 $392.43; Dec 7 $392.89; Dec 8 $374.47. The year-end 2025 close was $294.74. The stock dropped about 32% from early September to mid-October 2026 before rallying about 38% in the 30 days to December 4. Market cap is about $11 billion, and cash, equivalents and marketable securities were about $1.3 billion as of September 30, 2026 (runway into 2028). Q3 2026 net loss was $94.2 million.\n\nDecember 29, 2026 is a Tuesday and a regular NASDAQ trading day.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"bf0221d0f306c7df\", \"sheet_id\": \"214\"}}`",
+      "unit": "$",
+      "open_time": "2026-12-24T15:00:00Z",
+      "close_time": "2026-12-24T18:00:00Z",
+      "cp_reveal_time": "2026-12-24T18:00:00Z",
+      "spot_scoring_time": "2026-12-24T18:00:00Z",
+      "scheduled_resolution_time": "2026-12-29T00:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 250.0,
+      "upper_bound": 500.0,
+      "open_lower_bound": true,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-24T12:44:01.395699Z"
+  "generated_at": "2026-12-24T15:00:53.697148Z"
 }
