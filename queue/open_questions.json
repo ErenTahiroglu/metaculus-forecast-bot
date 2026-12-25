@@ -1,24 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47504,
-      "post_id": 47258,
-      "url": "https://www.metaculus.com/questions/47258",
-      "tournament": "seasonal",
-      "type": "binary",
-      "title": "Will South Korea’s National Assembly pass at least 20 bills in the last six days of 2026?",
-      "resolution_criteria": "This question resolves Yes if South Korea’s National Assembly passes at least 20 distinct legislative bills in plenary session from December 26 through December 31, 2026, inclusive, Korea Standard Time. Otherwise it resolves No.",
-      "fine_print": "Use the [National Assembly’s bill records](https://likms.assembly.go.kr/bill/main.do). Count bills (법률안) with a plenary decision date in the window and a result of 원안가결 or 수정가결. Count an adopted committee substitute once. Exclude proposals discarded in its favor, budgets, motions and resolutions. If no plenary session is held, resolve No. If the database is unavailable or incomplete, use official plenary records or [credible sources](https://www.metaculus.com/faq/#definitions) reporting the number of bills passed.",
-      "background_info": "On December 14 the [Seoul Economic Daily](https://en.sedaily.com/politics/2026/12/14/year-end-assembly-freezes-after-chief-justice-impeachment) reported 189 pending agenda items, including 175 bills. The Democratic Party planned plenary sessions for December 22 and 29, and the opposition threatened filibusters. Only the latter date falls within the question window.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"d7556808e4f7c892\", \"sheet_id\": \"218\"}}`",
-      "unit": "",
-      "open_time": "2026-12-25T18:00:00Z",
-      "close_time": "2026-12-25T21:00:00Z",
-      "cp_reveal_time": "2026-12-25T21:00:00Z",
-      "spot_scoring_time": "2026-12-25T21:00:00Z",
-      "scheduled_resolution_time": "2027-01-01T00:00:00Z",
-      "already_forecasted_by_bot": true
-    }
-  ],
-  "generated_at": "2026-12-25T18:59:28.787352Z"
+  "questions": [],
+  "generated_at": "2026-12-25T21:06:22.219049Z"
 }
