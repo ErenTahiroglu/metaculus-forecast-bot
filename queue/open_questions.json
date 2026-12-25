@@ -2,27 +2,23 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47503,
-      "post_id": 47257,
-      "url": "https://www.metaculus.com/questions/47257",
+      "question_id": 47504,
+      "post_id": 47258,
+      "url": "https://www.metaculus.com/questions/47258",
       "tournament": "seasonal",
-      "type": "discrete",
-      "title": "What will Turkey's annual core CPI inflation (special CPI aggregate indicator C) be for December 2026, as published by TURKSTAT?",
-      "resolution_criteria": "This question resolves to the annual percentage change (change on the same month of the previous year) of TURKSTAT's special CPI aggregate indicator C (CPI excluding energy, food and non-alcoholic beverages, alcoholic beverages, tobacco and gold) for December 2026, as first published by the Turkish Statistical Institute (TURKSTAT) in its December 2026 Consumer Price Index release, scheduled for January 4, 2027. The figure can be checked on [TRBase's core inflation page](https://trbase.net/en/core-inflation-rate), which mirrors TURKSTAT's indicator C series, or in the Central Bank of the Republic of Türkiye's \"December Price Developments\" report, or via [credible sources](https://www.metaculus.com/faq/#definitions) reporting the TURKSTAT figure. For example, an annual rate of 27.85% resolves as 27.85.",
-      "fine_print": "If sources disagree, the value in TURKSTAT's own release takes precedence. Later revisions after the initial release are ignored. If the release is delayed, the question resolves once TURKSTAT publishes the figure.",
-      "background_info": "TURKSTAT publishes Turkey's monthly CPI around the 3rd of each month, including \"indicators for the CPIs having specified coverages\" (B, C, D, F etc.). Indicator C — CPI excluding energy, food and non-alcoholic beverages, alcoholic beverages, tobacco and gold — is the most widely followed core inflation measure. According to TURKSTAT's November 2026 release, the next CPI release (December 2026 data) is scheduled for January 4, 2027.\n\nRecent data: annual C inflation was 27.92% in November 2026 (down 0.36 points from 28.28% in October), the lowest since November 2021; the unadjusted monthly C change in November 2026 was 0.94%. The CBRT's November Price Developments report (https://www.tcmb.gov.tr/wps/wcm/connect/e984c896-d89a-430e-aef5-ba71a9003d79/Mpricenovember26.pdf?MOD=AJPERES) put seasonally adjusted monthly C at 1.72% in November (1.70% in October), with the average of underlying trend indicators at 1.70%. Headline CPI annual inflation was 30.08% in November 2026; B index annual 28.17%. The CBRT said on December 10, 2026 that the underlying trend of inflation is slowing and demand weakness is more pronounced.\n\nBase effect: in December 2025, the C index rose only about 0.62% month-on-month (unadjusted; December typically sees seasonal clothing discounts), bringing annual C to 31.08%. Arithmetically, if December 2026's monthly C change equals ~0.62%, the annual rate stays at ~27.92%; a monthly change of ~0.4% would give ~27.6%, and ~0.9% would give ~28.3%. Forecasters should consider seasonal patterns in clothing, services (rent ~1.7% monthly), the lira's pace of depreciation, and any year-end price adjustments.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"076a0e46e2d5c4e9\", \"sheet_id\": \"226\"}}`",
-      "unit": "%",
-      "open_time": "2026-12-25T15:00:00Z",
-      "close_time": "2026-12-25T18:00:00Z",
-      "cp_reveal_time": "2026-12-25T18:00:00Z",
-      "spot_scoring_time": "2026-12-25T18:00:00Z",
-      "scheduled_resolution_time": "2027-01-04T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 26.895,
-      "upper_bound": 28.904999999999998,
-      "open_lower_bound": true,
-      "open_upper_bound": true
+      "type": "binary",
+      "title": "Will South Korea’s National Assembly pass at least 20 bills in the last six days of 2026?",
+      "resolution_criteria": "This question resolves Yes if South Korea’s National Assembly passes at least 20 distinct legislative bills in plenary session from December 26 through December 31, 2026, inclusive, Korea Standard Time. Otherwise it resolves No.",
+      "fine_print": "Use the [National Assembly’s bill records](https://likms.assembly.go.kr/bill/main.do). Count bills (법률안) with a plenary decision date in the window and a result of 원안가결 or 수정가결. Count an adopted committee substitute once. Exclude proposals discarded in its favor, budgets, motions and resolutions. If no plenary session is held, resolve No. If the database is unavailable or incomplete, use official plenary records or [credible sources](https://www.metaculus.com/faq/#definitions) reporting the number of bills passed.",
+      "background_info": "On December 14 the [Seoul Economic Daily](https://en.sedaily.com/politics/2026/12/14/year-end-assembly-freezes-after-chief-justice-impeachment) reported 189 pending agenda items, including 175 bills. The Democratic Party planned plenary sessions for December 22 and 29, and the opposition threatened filibusters. Only the latter date falls within the question window.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"d7556808e4f7c892\", \"sheet_id\": \"218\"}}`",
+      "unit": "",
+      "open_time": "2026-12-25T18:00:00Z",
+      "close_time": "2026-12-25T21:00:00Z",
+      "cp_reveal_time": "2026-12-25T21:00:00Z",
+      "spot_scoring_time": "2026-12-25T21:00:00Z",
+      "scheduled_resolution_time": "2027-01-01T00:00:00Z",
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-25T17:51:37.885837Z"
+  "generated_at": "2026-12-25T18:02:10.556156Z"
 }
