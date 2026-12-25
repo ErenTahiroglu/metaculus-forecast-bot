@@ -1,28 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47501,
-      "post_id": 47255,
-      "url": "https://www.metaculus.com/questions/47255",
-      "tournament": "seasonal",
-      "type": "numeric",
-      "title": "How many entries into Romania by Ukrainian citizens will the Romanian Border Police record on December 29, 2026?",
-      "resolution_criteria": "This question resolves to the increase in the [Romanian Border Police](https://www.politiadefrontiera.ro/ro/main/n-ucraina-222/) nationwide cumulative count of entries by Ukrainian citizens since February 10, 2022. Subtract the total through December 28, 2026 from the total through December 29, 2026, using Romanian calendar dates.",
-      "fine_print": "Use the first Romanian-language daily bulletin covering each date, normally published the next day under the title *Rezultate înregistrate la frontieră în ultimele 24 de ore*. The coverage date controls if publication is delayed. Exact republications of the Romanian text count. Include repeat entries and all covered borders. If a reporting gap makes it impossible to isolate December 29 from comparable totals, annul the question. Do not divide a multi-day increase across days.        \n\nFor example, the cumulative count was 16,548,185 [through December 14](https://www.politiadefrontiera.ro/ro/main/i-rezultate-inregistrate-la-frontiera-in-ultimele-24-de-ore-45396.html) and 16,554,121 [through December 15](https://www.politiadefrontiera.ro/ro/main/i-rezultate-inregistrate-la-frontiera-in-ultimele-24-de-ore-45403.html). The increase for December 15 was 5,936 entries.",
-      "background_info": "Romania hosted about 226,700 temporary protection beneficiaries from Ukraine at the end of September 2026 (Eurostat). It recorded the EU's second-largest monthly increase in both August (+3,440) and September (+3,900) 2026. Since February 10, 2022, the Romanian Border Police has published a daily running total of Ukrainian citizens entering Romania, counted at all of its external borders (Ukraine, Moldova, Serbia, and non-Schengen sea and air arrivals). The figure counts crossings, not unique people, and includes regular travel, not just refugee arrivals. Each morning's release covers the previous day: the release published December 24 normally covers December 23.\n\nRecent daily values (each is the difference between consecutive running totals):\n- December 2026: Dec 8: 5,105; Dec 9: 5,634; Dec 10: 5,063; Dec 11: 6,328; Dec 12–14: about 6,290 per day on average (16,548,185 total through Dec 14, 2026).\n- Same period in 2025: about 6,100 per day from Dec 16 to Dec 20. It then rose to about 8,700 per day on Dec 21–22, and was 8,539 on Dec 23, 2025 (13,691,293 through Dec 22 and 13,699,832 through Dec 23).\n\nSo December 2026 flows are running below the level of a year earlier. Last year there was a clear rise in the days before Christmas, which Ukraine has celebrated on December 25 since 2023. Releases normally come out every morning, including weekends and holidays. They sometimes contain small date typos in the body text.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"83628b98406160b3\", \"sheet_id\": \"229\"}}`",
-      "unit": "entries",
-      "open_time": "2026-12-25T00:00:00Z",
-      "close_time": "2026-12-25T03:00:00Z",
-      "cp_reveal_time": "2026-12-25T03:00:00Z",
-      "spot_scoring_time": "2026-12-25T03:00:00Z",
-      "scheduled_resolution_time": "2026-12-30T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 2500.0,
-      "upper_bound": 10500.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    }
-  ],
-  "generated_at": "2026-12-25T00:33:04.960473Z"
+  "questions": [],
+  "generated_at": "2026-12-25T03:10:04.704906Z"
 }
