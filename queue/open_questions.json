@@ -1,5 +1,28 @@
 {
   "schema_version": 1,
-  "questions": [],
-  "generated_at": "2026-12-25T03:10:04.704906Z"
+  "questions": [
+    {
+      "question_id": 47502,
+      "post_id": 47256,
+      "url": "https://www.metaculus.com/questions/47256",
+      "tournament": "seasonal",
+      "type": "numeric",
+      "title": "What will voter turnout be in the first round of Serbia’s December 2026 presidential election?",
+      "resolution_criteria": "This question resolves to the turnout percentage in the first formal decision by Serbia’s [Republic Electoral Commission](https://www.rik.parlament.gov.rs/) adopting preliminary results for the first round scheduled for December 27, 2026. Divide the number of voters who turned out by the number of registered voters covered by that same decision, multiply by 100 and round to two decimal places.",
+      "fine_print": "Use the turnout count even if the commission gives a different number of voters who voted. If it gives only the turnout percentage, use that figure. Ignore live tallies, election-night estimates, subsequent revisions and any runoff. If the commission skips a formal preliminary decision or omits turnout and the necessary counts, use the equivalent figures in its final first-round results.",
+      "background_info": "Turnout in the first round of Serbia’s presidential elections was 57.77% in 2012, 54.36% in 2017, and 58.62% in 2022. The October 2026 parliamentary election drew 68.89% of registered voters. On December 3, former president Aleksandar Vučić’s Serbian Progressive Party voted to boycott the December presidential election.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"1c7820eb7dbd23d4\", \"sheet_id\": \"213\"}}`",
+      "unit": "%",
+      "open_time": "2026-12-25T12:00:00Z",
+      "close_time": "2026-12-25T15:00:00Z",
+      "cp_reveal_time": "2026-12-25T15:00:00Z",
+      "spot_scoring_time": "2026-12-25T15:00:00Z",
+      "scheduled_resolution_time": "2027-01-07T00:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 25.0,
+      "upper_bound": 75.0,
+      "open_lower_bound": true,
+      "open_upper_bound": true
+    }
+  ],
+  "generated_at": "2026-12-25T12:02:21.723902Z"
 }
