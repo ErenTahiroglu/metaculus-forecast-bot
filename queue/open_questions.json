@@ -1,28 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47506,
-      "post_id": 47260,
-      "url": "https://www.metaculus.com/questions/47260",
-      "tournament": "seasonal",
-      "type": "discrete",
-      "title": "What labour force participation rate for Saudi nationals will GASTAT report for Q3 2026?",
-      "resolution_criteria": "This question resolves to the labour force participation rate for Saudis (total, both sexes) for the third quarter (Q3) of 2026, as first reported by the General Authority for Statistics (GASTAT) in its \"Labor Market Statistics – Q3 2026\" release (based on the Labour Force Survey), published on GASTAT's Labor Market Statistics page (https://www.stats.gov.sa/en/statistics-tabs?category=417515&delta=8&tab=436312) . The value is in percent; e.g. a reported rate of 48.7% resolves as 48.7.",
-      "fine_print": "If the release's headline text and its key indicators table differ, the key indicators table value for Saudi total labor force participation rate for Q3 2026 is used. Revisions published after the first release are ignored.",
-      "background_info": "Saudi Arabia's General Authority for Statistics (GASTAT) publishes quarterly Labor Market Statistics from its Labour Force Survey (sample of about 96,000 dwellings per quarter), roughly three months after the quarter ends. The Q3 2026 release is scheduled on GASTAT's and DataSaudi's statistical calendars for December 31, 2026.\n\nThe labour force participation rate (LFPR) for Saudi nationals is the share of working-age Saudis (15+) who are either employed or unemployed and looking for work. It has drifted down from a peak in 2024:\n- Q3 2024: 51.5%\n- Q2 2025: 49.2%\n- Q3 2025: 49.0%\n- Q1 2026: 49.0%\n- Q2 2026: 48.7%\n\nIn Q2 2026, Saudi male LFPR was 63.9% and Saudi female LFPR was 33.7% (down from 33.9% in Q1 2026 and 34.5% in Q2 2025). The Saudi unemployment rate was 6.5% in Q2 2026 (6.4% in Q1 2026; 7.5% in Q3 2025), and the Saudi employment-to-population ratio was 45.5%. Vision 2030 aims to raise female participation and lower Saudi unemployment. Q3 figures have sometimes shifted seasonally; for example, Saudi unemployment rose in Q3 2025 compared with Q2 2025.\n\nQ2 2026 release: https://www.stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q2+2026-EN+(1).pdf\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"e977457967e04930\", \"sheet_id\": \"228\"}}`",
-      "unit": "%",
-      "open_time": "2026-12-26T09:00:00Z",
-      "close_time": "2026-12-26T12:00:00Z",
-      "cp_reveal_time": "2026-12-26T12:00:00Z",
-      "spot_scoring_time": "2026-12-26T12:00:00Z",
-      "scheduled_resolution_time": "2027-01-02T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 44.95,
-      "upper_bound": 53.05,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    }
-  ],
-  "generated_at": "2026-12-26T11:30:28.398894Z"
+  "questions": [],
+  "generated_at": "2026-12-26T12:01:45.174803Z"
 }
