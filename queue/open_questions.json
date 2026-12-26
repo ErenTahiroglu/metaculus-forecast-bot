@@ -1,28 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47505,
-      "post_id": 47259,
-      "url": "https://www.metaculus.com/questions/47259",
-      "tournament": "seasonal",
-      "type": "discrete",
-      "title": "What will South Korea's Manufacturing Average Capacity Utilization Rate be for November 2026, as first published by the Ministry of Data and Statistics?",
-      "resolution_criteria": "This question resolves to the Manufacturing Average Capacity Utilization Rate (제조업 평균가동률), in percent, for November 2026 as first published in the Ministry of Data and Statistics (formerly Statistics Korea) \"Monthly Industrial Statistics, November 2026\" press release, expected around December 30, 2026 and listed at https://mods.go.kr/board.es?mid=a20103030000&bid=11721. For example, a reported rate of \"74.7 percent\" resolves as 74.7. If the English release is unavailable, the Korean-language \"2026년 11월 산업활동동향\" release or [credible sources](https://www.metaculus.com/faq/#definitions) reporting the figure from that release will be used.",
-      "fine_print": "Only the value first published for November 2026 counts; later revisions (e.g., in the December 2026 release) are ignored. If the release is delayed, resolution waits for its publication.",
-      "background_info": "South Korea's Ministry of Data and Statistics (국가데이터처, the renamed Statistics Korea) publishes the monthly \"Monthly Industrial Statistics\" (산업활동동향) release around the end of each month, covering the previous month. It includes the Manufacturing Average Capacity Utilization Rate, the share of manufacturing production capacity actually used, which comes from the Mining and Manufacturing Survey. Preliminary figures are often revised the next month; for example, August 2026 was first published as 70.8% and later revised to 71.2%.\n\nRecent values (latest published): Nov 2025 70.9%; Dec 2025 72.8%; Jan 2026 70.8%; Feb 74.4%; Mar 74.6%; Apr 73.2%; May 70.8%; Jun 74.7%; Jul 74.9%; Aug 71.2%; Sep 76.8% (+5.6pp, a 2026 high); Oct 74.7% (-2.1pp, preliminary, released November 30, 2026). The 2025 annual average was 72.6%. The series is not seasonally adjusted, and month-to-month swings of 2–6 percentage points have been common in 2026. In 2025 the November change was +0.1pp (October 2025 had dropped 2.8pp).\n\nIn October 2026, manufacturing production fell 3.7% m/m (up 16.8% y/y, driven by semiconductors +30.0% y/y and autos +23.4% y/y). The seasonally adjusted capacity utilization index fell 2.9% m/m to 105.0 but was up 12.2% y/y. Manufacturing inventories rose 4.1% m/m and 11.5% y/y, and the inventory/shipment ratio jumped 7.7pp to 104.1%, which points to inventory build-up. The November 2025 release came out on December 30, 2025. Releases are usually posted at 08:00 KST.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"bdab5624de13eb5f\", \"sheet_id\": \"215\"}}`",
-      "unit": "%",
-      "open_time": "2026-12-26T03:00:00Z",
-      "close_time": "2026-12-26T06:00:00Z",
-      "cp_reveal_time": "2026-12-26T06:00:00Z",
-      "spot_scoring_time": "2026-12-26T06:00:00Z",
-      "scheduled_resolution_time": "2026-12-31T00:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 65.95,
-      "upper_bound": 82.05,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    }
-  ],
-  "generated_at": "2026-12-26T03:50:04.450590Z"
+  "questions": [],
+  "generated_at": "2026-12-26T06:07:11.559651Z"
 }
