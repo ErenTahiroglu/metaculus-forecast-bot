@@ -2,28 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47609,
-      "post_id": 47364,
-      "url": "https://www.metaculus.com/questions/47364",
-      "tournament": "minibench",
-      "type": "discrete",
-      "title": "What will the euro area youth (under-25) seasonally adjusted unemployment rate be in November 2026?",
-      "resolution_criteria": "This question resolves to the euro area (EA21 — the 21 euro-area member states, including Bulgaria since 1 January 2026) youth unemployment rate for the reference month November 2026 — persons aged under 25, total sex, seasonally adjusted, expressed as a percentage of the labour force — as first published by Eurostat in its monthly unemployment news release on 7 January 2027 at 11:00 CET (release \"Unemployment, November 2026\", listed on Eurostat's release calendar at https://ec.europa.eu/eurostat/web/main/news/release-calendar and recorded in Eurostat dataset une_rt_m, geo code EA21). For example, if Eurostat reports a rate of 15.8%, the question resolves to 15.8. Revisions to the November 2026 figure published after 7 January 2027 do not affect resolution.",
-      "fine_print": "If the 7 January 2027 release is postponed, the question resolves on the value first published for November 2026 whenever it appears. If the release text does not state the euro area youth rate, the value recorded in Eurostat dataset une_rt_m for November 2026 under geo code EA21 is used. If Eurostat never publishes a euro area youth unemployment rate for November 2026, the question is annulled.",
-      "background_info": "Eurostat publishes a harmonised, seasonally adjusted monthly unemployment rate for young people aged under 25 as a share of the young labour force, for the EU and for the euro area, alongside the overall unemployment rate. Since Bulgaria adopted the euro on 1 January 2026 the euro area has 21 members (EA21), and Eurostat's 2026 headline euro-area aggregates refer to these 21 countries. The monthly estimates draw on the EU Labour Force Survey and national sources; the most recent month is typically partly estimated and is revised in later releases.\n\nStatus as of the latest release (2 December 2026, covering October 2026, https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap):\n- Euro area youth (under-25) rate: 15.7%, up from 15.6% in September 2026 and from 15.2% in October 2025.\n- EU youth rate: 15.9%, up from 15.8% in September 2026.\n- Young unemployed persons: 2.542 million in the euro area (2.417 million in October 2025), up 23 thousand month on month and 125 thousand year on year; 3.122 million in the EU.\n- Overall euro area unemployment rate: 6.6% in October 2026, from 6.5% in September 2026 and 6.3% in October 2025.\n\nThe youth rate has trended up through 2026. It bottomed at roughly 14.1% in January 2025, moved from about 15.1% in early 2026 to 15.4% in July-August, 15.6% in September and 15.7% in October 2026. Month-to-month changes in this one-decimal series are usually 0.0-0.2 percentage points, so the November 2026 print will most plausibly fall within a few tenths of 15.7%.\n\nCountry dispersion is wide. In October 2026 Germany had the lowest youth rate among the large member states (7.6%), while Finland had the highest (about 25.5-26.0%), with Spain, Greece, Italy and France well above the euro area average. Because the aggregate is dominated by the large economies, the November print will depend on whether youth unemployment keeps rising in southern Europe and France or stabilises as the German and Dutch labour markets hold up.\n\nMacro backdrop: euro area GDP growth was around 1.2% in 2026 and is forecast near 1.2-1.3% in 2027, with inflation elevated (about 3.2% in 2026) following the energy price shock. The ECB's December 2026 staff projections put the overall unemployment rate at 6.4% in both 2026 and 2027, rising slightly to the end of 2026 and flat in the first quarter of 2027; the European Commission's Autumn 2026 Forecast has 6.4% in 2026 and 6.5% in 2027. Late-2026 survey evidence points to a softening but still-expanding labour market, with weak growth over the winter.\n\nThe November 2026 figures will be published on 7 January 2027 at 11:00 CET according to Eurostat's release calendar; the following (December 2026) release is scheduled for 1 February 2027.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "%",
-      "open_time": "2026-12-28T09:36:38Z",
-      "close_time": "2026-12-28T12:36:38Z",
-      "cp_reveal_time": "2026-12-28T12:36:38Z",
-      "spot_scoring_time": "2026-12-28T12:36:38Z",
-      "scheduled_resolution_time": "2027-01-07T12:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 14.95,
-      "upper_bound": 16.650000000000002,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47610,
       "post_id": 47365,
       "url": "https://www.metaculus.com/questions/47365",
@@ -136,7 +114,29 @@
       "upper_bound": 700.0,
       "open_lower_bound": true,
       "open_upper_bound": true
+    },
+    {
+      "question_id": 47615,
+      "post_id": 47370,
+      "url": "https://www.metaculus.com/questions/47370",
+      "tournament": "minibench",
+      "type": "discrete",
+      "title": "How many South Tyrol avalanche micro-regions will be rated danger level 3 or higher for 9 January 2027?",
+      "resolution_criteria": "This question resolves on the number of South Tyrol (IT-32-BZ) avalanche micro-regions whose highest danger level in the avalanche.report bulletin valid for Saturday 9 January 2027 is 3 (considerable) or higher. The governing bulletin is the 5 p.m. CET edition published on 8 January 2027 (its publicationTime falls on 2027-01-08), available as the page https://avalanche.report/simple/2027-01-09/IT-32-BZ_en.html and as the machine-readable file https://static.avalanche.report/bulletins/2027-01-09/IT-32-BZ.json. For each micro-region with a regionID beginning \"IT-32-BZ\" that appears in that bulletin, take the highest danger level assigned to it anywhere in the bulletin (across elevation bands and, where the bulletin distinguishes them, morning and afternoon periods) — for example, a region rated 3 above 2200 m and 2 below counts as level 3. The answer is the number of such regions with a highest level of 3, 4 or 5; South Tyrol currently has 29 micro-regions, so the answer is an integer such as 18.",
+      "fine_print": "Per the avalanche.report handbook, a coordinated 8 a.m. update may replace the 5 p.m. edition, and the bulletin's publicationTime field distinguishes editions. If the 9 January 2027 bulletin is re-issued after 17:00 CET on 8 January 2027 (for example as a morning update on 9 January), that re-issue does not affect resolution; if the 5 p.m. edition of 8 January 2027 is no longer retrievable, the count is taken from the earliest retrievable edition of the 9 January 2027 bulletin. Micro-regions with no danger rating in the bulletin are not counted. If avalanche.report publishes no bulletin valid for 9 January 2027, the question is annulled.",
+      "background_info": "avalanche.report is the joint avalanche bulletin of the European region Tyrol–South Tyrol–Trentino (EUREGIO), issued by the avalanche warning services of Tyrol, South Tyrol (Province of Bolzano) and Trentino. It uses the five-level [European Avalanche Danger Scale](https://www.avalanches.org/standards/avalanche-danger-scale/) — 1 low, 2 moderate, 3 considerable, 4 high, 5 very high — and divides the region into 90 micro-regions, 29 of which lie in South Tyrol (regionIDs IT-32-BZ-…, some of them subdivided such as IT-32-BZ-05-03 or IT-32-BZ-18-02; the set is published at https://regions.avalanches.org/). Per the [handbook](https://avalanche.report/content/education/handbook/en.html), the main edition is published daily at 17:00 CET and is valid until 17:00 CET the following day, and a coordinated 08:00 update may replace it. Ratings are frequently elevation-dependent (e.g. \"3 above 2200 m, 2 below\"), so one micro-region can carry more than one level in the same bulletin; here a region counts as level 3+ if its highest level anywhere in the bulletin is 3 or higher. Bulletins are available both as web pages (https://avalanche.report/simple/{date}/IT-32-BZ_en.html) and as machine-readable CAAML v6 JSON (https://static.avalanche.report/bulletins/{date}/IT-32-BZ.json) under an open-data licence.\n\nStatus as of 26–27 December 2026: a major storm dropped 60–100 cm of snow in parts of South Tyrol between Thursday 24 and Friday 25 December, with 40–60 cm and 15–30 cm in other areas. The bulletin for 26 December rated the far north (Ahrntal, Durreck Range, Pfitsch, Langtaufers) at level 4 (high), most of the rest of the province at 3 (considerable), and three southern regions at 2 (moderate); new snow, persistent weak layers, gliding snow and wind slabs were the listed avalanche problems. That left 26 of the 29 micro-regions at level 3 or higher, the same count as on 24 and 25 December, and the count was still 26 on 27 December (with 3 regions at level 1).\n\nFor scale: in the 2025/26 season the province's highest danger level was 2 on 43% of days, 3 on 36%, 1 on 14%, and 4 on 12 days; in 2024/25 it was 2 on 66% of days, 3 on 28%, 1 on 4%, and 4 on only 2 days. At any single location, level 3 is forecast on roughly 30% of winter days. The count of level-3+ micro-regions therefore runs from 0 on calm, low-snow days to 29 when the whole province sits under a single rating, and it is driven by snowfall, wind, temperature (including the frequent north-föhn) and the evolution of persistent weak layers between late December and 9 January. The forecast for 9 January 2027 is issued at 17:00 CET on 8 January 2027, so forecasters must judge weather and snowpack evolution over the intervening fortnight.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "regions",
+      "open_time": "2026-12-28T12:31:55Z",
+      "close_time": "2026-12-28T15:31:55Z",
+      "cp_reveal_time": "2026-12-28T15:31:55Z",
+      "spot_scoring_time": "2026-12-28T15:31:55Z",
+      "scheduled_resolution_time": "2027-01-08T18:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": -0.5,
+      "upper_bound": 29.5,
+      "open_lower_bound": false,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-28T12:19:27.391686Z"
+  "generated_at": "2026-12-28T13:06:45.117946Z"
 }
