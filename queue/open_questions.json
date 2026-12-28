@@ -17,7 +17,7 @@
       "cp_reveal_time": "2026-12-29T00:59:17Z",
       "spot_scoring_time": "2026-12-29T00:59:17Z",
       "scheduled_resolution_time": "2027-01-08T20:30:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "options": [
         "Net short by more than 15,000 contracts (net below -15,000)",
         "Net short by 15,000 contracts or less (net from -15,000 to under 0)",
@@ -25,7 +25,29 @@
         "Net long by 15,000 to under 30,000 contracts (net from +15,000 to under +30,000)",
         "Net long by 30,000 contracts or more (net at or above +30,000)"
       ]
+    },
+    {
+      "question_id": 47623,
+      "post_id": 47378,
+      "url": "https://www.metaculus.com/questions/47378",
+      "tournament": "minibench",
+      "type": "numeric",
+      "title": "What will Stable's total DeFi TVL be on January 7, 2027, according to DefiLlama?",
+      "resolution_criteria": "This question resolves from DefiLlama's historical chain-TVL series for the Stable chain, published as JSON at https://api.llama.fi/v2/historicalChainTvl/Stable and charted at https://defillama.com/chain/stable. The resolved value is the `tvl` field, in US dollars, of the record whose `date` field corresponds to 2027-01-07T00:00:00Z (epoch seconds 1799280000), as that record stands once January 7, 2027 has ended (i.e. read on or after 2027-01-08T00:00:00Z) — for example, a record of {\"date\": 1799280000, \"tvl\": 409567926} resolves as 409,567,926. If that record is not yet published when the question is checked, resolution waits until it appears. If that record is never published, the January 7, 2027 data point on the TVL chart at https://defillama.com/chain/stable is used; if no DefiLlama TVL figure for that date exists at all, the question is annulled.",
+      "fine_print": "Only the daily historical record counts; the live intraday \"Total Value Locked in DeFi\" number displayed on the chain page is not used. \"Stable\" means the chain DefiLlama lists at https://defillama.com/chain/stable (StableChain, the USD₮-native Layer 1); TVL figures from other trackers (e.g. ChainTVL, Vylos, DigitalChartist) or for other chains are not used. DefiLlama's own methodology for what counts toward chain DeFi TVL is taken as given. If DefiLlama revises the January 7, 2027 record after it is first published, the value shown on the date the question is resolved applies.",
+      "background_info": "Stable (branded StableChain) is a USD₮-native Layer 1 built for stablecoin payments, with transactions settling in USD₮ and gas paid in USD₮. Its site lists Bitfinex, Tether, Franklin Templeton, PayPal Ventures, BTSE and KuCoin among backers/partners, and DefiLlama records a $28m seed round dated July 31, 2025. Its governance/staking token, STABLE, has a fixed 100 billion supply.\n\nDefiLlama began tracking DeFi TVL on the chain on December 8, 2025, at $14; the chain ended 2025 at about $33k. Growth through late 2026 was explosive: roughly $93m on November 22, $322.5m on December 14, and a then-record $381m on December 18. The chain had $375.5m on December 21, $408.95m on December 24, and $409.57m on December 26, 2026 — the most recent DefiLlama reading, up about 1% over 24 hours and good for roughly 15th place among tracked chains. Third-party mirrors of DefiLlama (ChainTVL, Vylos, DigitalChartist) show the same trajectory with small lags.\n\nThe composition is extremely concentrated. DefiLlama's protocol table for the chain shows Morpho Blue at about $408m of the $409.57m chain total — roughly 99.6% — with Galaxy Curation ($166.49m), Concrete ($68.78m), Gauntlet ($17.79m) and Stable Swap ($1.98m) as the next listings; these protocol-level figures overlap and do not sum to the chain total. Galaxy Digital curates more than $145m of PYUSD-denominated lending deposits on the chain, in a vault reported to use ether.fi's weETH as collateral. December 2026 coverage repeatedly noted that a single lending market accounted for about 99% of the chain's locked value (e.g. $373.3m of $375.5m on December 21).\n\nThat TVL is not payments activity, and it diverges from on-chain dollar balances. DefiLlama puts stablecoin market cap on the chain at $45.88m (about 11% of TVL), 65.8% of it PYUSD, and stablecoin supply actually fell 24.6% in the week to December 21 (PYUSD -$14.7m) while TVL rose. 24-hour DEX volume is a few thousand dollars ($2,314 on December 26). STABLE trades near $0.013, with a market cap of about $229m and FDV of about $1.27bn, far below its earlier peak.\n\nThe upshot for this question is that the figure is volatile in both directions and can move by tens of percent within days — it rose about 27% between December 14 and December 26 — while a single curator's or depositor's decision could remove a large share of it quickly. DefiLlama's historical series carries one record per UTC day, and the record for the current date updates with the live figure until that day ends; this question reads the record dated January 7, 2027 (00:00 UTC), which is frozen once that day is over, i.e. from 2027-01-08T00:00:00Z.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "$",
+      "open_time": "2026-12-28T22:08:25Z",
+      "close_time": "2026-12-29T01:08:25Z",
+      "cp_reveal_time": "2026-12-29T01:08:25Z",
+      "spot_scoring_time": "2026-12-29T01:08:25Z",
+      "scheduled_resolution_time": "2027-01-08T06:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 150000000.0,
+      "upper_bound": 800000000.0,
+      "open_lower_bound": true,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-28T22:02:27.404341Z"
+  "generated_at": "2026-12-28T22:37:37.826674Z"
 }
