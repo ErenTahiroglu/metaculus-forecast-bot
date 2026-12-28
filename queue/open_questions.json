@@ -1,5 +1,28 @@
 {
   "schema_version": 1,
-  "questions": [],
-  "generated_at": "2026-12-26T12:01:45.174803Z"
+  "questions": [
+    {
+      "question_id": 47587,
+      "post_id": 47342,
+      "url": "https://www.metaculus.com/questions/47342",
+      "tournament": "minibench",
+      "type": "discrete",
+      "title": "What will the high discount rate be at the January 7, 2027 4-week Treasury bill auction?",
+      "resolution_criteria": "This question resolves to the High Rate (the high discount rate) reported for the 4-week Treasury bill auctioned on Thursday, January 7, 2027, as shown in the Bills table of TreasuryDirect's Auction Results page (https://www.treasurydirect.gov/auctions/auction-results). The value is expressed in percent, so a reported High Rate of 4.165% resolves as 4.165. If that page does not display the result for the January 7, 2027 4-week bill, the equivalent record from TreasuryDirect's auction data API (https://www.treasurydirect.gov/TA_WS/securities/auctioned?type=Bill&days=60) or the Treasury's auction results press release for that auction will be used instead. If the 4-week bill auction scheduled for January 7, 2027 does not take place (for example, it is cancelled or postponed to a later date), the question resolves as Annulled.",
+      "fine_print": "The High Rate is the high discount rate, not the Investment Rate reported alongside it. The auction in question is the regularly scheduled 4-week bill settling January 12, 2027 and maturing February 9, 2027.",
+      "background_info": "Four-week Treasury bills are auctioned every Thursday (announced the preceding Tuesday, issued the following Tuesday) in single-price auctions, with competitive bids submitted as discount rates. The resulting \"High Rate\" is the discount rate at which the auction clears and is the headline number reported by TreasuryDirect and the financial press; the accompanying \"Investment Rate\" is a different, higher figure derived from the bill's price over its 28-day term.\n\nThe 4-week bill has repriced notably higher over the past two months. Recent high rates: 3.890% (Nov 5), 3.955% (Nov 12), 4.050% (Nov 19), 4.115% (Nov 25), 4.100% (Dec 3), 4.105% (Dec 10), 4.135% (Dec 17) and 4.165% (Dec 24, CUSIP 912797WR4, $90 billion offered, bid-to-cover 2.89, investment rate 4.237%). Offering sizes have run $90-105 billion.\n\nThe policy backdrop is a tightening cycle: the FOMC raised the target range for the federal funds rate by 25bp to 4.00-4.25% on December 9, 2026, by a 12-0 vote (https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), the second hike of 2026, and the effective federal funds rate has run around 4.14%. November core PCE, released December 23 at 3.4%, came in slightly above expectations; fed funds futures and prediction markets put roughly 85% odds on a further 25bp hike at the January 26-27, 2027 FOMC meeting, and the December SEP median implied two more hikes in 2027. Secondary-market bill yields on December 23-24 were about 4.34% (1-month), 4.45% (3-month) and 4.65% (6-month).\n\nThe bill issued January 12 and maturing February 9 spans the January 26-27 FOMC meeting, so its clearing level embeds the market's near-term policy expectations. Two further inputs will be fresh when the January 7 auction is priced: the previous 4-week bill auction on December 31, 2026 (announced December 29), and the secondary-market yield on the 1-month bill. Auction results are published on TreasuryDirect within minutes of the 11:30 a.m. ET close.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "%",
+      "open_time": "2026-12-28T00:27:10Z",
+      "close_time": "2026-12-28T03:27:10Z",
+      "cp_reveal_time": "2026-12-28T03:27:10Z",
+      "spot_scoring_time": "2026-12-28T03:27:10Z",
+      "scheduled_resolution_time": "2027-01-07T18:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 3.7475,
+      "upper_bound": 4.7525,
+      "open_lower_bound": true,
+      "open_upper_bound": true
+    }
+  ],
+  "generated_at": "2026-12-28T00:35:56.983442Z"
 }
