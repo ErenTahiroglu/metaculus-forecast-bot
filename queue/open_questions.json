@@ -1,5 +1,31 @@
 {
   "schema_version": 1,
-  "questions": [],
-  "generated_at": "2026-12-28T21:30:56.946508Z"
+  "questions": [
+    {
+      "question_id": 47622,
+      "post_id": 47377,
+      "url": "https://www.metaculus.com/questions/47377",
+      "tournament": "minibench",
+      "type": "multiple_choice",
+      "title": "Which range will managed-money net positioning in NYMEX WTI crude oil futures fall into in the CFTC Commitments of Traders report released January 8, 2027?",
+      "resolution_criteria": "This question resolves using the Managed Money net position for the NYMEX WTI crude oil futures contract in the CFTC's Disaggregated Futures-Only Commitments of Traders report released on January 8, 2027 at 3:30 p.m. ET (covering positions as of January 6, 2027), published at https://www.cftc.gov/dea/futures/petroleum_lf.htm. The net position is the Managed Money long figure minus the Managed Money short figure for the market named \"WTI-PHYSICAL\" (New York Mercantile Exchange); for example, 150,200 long and 140,520 short resolves as +9,680. The question resolves to whichever option's range contains that net value. If the report covering positions as of January 6, 2027 is not released on January 8, 2027, the question resolves on that report whenever it is published.",
+      "fine_print": "The relevant series is futures only; the Futures-and-Options Combined report is not used, even though its Managed Money net figure for the same contract differs materially from the futures-only figure. Spread positions are not part of the net position. \"WTI-PHYSICAL\" on NYMEX (CFTC contract market code 067651) is the contract in question; other crude oil contracts listed on the same page, such as the separate \"CRUDE OIL, LIGHT SWEET-WTI\" market on a different exchange, are not used. If the current-report page has already been replaced by a later report when the question is resolved, the report covering positions as of January 6, 2027 in the CFTC's Historical Viewable archive (https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalViewable/index.htm) will be used.",
+      "background_info": "The Commitments of Traders (COT) report, published by the U.S. Commodity Futures Trading Commission (CFTC), breaks down reportable open interest by trader category. In the Disaggregated report, the \"Managed Money\" category captures hedge funds, commodity trading advisors and commodity pool operators - the speculative group whose positioning is most sensitive to price trends. \"Net position\" is long minus short, so a negative net means the group is net short.\n\nOn December 14, 2026 the CFTC announced that from December 16, 2026 COT reports are published twice a week instead of weekly: positions recorded on a Monday are published the following Wednesday, and positions recorded on a Wednesday are published the following Friday, both at 3:30 p.m. ET. Report latency fell from three days to two (CFTC Release 9336-26; schedule at https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm). The January 2027 publication dates are January 4 (delayed by the New Year's Day holiday), 6, 8, 13, 15, 20, 22, 27 and 29. Consequently the report released Friday, January 8, 2027 covers positions as of Wednesday, January 6, 2027, while the preceding report, released Wednesday, January 6, 2027, covers positions as of Monday, January 4, 2027.\n\nCurrent state as of December 26, 2026: in the report dated December 21, 2026 (released December 23), Managed Money in NYMEX WTI crude (\"WTI-PHYSICAL\", contract market code 067651) held 150,200 long against 140,520 short, a net long of +9,680 contracts, up +10,325 from the December 16 report, which showed -645. Recent reports: December 14 -7,675, December 8 -5,920, December 1 +11,962, November 24 +11,914. Open interest was 1,826,935 contracts. Positioning has collapsed from the 52-week high of +106,279 (September 15, 2026) and sits near the bottom of its three-year range (3-year COT index roughly 16/100). In the same report, producers/merchants/processors/users were net +393,212 and swap dealers net -434,050.\n\nMarket context: WTI crude settled at $80.93/bbl on December 24, 2026 (Brent $90.80), with WTI up roughly 40% year-to-date. Prices fell more than 3% on December 23 as President Trump ruled out immediate military action against Iran and U.S. commercial crude stocks rose unexpectedly by 828,000 barrels to 423.3 million; Middle East supply risk remains live (Hormuz shipping attacks, Houthi claims against Saudi energy infrastructure). NYMEX was closed on December 25.\n\nBecause the target report is only a two-trading-day update on the January 4 report published two days earlier, the decisive unknown is narrow: the net flow of January 5-6, driven by price action, headlines, and short-covering or fresh selling, layered on a level that has swung between roughly -8,000 and +12,000 contracts over the past month. Note that some data vendors quote a futures-and-options combined managed-money figure that is materially different from the futures-only figure used here.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "",
+      "open_time": "2026-12-28T21:59:17Z",
+      "close_time": "2026-12-29T00:59:17Z",
+      "cp_reveal_time": "2026-12-29T00:59:17Z",
+      "spot_scoring_time": "2026-12-29T00:59:17Z",
+      "scheduled_resolution_time": "2027-01-08T20:30:00Z",
+      "already_forecasted_by_bot": false,
+      "options": [
+        "Net short by more than 15,000 contracts (net below -15,000)",
+        "Net short by 15,000 contracts or less (net from -15,000 to under 0)",
+        "Zero or net long by under 15,000 contracts (net from 0 to under +15,000)",
+        "Net long by 15,000 to under 30,000 contracts (net from +15,000 to under +30,000)",
+        "Net long by 30,000 contracts or more (net at or above +30,000)"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-28T22:02:27.404341Z"
 }
