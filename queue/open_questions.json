@@ -57,7 +57,7 @@
       "cp_reveal_time": "2026-12-28T05:03:09Z",
       "spot_scoring_time": "2026-12-28T05:03:09Z",
       "scheduled_resolution_time": "2027-01-07T10:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "lower_bound": 10.95,
       "upper_bound": 15.05,
       "open_lower_bound": true,
@@ -79,12 +79,38 @@
       "cp_reveal_time": "2026-12-28T05:03:46Z",
       "spot_scoring_time": "2026-12-28T05:03:46Z",
       "scheduled_resolution_time": "2027-01-07T14:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "lower_bound": 139.5,
       "upper_bound": 280.5,
       "open_lower_bound": true,
       "open_upper_bound": true
+    },
+    {
+      "question_id": 47591,
+      "post_id": 47346,
+      "url": "https://www.metaculus.com/questions/47346",
+      "tournament": "minibench",
+      "type": "multiple_choice",
+      "title": "What term of imprisonment will Bay County Circuit Judge Shonna Young Gay impose on Charles Edd Caulk Jr. on January 8, 2027?",
+      "resolution_criteria": "This question resolves on the sentence pronounced on Charles Edd Caulk Jr. (also styled \"Charles Ed Caulk\") for his November 18, 2026 conviction of second-degree murder with a firearm, at the sentencing hearing scheduled for 8:30 a.m. local time on January 8, 2027 in Bay County, Florida (14th Judicial Circuit) before Circuit Judge Shonna Young Gay. The sentence is taken as reported by [credible sources](https://www.metaculus.com/faq/#definitions); the 14th Judicial Circuit State Attorney's Office publishes sentencing announcements at http://sa14.fl.gov/news, and Bay County court proceedings are routinely covered by local outlets. If the court pronounces separate prison terms on more than one count, resolution is based on the longest single term pronounced, regardless of whether terms run concurrently or consecutively. The question resolves to exactly one of these options: (1) \"Life imprisonment\"; (2) \"40 years or more, but less than life\"; (3) \"30 years to less than 40 years\"; (4) \"25 years to less than 30 years\"; (5) \"A prison term of less than 25 years, or a non-prison sentence\"; (6) \"No sentence pronounced on January 8, 2027 (for any reason)\".",
+      "fine_print": "\"Life imprisonment\" includes any sentence whose controlling term is life, however phrased (e.g., \"life\", \"life without parole\", \"life with a 25-year minimum mandatory\"). A term expressed in months is converted to years for placement among the options (e.g., 360 months = 30 years). A sentence pronounced on January 8, 2027 counts even if it is first reported after that date; option 6 applies only if no sentence was pronounced that day.",
+      "background_info": "On the evening of January 6, 2023, Timothy \"Nick\" Kilgore, 42, was found shot in the chest at a wooded homeless camp near Mulberry Avenue and West 13th Street in Panama City, Florida, and died at the scene. Charles Edd Caulk Jr. (28 at the time of trial) was arrested and charged. In December 2025 Caulk was found mentally incompetent to stand trial and committed to a state mental facility; that order was rescinded in January 2026 and he was ordered to stand trial.\n\nA six-person Bay County jury was seated on November 16, 2026, and on November 18, 2026 — after 1 hour 45 minutes of deliberation — found Caulk guilty of Second-Degree Murder with a Firearm. Caulk testified in his own defense, claiming self-defense; the state presented three eyewitnesses who said Kilgore made no move toward him and was holding no weapon, and testified that Caulk's pistol initially failed to fire before he racked a round, moved the safety to \"fire,\" and shot Kilgore. Judge Shonna Young Gay set sentencing for January 8, 2027 at 8:30 a.m. Chief Prosecutor Mark Graham tried the case, with prosecutor Zach VanDyke assisting; State Attorney Larry Basford announced the verdict.\n\nSentencing framework: second-degree murder (Fla. Stat. § 782.04(2)) is a first-degree felony punishable by up to life (§ 775.082(3)(b)1). Because the jury made a firearm finding for discharging a firearm causing death, Florida's \"10-20-Life\" law (§ 775.087(2)(a)3) imposes a minimum mandatory sentence of 25 years up to life, served day-for-day with no gain time; the State Attorney's Office stated Caulk \"must serve the full 25-year minimum.\" Florida has abolished parole for offenses committed after the mid-1990s, so a life term is effectively life without parole. The judge's sentencing discretion is therefore bounded between 25 years and life.\n\nRecent comparable sentencings in the 14th Circuit (Bay, Holmes, Washington and Jackson counties), per State Attorney press releases: Jimmy Pittman — life (Sept 11, 2026, second-degree murder, Judge Shonna Young Gay, state sought life citing 12 prior felonies); Jubal Simmons — life (Feb 20, 2026, Judge Timothy Register); Jeremiah Beazley — life (July 7, 2023, second-degree murder with firearm plus felon in possession, Judge Dustin Stephenson); Luke Kirkland — 50 years (June 8, 2026, plea); Nicole Harris — 40 years (Aug 21, 2023, plea); Matthew Peoples — 30 years (Aug 20, 2025, Judge Russell Roberts, within the 25-to-life range, state sought life); Joshua Campbell — 35 years (Dec 2, 2022, plea).\n\nAs of December 26, 2026, no sentence has been imposed, and the January 8, 2027 sentencing hearing remained on the schedule in the most recent reporting (November 18, 2026). No public reporting exists on the defendant's prior criminal record, the state's specific sentencing recommendation, or any plea agreement.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 3, \"passes\": true}}}`",
+      "unit": "",
+      "open_time": "2026-12-28T02:37:32Z",
+      "close_time": "2026-12-28T05:37:32Z",
+      "cp_reveal_time": "2026-12-28T05:37:32Z",
+      "spot_scoring_time": "2026-12-28T05:37:32Z",
+      "scheduled_resolution_time": "2027-01-08T23:00:00Z",
+      "already_forecasted_by_bot": false,
+      "options": [
+        "Life imprisonment",
+        "40 years or more, but less than life",
+        "30 years to less than 40 years",
+        "25 years to less than 30 years",
+        "A prison term of less than 25 years, or a non-prison sentence",
+        "No sentence pronounced on January 8, 2027 (for any reason)"
+      ]
     }
   ],
-  "generated_at": "2026-12-28T02:06:01.196869Z"
+  "generated_at": "2026-12-28T02:53:17.785145Z"
 }
