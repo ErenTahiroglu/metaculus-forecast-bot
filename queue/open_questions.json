@@ -105,13 +105,35 @@
       "cp_reveal_time": "2026-12-28T07:12:25Z",
       "spot_scoring_time": "2026-12-28T07:12:25Z",
       "scheduled_resolution_time": "2027-01-08T23:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "options": [
         "Wolverhampton Wanderers win in 90 minutes",
         "Level after 90 minutes — tie goes to extra time",
         "Everton win in 90 minutes"
       ]
+    },
+    {
+      "question_id": 47593,
+      "post_id": 47348,
+      "url": "https://www.metaculus.com/questions/47348",
+      "tournament": "minibench",
+      "type": "discrete",
+      "title": "What will Destatis report as the revised October 2026 real retail turnover month-on-month change in its 7 January 2027 release?",
+      "resolution_criteria": "This question resolves based on the revised October 2026 calendar- and seasonally adjusted real month-on-month change in German retail turnover published by Destatis in its November 2026 retail turnover release (press release No. 004 of 7 January 2027). The answer is the revised real rate for October 2026 as shown in the Destatis revision table at https://www.destatis.de/DE/Themen/Wirtschaft/Grosshandel-Einzelhandel/Methoden/Revisionstabellen/einzelhandel-ksb.html once that page has been updated for the November 2026 reporting month — i.e. the newly published October 2026 real rate, not the previously published +0.5%. For example, if Destatis reports October 2026 as +0.4% month on month in real terms, the answer is 0.4; if it reports −0.1%, the answer is -0.1. Values in the GENESIS database are not used for resolution.",
+      "fine_print": "Nominal month-on-month rates and year-on-year rates are irrelevant. If the revision table page is unavailable or has not been updated for the November 2026 reporting month, resolution is based on the November 2026 retail turnover press release, in which Destatis states the revised October 2026 real month-on-month rate alongside the preliminary value; if neither becomes available, resolution waits.",
+      "background_info": "Destatis (the German Federal Statistical Office) publishes a monthly press release on turnover in the retail trade, reporting calendar- and seasonally adjusted (X13 JDemetra+) real and nominal month-on-month changes. First (\"vorläufige\") results appear about 30 days after the end of the reporting month, are updated in the GENESIS database about 45 days after month-end, and are revised again in the following month's press release. Each release is accompanied by a revision table that, for the reporting month and the previous month, shows the newly published rate, the rate from the previous press release, and the difference between them.\n\nOn 30 November 2026 (press release No. 415/2026, https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_415_45212.html) Destatis reported that German retail turnover rose 0.5% in real terms and 0.2% in nominal terms in October 2026 compared with September 2026, calendar and seasonally adjusted; year on year, real turnover was down 2.1% while nominal turnover was up 0.9%. The same release revised September 2026 to −1.8% m/m real (preliminary −2.0%) and −1.2% m/m nominal (preliminary −1.5%).\n\nRevisions to the first estimate are routine and sometimes large. Comparing consecutive Destatis releases: April 2025 was first reported at −1.1% m/m real and revised to −0.6% (+0.5 pp); May 2025 from −1.6% to −0.6% (+1.0 pp); July 2025 from −1.5% to −0.5% (+1.0 pp); August 2025 from −0.2% to −0.5% (−0.3 pp) — all four checked 2025 months were revised, three of them upward by 0.5 pp or more. In 2026 the revisions have been smaller: according to the current revision table, March 0.0, April +0.1, May −0.1, June 0.0, July 0.0, August +0.1 and September +0.2 percentage points — four of seven months revised, three of them upward. Across these eleven months, eight were revised.\n\nTwo recent developments bear on the October 2026 figure. First, from the September 2026 reporting month Destatis replaced its sample of reporting retailers and applied the new sample retroactively from January 2026, so 2026 months remain open to revision. Second, a GENESIS database overhaul on 15 December 2026 (made without a press release) moved September 2026's real month-on-month rate in the database to −1.5%, diverging from the −1.8% carried in the press release and revision table — which is why this question resolves from the revision table rather than GENESIS.\n\nDestatis release No. 004, scheduled for 7 January 2027 at 08:00 CET (https://www.destatis.de/DE/Presse/Wochenvorschau/_inhalt.html), will publish the November 2026 preliminary results and revise October 2026. The revision table will then show the revised October 2026 real rate alongside the previously published +0.5%.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "%",
+      "open_time": "2026-12-28T04:36:58Z",
+      "close_time": "2026-12-28T07:36:58Z",
+      "cp_reveal_time": "2026-12-28T07:36:58Z",
+      "spot_scoring_time": "2026-12-28T07:36:58Z",
+      "scheduled_resolution_time": "2027-01-08T00:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": -0.55,
+      "upper_bound": 1.55,
+      "open_lower_bound": true,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-28T04:15:18.910665Z"
+  "generated_at": "2026-12-28T04:55:31.935824Z"
 }
