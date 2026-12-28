@@ -2,76 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47611,
-      "post_id": 47366,
-      "url": "https://www.metaculus.com/questions/47366",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "What will India's maximum all-India power demand met be on 7 January 2027, in GW?",
-      "resolution_criteria": "This question resolves on India's all-India maximum demand met during the day for 7 January 2027 (Indian Standard Time) — the \"Max Demand Met during the day (MW)\" figure in Grid-India's (NLDC) Daily PSP Report for that date, which is the authoritative source. For convenience the same daily series is displayed on the FactIQ page \"India Maximum demand met during the day - All India\" (https://www.factiq.com/series/mospi%3A%3Amospi-gridindia%3Amax_demand_met_all-india); if the two differ, the Grid-India report governs. The figure is reported in MW and converts to the answer in GW by dividing by 1,000 — a reported value of 250,758 MW resolves as 250.758. The value displayed at the time of resolution is used and later revisions do not change the resolution; if neither source reports a value for 7 January 2027, the figure reported for that date by [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
-      "fine_print": "",
-      "background_info": "India's \"maximum demand met during the day\" — commonly called all-India peak demand met — is the highest simultaneous electricity load the national grid served on a given day, reported in megawatts (MW) by Grid-India (the National Load Despatch Centre) in its Daily Power Supply Position (PSP) reports, which are published the day after the date they cover. It is the standard headline measure of Indian electricity demand, quoted by the Ministry of Power and the Central Electricity Authority, and the daily series is mirrored by data aggregators such as FactIQ.\n\nDemand has grown rapidly. The all-time high is 270,820 MW, met on 21 May 2026, and India's 2026 annual peak was about 11.7% above 2025. Other 2026 highs include 256.1 GW on 25 April, 264.8 GW in late June, and an unusual 269 GW on 10 September.\n\nWinter demand is well below summer, but this winter is markedly stronger than last. Monthly peak demand met was 237.3 GW in January 2025 and 245.4 GW in January 2026 (daily highs in January 2026: 245 GW on 9 January, 240 GW on 12 January, 243 GW on 13 January). In the current season, November 2026 peaked at 235,562 MW (27 November), while December 2026 climbed from roughly 237 GW in the first days of the month to 246,428 MW on 16 December, 253,068 MW on 18 December (the winter's high so far), 250,258 MW on 19 December and 250,758 MW on 25 December. The corresponding date a year earlier (28 December 2025) stood at 226,172 MW, about 11% lower.\n\nDaily winter peaks are driven mainly by weather — cold waves in northern India lift morning and evening heating load — together with industrial and agricultural demand and weekday effects; the daily maximum usually falls outside afternoon solar hours (on 16 December 2026 it was reached at 09:28 IST). 7 January 2027 is a Thursday. Because year-on-year growth has been strong (about +3.4% in January 2026 and roughly +11% in December 2026), simply repeating last January's level is likely to understate demand; those growth rates point to daily peaks around 250–265 GW in early January 2027.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "GW",
-      "open_time": "2026-12-28T11:00:45Z",
-      "close_time": "2026-12-28T14:00:45Z",
-      "cp_reveal_time": "2026-12-28T14:00:45Z",
-      "spot_scoring_time": "2026-12-28T14:00:45Z",
-      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 235.0,
-      "upper_bound": 280.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
-      "question_id": 47612,
-      "post_id": 47367,
-      "url": "https://www.metaculus.com/questions/47367",
-      "tournament": "minibench",
-      "type": "binary",
-      "title": "Will Los Bronces be under an SMA total-stoppage order authorised by Chile's Second Environmental Tribunal on 8 January 2027?",
-      "resolution_criteria": "Resolves YES if a total stoppage of the Los Bronces faena ordered by Chile's Superintendencia del Medio Ambiente (SMA) and authorised by the Segundo Tribunal Ambiental is in force at 00:00 Chile summer time (UTC−3) on 8 January 2027 (03:00 UTC). The relevant measure is the SMA's Res. Ex. N°3473 of 19 December 2026, which orders detención de funcionamiento covering extraction and copper-metallurgical processing (https://snifa.sma.gob.cl/General/Descargar/2070300009403), or a renewal or replacement of it — provided that the measure as then in force prohibits both extraction and copper-metallurgical processing at the faena, has an authorised term that includes 8 January 2027, and has not been lifted by the SMA nor suspended or annulled by a court. Otherwise the question resolves NO, including if the tribunal declines to renew and the measure lapses on 28 December 2026, if a renewal expires before 8 January 2027, or if a renewal permits extraction or processing (including a partial or phased restart). A halt arising only from Sernageomin's closure order or from Anglo American's own suspension does not make the question resolve YES. Resolution is based on the terms of the Segundo Tribunal Ambiental's resolution(s) in case S-87-2026 and the SMA's record of the measure, or, where those records are unavailable, on [credible sources](https://www.metaculus.com/faq/#definitions).",
-      "fine_print": "Any expiry date or term stated in the tribunal's or the SMA's resolution governs. Where only a number of días corridos is stated, the term runs from the date the measure takes effect with the start day counted as day 1 (as with the 10-day measure of 19 December 2026, which expires on 28 December 2026); a measure whose authorised term includes 8 January 2027 counts as in force at 00:00 on that date.",
-      "background_info": "Los Bronces is a large open-pit copper mine in the Andes east of Santiago, Chile, operated by Anglo American Sur S.A. (Anglo American holds 50.1% and operates it; Codelco and Mitsubishi group companies hold minority stakes). In December 2026 the mine's water-management system was overwhelmed by record Andean snowfall and rapid meltwater, and process solution from the cathode plant's water circuit was discharged into the Estero San Francisco, a tributary of the Mapocho river, whose basin supplies drinking water to Santiago. The SMA documented PLS discharges of about 340 l/s at pH 3.6, with iron 215 times, copper 32 times and arsenic 16 times reference concentrations.\n\nTimeline:\n• 19 Dec 2026 — The SMA issued Res. Ex. N°3473 ordering detención de funcionamiento of the Los Bronces faena, covering extraction and copper-metallurgical processes (only contingency-control, environmental-monitoring and mine-safety work exempt), and asked the Segundo Tribunal Ambiental (Second Environmental Tribunal) to authorise it for 30 días corridos. The tribunal authorised 10 días corridos the same day in case S-87-2026, holding that the SMA had not justified the maximum term, while noting that a renewal could be requested if the grounds persisted. That authorisation expires on Monday 28 December 2026.\n• 22 Dec 2026 — Deadline set by Sernageomin (the mining and geology service) for four requirements concerning the Tranque Pérez Caldera 2; Anglo American reported them met (flow to the dam interrupted), with verification ongoing. Sernageomin's closure is an independent restriction with no stated end date.\n• 24 Dec 2026 — Anglo American announced that its own suspension of operations at Los Bronces would continue for 15 business days from 24 December (into mid-January 2027) to complete remedial works.\n• 26 Dec 2026 — The SMA filed a request with the tribunal to renew the total stoppage for up to 30 días corridos, with superintendent Emanuel Ibarra saying \"la empresa no ha dado las garantías suficientes\". The tribunal has not yet ruled. Government officials (environment subsecretary José Ignacio Vial, mining minister Daniel Mas) say reopening depends on compliance and that no reopening date has been set; minister Mas said the company is \"lejos\" of compliance.\n• The SMA has also filed three charges against Anglo American Sur in the sanctioning procedure (one \"grave\", one \"gravísimo\", one \"leve\").\n\nLegal framework: Chile's SMA organic law (Ley 20.417) caps provisional measures at 30 días corridos and allows renewal by reasoned resolution.\n\nForecasting considerations: the mine is already halted both by Anglo American's own suspension and by Sernageomin's closure, so the survival of the SMA/tribunal order is the binding regulatory constraint on restart and the clearest signal of regulatory severity. A 30-day renewal counted from 28 December would keep the environmental stoppage running to roughly late January 2027; a refusal, or a short renewal, would leave the company's and Sernageomin's measures as the only barriers to restart. Because the tribunal cut the SMA's first request from 30 to 10 days for want of justification of duration, both whether a renewal is granted and how long it runs are genuinely uncertain.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-28T11:15:29Z",
-      "close_time": "2026-12-28T14:15:29Z",
-      "cp_reveal_time": "2026-12-28T14:15:29Z",
-      "spot_scoring_time": "2026-12-28T14:15:29Z",
-      "scheduled_resolution_time": "2027-01-08T15:00:00Z",
-      "already_forecasted_by_bot": false
-    },
-    {
-      "question_id": 47613,
-      "post_id": 47368,
-      "url": "https://www.metaculus.com/questions/47368",
-      "tournament": "minibench",
-      "type": "multiple_choice",
-      "title": "Which HHS region will report the highest influenza hospital admission rate in the first FluView weekly report published on or after January 7, 2027?",
-      "resolution_criteria": "This question resolves to the HHS region with the highest laboratory-confirmed influenza hospital admission rate per 100,000 population for the week covered by the first CDC [FluView](https://www.cdc.gov/fluview/surveillance/) weekly U.S. Influenza Surveillance Report published on or after January 7, 2027. The resolving region is the one named at the top of that report's stated regional range in its NHSN hospitalization section — for example, the Week 49, 2026 report's sentence \"Regional admission rates during Week 49 ranged from 4.0 (Region 10) to 7.4 (Region 3)\" resolves to Region 3. If the report states regional ranges for more than one MMWR week, the most recent week governs. If the report does not state which region had the highest rate, the highest-rate region is determined from the NHSN regional admission rates displayed in that same report. If two or more regions share the highest rate, the question resolves to the option of the tied region with the lowest HHS region number. The report is available on the FluView landing page and, once superseded, in the [FluView past-reports archive](https://www.cdc.gov/fluview/surveillance/past-reports.html).",
-      "fine_print": "HHS region composition as used by FluView: Region 1 — Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont; Region 2 — New Jersey, New York, Puerto Rico, U.S. Virgin Islands; Region 3 — Delaware, District of Columbia, Maryland, Pennsylvania, Virginia, West Virginia; Region 4 — Alabama, Florida, Georgia, Kentucky, Mississippi, North Carolina, South Carolina, Tennessee; Region 5 — Illinois, Indiana, Michigan, Minnesota, Ohio, Wisconsin; Region 6 — Arkansas, Louisiana, New Mexico, Oklahoma, Texas; Region 7 — Iowa, Kansas, Missouri, Nebraska; Region 8 — Colorado, Montana, North Dakota, South Dakota, Utah, Wyoming; Region 9 — Arizona, California, Hawaii, Nevada, American Samoa, Guam, Northern Mariana Islands; Region 10 — Alaska, Idaho, Oregon, Washington.\n\nResolution uses the regional rates as they appear in the specified report at the time that report is first published; later revisions to FluView data do not change the resolution. If no FluView weekly report is published on or before January 8, 2027, the question resolves using the first FluView weekly report published thereafter.",
-      "background_info": "FluView is the CDC's weekly U.S. influenza surveillance report, published on Fridays after 11:00 a.m. ET. Its National Healthcare Safety Network (NHSN) module reports the weekly number of patients admitted to hospitals with laboratory-confirmed influenza and the corresponding admission rate per 100,000 population, aggregated nationally and by the ten HHS regions. Each report states the full regional range and names the highest region, e.g. \"Regional admission rates during Week 49 ranged from 4.0 (Region 10) to 7.4 (Region 3).\"\n\nStatus quo (as of December 26, 2026): the most recent report is Week 49, ending December 12, 2026, published December 18, 2026. Nationally, 20,340 influenza-associated hospitalizations were reported, an admission rate of 6.0 per 100,000, down from 6.7 per 100,000 (22,607 admissions) in Week 48. Regional admission rates increased only in Region 7 and decreased in the other nine regions, ranging from 4.0 (Region 10) to 7.4 (Region 3). The lead has been volatile: Week 47 ranged from 2.5 (Region 7) to 7.3 (Region 3), Week 48 from 3.6 (Region 7) to 8.0 (Region 6), and Week 44 from 0.7 (Region 7) to 4.0 (Region 2). Because the regional spread is narrow (Week 49: 4.0 to 7.4), the top position can flip on small differences.\n\nSeason context: the 2026-27 season started early and is dominated by influenza A(H1N1)pdm09 (all 744 influenza A viruses subtyped in Week 49; 99%+ in Weeks 46-47). Influenza-like illness was 4.5% of outpatient visits against a 2.9% national baseline, the sixth straight week above baseline, with 6 jurisdictions at very high and 25 at high ILI activity. Clinical lab positivity was 15.0%. CDC estimates at least 10 million illnesses, 140,000 hospitalizations and 7,800 deaths so far this season, with 25 pediatric deaths. Activity flattened in Week 49, but CDC cautions that holiday-related changes in healthcare seeking and reporting can produce artificial dips and that activity is expected to continue for several weeks; its FluSight forecasts put roughly a 40% chance on rising hospital admissions for the week ending January 2, 2027. For comparison, at the turn of the 2025-26 season Region 2 topped the regional range in Week 51 (11.6) and Week 52 (15.0, national rate 9.9), before Region 1 led in Week 53 (18.1, national 11.8) — last season's regional leader need not repeat.\n\nPublication timing: because of the federal holidays, the Week 50 report (week ending December 19, 2026) is scheduled for December 29, 2026, and was not yet available when this question was drafted. New Year's Day, January 1, 2027, falls on a Friday, so the next FluView weekly report is expected on Friday, January 8, 2027, and will cover either MMWR Week 51 (ending December 26, 2026) or Week 52 (ending January 2, 2027), depending on how CDC handles the holiday. FluView figures are preliminary and are frequently revised upward as late reports arrive.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-28T11:39:21Z",
-      "close_time": "2026-12-28T14:39:21Z",
-      "cp_reveal_time": "2026-12-28T14:39:21Z",
-      "spot_scoring_time": "2026-12-28T14:39:21Z",
-      "scheduled_resolution_time": "2027-01-08T21:00:00Z",
-      "already_forecasted_by_bot": false,
-      "options": [
-        "Region 1",
-        "Region 2",
-        "Region 3",
-        "Region 4",
-        "Region 5",
-        "Region 6",
-        "Region 7",
-        "Region 8",
-        "Region 9",
-        "Region 10"
-      ]
-    },
-    {
       "question_id": 47614,
       "post_id": 47369,
       "url": "https://www.metaculus.com/questions/47369",
@@ -163,5 +93,5 @@
       "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-28T13:54:02.752591Z"
+  "generated_at": "2026-12-28T14:41:19.562819Z"
 }
