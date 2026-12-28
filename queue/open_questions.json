@@ -2,28 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47610,
-      "post_id": 47365,
-      "url": "https://www.metaculus.com/questions/47365",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "What will NVIDIA's (NVDA) closing share price be on January 8, 2027?",
-      "resolution_criteria": "This question resolves to the closing price of NVIDIA Corporation (NASDAQ: NVDA) common stock for the regular trading session of January 8, 2027, in US dollars, as shown in the \"Close\" column of the historical prices table for NVDA on Yahoo Finance (https://finance.yahoo.com/quote/NVDA/history/). For example, if that table shows a Close of 152.30 for January 8, 2027, the question resolves as 152.30. If the Yahoo Finance table does not display a Close value for January 8, 2027, the \"Close\" value for that date on Stock Analysis (https://stockanalysis.com/stocks/nvda/history/) will be used instead.",
-      "fine_print": "The \"Close\" column is used, not \"Adj Close\". If the Nasdaq Stock Market does not hold a regular trading session on January 8, 2027, the question is annulled.",
-      "background_info": "NVIDIA Corporation (NASDAQ: NVDA) is a semiconductor and AI-computing company. With roughly 24.1 billion shares outstanding, its market capitalisation was about $3.40 trillion at the close on December 24, 2026.\n\nSTATUS QUO. NVDA closed at $141.83 on December 24, 2026 (an early 1:00 p.m. ET close ahead of Christmas), up 0.72% on the day. That is about 24.5% below the December 31, 2025 close and roughly 41% below its all-time closing high of $239.24 on October 6, 2026; its 52-week closing low of $119.22 was set on December 15, 2026. Trailing-twelve-month P/E was about 15x. Recent daily closes: Dec 15 $119.22; Dec 16 $123.28; Dec 17 $137.77 (+11.75%); Dec 18 $141.22; Dec 21 $141.44; Dec 22 $134.93 (−4.60%); Dec 23 $140.81 (+4.36%); Dec 24 $141.83. Single-day moves of 4–12% have been routine in December 2026.\n\nWHY THE VOLATILITY. A scandal broke in late October 2026 over reports of undisclosed personal and business ties between CEO Jensen Huang and Alice Huang, a former executive of Singapore-based Megaspeed, amid questions about Megaspeed's China links. Jensen Huang resigned on November 11, 2026 for violations of the company's Code of Conduct and Conflict of Interest Policy; NVIDIA later disclosed that he forfeited unvested equity worth roughly $189 million and that his annual base salary was cut to $1 through fiscal 2028 (Form 8-K dated December 7, 2026: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm). The board unanimously reinstated him as President, CEO and director, as announced on November 23, 2026 (https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director). NVIDIA's December 2026 quarterly report disclosed SEC, DOJ and state inquiries plus eight related lawsuits, including federal securities class actions covering a class period of December 19, 2024 – November 12, 2026; the lead-plaintiff deadline is January 8, 2027.\n\nCATALYSTS INSIDE THE WINDOW (December 28, 2026 – January 8, 2027). CES 2027 runs January 5–9 in Las Vegas; NVIDIA has a showcase at the Fontainebleau hotel and several sessions on January 6, though no Jensen Huang keynote appears on the official schedule — The Information has reported he plans to appear as a \"featured guest\". On January 8, 2027 at 8:30 a.m. ET the BLS publishes the December 2026 Employment Situation report (prior: −6,000 payrolls, 4.0% unemployment), a market-wide macro catalyst landing on the resolution day itself (https://www.bls.gov/schedule/2027). ISM services PMI (Jan 7) and JOLTS (Jan 5) also fall in the window. NVIDIA's next earnings report is not expected until about February 24, 2027, so no earnings release falls inside the window.\n\nRESOLUTION SOURCE. Yahoo Finance's NVDA historical prices page lists the official Nasdaq daily close for each session; Stock Analysis's history page (data from S&P Global Market Intelligence) is the fallback.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "$",
-      "open_time": "2026-12-28T10:47:13Z",
-      "close_time": "2026-12-28T13:47:13Z",
-      "cp_reveal_time": "2026-12-28T13:47:13Z",
-      "spot_scoring_time": "2026-12-28T13:47:13Z",
-      "scheduled_resolution_time": "2027-01-08T23:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 100.0,
-      "upper_bound": 190.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47611,
       "post_id": 47366,
       "url": "https://www.metaculus.com/questions/47366",
@@ -136,7 +114,54 @@
       "upper_bound": 29.5,
       "open_lower_bound": false,
       "open_upper_bound": true
+    },
+    {
+      "question_id": 47616,
+      "post_id": 47371,
+      "url": "https://www.metaculus.com/questions/47371",
+      "tournament": "minibench",
+      "type": "multiple_choice",
+      "title": "What will be the status of Ariane 6 flight VA272 (Metop-SGB1) as of 23:59 UTC on 8 January 2027?",
+      "resolution_criteria": "This question resolves according to Arianespace's own public announcements about Ariane 6 flight VA272 as they stand at 23:59 UTC on 8 January 2027, checked on Arianespace's news page (https://www.arianespace.com/updates-en) and press-release archive (https://newsroom.arianespace.com), together with Arianespace's official social-media accounts. If VA272 has lifted off before that time, the question resolves to \"VA272 has lifted off\". Otherwise it resolves according to the target launch date that Arianespace has announced for VA272 and that remains in force at that time, where all dates refer to the UTC calendar date of the planned lift-off: where Arianespace gives a slot in Kourou local time, the date is the one on which lift-off is scheduled to occur in UTC (for example, a 21:36 Kourou slot is the following UTC date). A target launch date means a stated calendar date for lift-off (for example \"13 January 2027\") or the stated opening date of a stated launch window; a period such as \"early January 2027\" or \"the second half of January 2027\", or a \"no earlier than\" placeholder, is not a target launch date. A date remains in force until Arianespace announces a different target date for VA272 or announces that the launch has been postponed with a new date to be announced; a date that has already passed without lift-off stays in force until one of those happens. If no target launch date is in force, the question resolves to \"No lift-off, and no specific target launch date announced\". If those Arianespace pages are unavailable, [credible sources](https://www.metaculus.com/faq/#definitions) reporting Arianespace's announcements will be used.",
+      "fine_print": "Dates or statuses published by third parties — launch trackers such as Launch Library 2, SpaceRightNow or Starport, media reports, and NOTAM-derived estimates — are not Arianespace announcements and do not affect resolution.",
+      "background_info": "Ariane 6 flight VA272 is Arianespace's eleventh Ariane 6 mission and its fourth to sun-synchronous orbit: a two-booster Ariane 62 launching Metop-SGB1 from Europe's Spaceport in Kourou, French Guiana. Metop-SGB1 is the second Metop Second Generation weather satellite (developed by ESA, operated by EUMETSAT, built by Airbus Defence and Space, mass about 3,851 kg) and is to be placed in a ~800 km, 99°-inclination polar orbit; it completes the first Metop-SG satellite pair alongside Metop-SGA1, launched on Ariane 6 in August 2025.\n\nThe mission was originally scheduled for 17 December 2026 (00:36 UTC on 18 December) and has been delayed four times in under a week. On 18 December a technical event forced the launch chronology to be stopped and the flight was moved to 19 December; it then slipped to 21 December and again to the night of 21/22 December, with the latter delays driven by unfavourable upper-level winds during the Guiana wet season. On 22 December a further \"technical event affecting the launcher's ground support means\" halted the chronology before removal of the mobile gantry, and Arianespace announced that VA272 had been rescheduled to \"early January 2027\", with \"the new launch date ... announced soon\" (https://newsroom.arianespace.com/flight-va272-launch-update-543452). Arianespace states that Ariane 6 and Metop-SGB1 are in stable and safe conditions; the satellite is already integrated on the launcher.\n\nAs of 26 December 2026 no specific new date has been published. Arianespace has not said publicly which ground equipment is involved or how long repairs will take, and French space-press coverage notes that the operator is no longer projecting a date. Third-party trackers carry placeholder dates only (Launch Library 2 and SpaceRightNow show \"no earlier than 31 January 2027\" with status TBD), which are not announced targets. ESA's Metop Second Generation page still describes the launch as \"in January 2027\".\n\nPublished 2027 launch schedules list the next Ariane 6 missions after VA272 as a Galileo launch and ESA's PLATO, both in the first quarter of 2027, which bounds how far VA272 can plausibly slip before knock-on effects appear. Forecasters should weigh how quickly the ground-support fault can be diagnosed and repaired over the holiday period, the availability of a new launch opportunity once repairs are complete, and the risk of further weather scrubs once a date is set.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "",
+      "open_time": "2026-12-28T13:20:44Z",
+      "close_time": "2026-12-28T16:20:44Z",
+      "cp_reveal_time": "2026-12-28T16:20:44Z",
+      "spot_scoring_time": "2026-12-28T16:20:44Z",
+      "scheduled_resolution_time": "2027-01-08T23:59:00Z",
+      "already_forecasted_by_bot": false,
+      "options": [
+        "VA272 has lifted off",
+        "No lift-off, and the target launch date in force is on or before 15 January 2027",
+        "No lift-off, and the target launch date in force is between 16 and 31 January 2027 (inclusive)",
+        "No lift-off, and the target launch date in force is on or after 1 February 2027",
+        "No lift-off, and no specific target launch date announced"
+      ]
+    },
+    {
+      "question_id": 47617,
+      "post_id": 47372,
+      "url": "https://www.metaculus.com/questions/47372",
+      "tournament": "minibench",
+      "type": "discrete",
+      "title": "What will national clinical-laboratory influenza test positivity be for the week ending January 2, 2027 (CDC FluView Week 52)?",
+      "resolution_criteria": "This question resolves to the national percentage of respiratory specimens testing positive for influenza at clinical laboratories during MMWR week 52 of the 2026–27 season (week ending January 2, 2027), as published in CDC's Week 52 FluView report at https://www.cdc.gov/fluview/surveillance/2026-week-52.html. The value is the figure in the \"No. of positive specimens (%)\" row for Week 52 in the \"Results of tests from Clinical Laboratories\" table of that report (the same table reported 15.0% for Week 49, ending December 12, 2026). The question resolves to that percentage as published, so a reported value of 16.4% resolves as 16.4. Only the clinical-laboratory table counts; the separate public-health-laboratory table does not. If the Week 52 report is not posted at that URL, the Week 52 report linked from https://www.cdc.gov/fluview/surveillance/ governs; if CDC publishes no Week 52 clinical-laboratory positivity figure in any FluView report, the question is annulled.",
+      "fine_print": "The Week 52 FluView report is scheduled for Friday, January 8, 2027; late publication does not change the resolution, which simply waits for the report. Where CDC's later archived weekly data files (e.g. the season's whoAllregt_cl table) show a slightly different figure for week 52 than the Week 52 report itself, the figure printed in the Week 52 report governs.",
+      "background_info": "CDC's weekly FluView report tracks U.S. influenza activity. Its clinical-laboratory series (NREVSS) reports the percentage of respiratory specimens submitted to clinical laboratories nationwide that test positive for influenza, and it is the standard indicator of how much influenza virus is circulating.\n\nThe 2026–27 season has been unusually early and intense. National clinical-lab positivity rose from 4.8% in week 40 (ending October 10, 2026) to 7.6% in week 42, 10.1% in week 43, 11.8% in week 45, 14.7% in week 46, 16.9% in week 47 and 16.1% in week 48 (10,650 of 66,085 specimens), then eased to 15.0% in week 49 (ending December 12, 2026: 11,109 of 73,874 specimens). Influenza A made up 98.5% of week-49 positives, and all 744 subtyped influenza A viruses were A(H1N1)pdm09, which has accounted for 99.1% of subtyped influenza A this season. CDC noted that recent week-to-week changes may partly reflect holiday-related reporting and healthcare-seeking behaviour. Cumulatively since October 4, 2026, 91,759 of 758,646 specimens (12.1%) have tested positive.\n\nOther week-49 indicators: 4.5% of outpatient visits were for influenza-like illness against a 2.9% national baseline; 20,340 influenza-associated hospitalizations were reported to NHSN (6.0 per 100,000); the FluSurv-NET cumulative hospitalization rate was 32.9 per 100,000; influenza was attributed as an underlying cause of 1.3% of deaths; 25 pediatric deaths had been reported this season; and CDC estimated at least 10 million illnesses, 140,000 hospitalizations and 7,800 deaths so far. For the week ending January 2, 2027, CDC's FluSight ensemble gave a 40% chance of increased national flu hospital admissions (8,600–42,900) and a 60% chance of an increased percentage of emergency department visits for flu (1.6%–8.3%).\n\nFor calibration, peak national clinical-lab positivity in recent seasons was 26.3% in 2022–23 (week 49, ending December 10, 2022), 18.3% in 2023–24 (week 52, ending December 30, 2023) and 31.6% in 2024–25 (week 5, ending February 1, 2025), against an average seasonal peak of about 26.5% across the five pre-pandemic seasons. In 2024–25, week-52 positivity was about 18.7% and activity kept climbing into February. State-level positivity varies widely, so the national figure depends on which regions are still accelerating.\n\nPublication schedule: FluView normally posts on Fridays with a one-week lag. Because of the federal holidays, the week 50 report (week ending December 19, 2026) was scheduled for Tuesday, December 29, 2026; the week 51 report slipped past the New Year holiday; and the week 52 report (week ending January 2, 2027) is expected on Friday, January 8, 2027. Note that CDC publishes two separate laboratory tables each week: the clinical-laboratory (NREVSS) table used here, and a much smaller public-health-laboratory table that reports a far higher percentage. Only the clinical-laboratory series counts for this question.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "%",
+      "open_time": "2026-12-28T13:52:12Z",
+      "close_time": "2026-12-28T16:52:12Z",
+      "cp_reveal_time": "2026-12-28T16:52:12Z",
+      "spot_scoring_time": "2026-12-28T16:52:12Z",
+      "scheduled_resolution_time": "2027-01-08T00:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 8.95,
+      "upper_bound": 25.05,
+      "open_lower_bound": true,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-28T13:06:45.117946Z"
+  "generated_at": "2026-12-28T13:54:02.752591Z"
 }
