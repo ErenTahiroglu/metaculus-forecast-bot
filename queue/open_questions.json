@@ -1,24 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47621,
-      "post_id": 47376,
-      "url": "https://www.metaculus.com/questions/47376",
-      "tournament": "minibench",
-      "type": "binary",
-      "title": "Will Taiwan's December 2026 trade surplus be at least US$16 billion?",
-      "resolution_criteria": "Taiwan's Ministry of Finance (MOF) publishes preliminary monthly customs trade statistics in a release titled \"Summary of Exports and Imports for [Month] [Year]\". This question resolves YES if the trade balance reported for December 2026 in the MOF release \"Summary of Exports and Imports for December 2026\" is US$16.00 billion or more, and NO if it is less than US$16.00 billion. The governing figure is the trade balance as printed in that release (phrased as \"the trade balance of this month was favorable, amounting to US$X billion\"), which is scheduled for publication at 16:00 Taipei time (08:00 UTC) on 8 January 2027 and appears on the MOF's English press-release list at https://www.mof.gov.tw/Eng/multiplehtml/f48d641f159a4866b1d31c0916fbcc71?categoryCode=ET. For example, a reported trade balance of US$16.04 billion resolves YES and one of US$15.90 billion resolves NO. If that MOF page is unavailable, [credible sources](https://www.metaculus.com/faq/#definitions) reporting the same preliminary figure may be used.",
-      "fine_print": "The printed trade balance governs even where it differs by a few hundredths of a billion US dollars from total exports minus total imports in the same release, owing to rounding of the three printed figures. Only the preliminary December 2026 figures published in that release count; the MOF's later revisions (the mid-month revision of prior-month data, and the annual adjustments in February and September 2027) do not change resolution. If the release is postponed beyond 8 January 2027, the question resolves on the first published preliminary December 2026 figures.",
-      "background_info": "Taiwan's Ministry of Finance publishes preliminary monthly customs trade statistics — total exports (FOB), total imports (CIF) and the trade balance — on the 7th to 9th of the following month at 16:00 Taipei time, compiled from customs declarations by its Department of Statistics. The December 2026 release, which also carries full-year 2026 figures, is scheduled for 8 January 2027.\n\n2026 has been an extraordinary year for Taiwan's trade, driven by the AI hardware cycle. For January–November 2026, exports totalled US$851.02 billion (+47.4% y/y) and imports US$646.55 billion (+46.3% y/y), leaving a cumulative surplus of US$204.47 billion — US$68.9 billion larger than in the same period of 2025. November 2026 alone saw exports of US$92.73 billion (+44.8% y/y, the second-highest month on record) and imports of US$76.84 billion (+59.9% y/y, an all-time monthly record), for a surplus of just US$15.90 billion. That was a sharp narrowing from October's US$27.88 billion (exports US$96.76bn, imports US$68.89bn) and September's US$23.63 billion (exports US$87.22bn, imports US$63.59bn).\n\nThe MOF attributes the import surge to the division of labour in the AI supply chain (imported components re-exported inside servers and other hardware), export-derived demand for parts and semiconductor equipment, and high prices for memory chips, crude oil and other raw materials. US export-licensing rules affecting AI chip shipments to some Southeast Asian markets took effect in November 2026 and may shift shipment timing.\n\nFor December 2026 the MOF has published a forecast only for exports: US$87.6–91.2 billion, +40% to +46% y/y (December 2025 outturn: exports US$62.47 billion, imports US$43.04 billion, surplus US$19.43 billion). It does not publish an import forecast, and imports have repeatedly surprised on the upside in recent months — so the December surplus hinges mainly on whether imports fall back seasonally from November's record. Applying the MOF's export range to plausible December import values of roughly US$68–82 billion implies a surplus anywhere from about US$6 billion to US$23 billion, straddling the US$16 billion threshold.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 4, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-28T17:57:31Z",
-      "close_time": "2026-12-28T20:57:31Z",
-      "cp_reveal_time": "2026-12-28T20:57:31Z",
-      "spot_scoring_time": "2026-12-28T20:57:31Z",
-      "scheduled_resolution_time": "2027-01-08T08:00:00Z",
-      "already_forecasted_by_bot": false
-    }
-  ],
-  "generated_at": "2026-12-28T20:54:28.890291Z"
+  "questions": [],
+  "generated_at": "2026-12-28T21:30:56.946508Z"
 }
