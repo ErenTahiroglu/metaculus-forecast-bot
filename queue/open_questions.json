@@ -2,28 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47604,
-      "post_id": 47359,
-      "url": "https://www.metaculus.com/questions/47359",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "How many job cuts will Challenger report for December 2026 (in thousands)?",
-      "resolution_criteria": "This question resolves to the number of job cuts announced by U.S.-based employers in December 2026, as reported by Challenger, Gray & Christmas in its December 2026 Challenger Report, scheduled for publication at 5:30 a.m. ET on Thursday, January 7, 2027. The figure is the headline monthly job-cut total for December 2026 (the number of December cuts given in the report's opening paragraph and in its month-by-month totals table), not the year-to-date total, hiring plans, or any industry- or reason-specific subtotal. The answer is expressed in thousands of job cuts: a reported figure of 52,340 resolves as 52.34. The primary source is the December 2026 report as posted at https://www.challengergray.com/blog/ and its linked PDF; if that page is unavailable or does not carry the figure, the value reported by [credible sources](https://www.metaculus.com/faq/#definitions) will be used. If Challenger does not publish a December 2026 job-cut report, the question is annulled.",
-      "fine_print": "The figure as first published governs; any later restatement of the December 2026 total is ignored. If the blog post and the linked PDF report give different December 2026 totals, the figure in the PDF report governs. If publication is delayed beyond January 7, 2027, resolution waits until the report is published.",
-      "background_info": "Challenger, Gray & Christmas publishes a monthly Job Cut Report counting announced job cuts by U.S.-based employers (announcements, not actual separations). It is released at 5:30 a.m. ET on the Thursday before the Bureau of Labor Statistics' Employment Situation report and is a standard input to economic calendars (Econoday/CME, Investing.com, FINVIZ). Challenger's own 2027 release calendar (https://www.challengergray.com/blog/2027-challenger-report-release-dates) lists the December 2026 report for Thursday, January 7, 2027 at 5:30 a.m. ET; the December report also carries full-year 2026 totals.\n\nStatus quo: the November 2026 report (released December 3, 2026) showed 75,321 announced cuts, up 71% from October's 43,994 and up 6% from 71,321 in November 2025 — the busiest November since 2022 and the largest monthly total since May 2026. 2026 month-by-month totals: Jan 108,435; Feb 48,307; Mar 60,620; Apr 83,387; May 97,006; Jun 45,849; Jul 33,429; Aug 52,881; Sep 43,281; Oct 43,994; Nov 75,321. Year-to-date through November stood at 692,510, roughly 41% below the 1,170,821 recorded over the same period of 2025, a year inflated by federal workforce reductions (full-year 2025 totaled 1,206,374). In November, technology accounted for only 6,949 of the cuts, while AI was cited as the reason for 20,992 cuts (28% of the month) and market/economic conditions for 25,107.\n\nThe key forecasting tension is seasonality versus momentum. December is historically a light month: 43,651 cuts in December 2022, 34,817 in 2023, 38,792 in 2024 and 35,553 in 2025 (average ≈38.2k), and in each of the last four years December fell 24%–50% below November. Against that, November 2026 broke a run of light months, and December 2026 has already produced notable announcements: Boeing (835, Washington), iQor (536, Charlotte), Foster Farms (~1,000, Fresno plant closure), Spotify (~400), Allstate (400+ in technology services), Vanta (~16% of staff) and a Qualcomm headcount reduction of undisclosed size.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "thousand cuts",
-      "open_time": "2026-12-28T07:10:46Z",
-      "close_time": "2026-12-28T10:10:46Z",
-      "cp_reveal_time": "2026-12-28T10:10:46Z",
-      "spot_scoring_time": "2026-12-28T10:10:46Z",
-      "scheduled_resolution_time": "2027-01-07T12:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 0.0,
-      "upper_bound": 150.0,
-      "open_lower_bound": false,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47605,
       "post_id": 47360,
       "url": "https://www.metaculus.com/questions/47360",
@@ -131,5 +109,5 @@
       "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-28T09:57:35.940597Z"
+  "generated_at": "2026-12-28T10:44:52.710638Z"
 }
