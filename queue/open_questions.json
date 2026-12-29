@@ -2,46 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47641,
-      "post_id": 47396,
-      "url": "https://www.metaculus.com/questions/47396",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "What will the snow depth at Prettau Merbalm (Ahrntal, South Tyrol, 2,002 m) be at 07:00 CET on 8 January 2027?",
-      "resolution_criteria": "This question resolves to the snow height (Schneehöhe, sensor code HS, in cm) reported for the South Tyrol weather station 50360SF \"Prettau Merbalm\" (2,002 m) by the Province of Bolzano's hydro-meteo time-series service, queried with station_code=50360SF, sensor_code=HS, date_from=202701080600 and date_to=202701080800 at https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries. The resolving value is the median of all HS readings timestamped between 06:00:00 and 08:00:00 CET on 8 January 2027 (for example, a median reading of 143.7 cm resolves as 143.7). If no reading exists in that window, the reading closest in time to 07:00 CET on 8 January 2027 is used. Data are taken as published by the service; later corrections are not applied.",
-      "fine_print": "If the time-series service is unavailable or station 50360SF has stopped reporting, the same station's snow-depth values for the 06:00–08:00 CET window on 8 January 2027 as shown on the province's own weather pages (weather.province.bz.it or the Meteo Browser at meteobrowser.eurac.edu) are used to compute the same median. If no value for this station and window can be established from any source, the question is annulled.",
-      "background_info": "The Ahrntal (Valle Aurina) in northern South Tyrol received exceptional snowfall in the week before Christmas 2026. On 25 December the observer station at Kasern/Casere (1,590 m) measured 137 cm of snow on the ground — the deepest Christmas snow there since measurements began in 1981 — while Rein in Taufers reported 123 cm and Prettau 93 cm; the South Tyrol avalanche service rated the danger level 4 (\"high\") on 25–26 December. The nearest automatic snow-depth station of the Provincial Meteorological and Avalanche Warning Service is Prettau Merbalm (code 50360SF, 2,002 m), a few hundred metres from Kasern. Its snow depth rose from 36.9 cm at 07:00 CET on 14 December to 87.2 cm on 24 December and 119.0 cm at 07:00 on 25 December; it stood at 131.4 cm at 07:00 CET on 26 December and at 120.1 cm by 18:00 that day as the fresh snow settled. The station reports snow height every 10 minutes through the province's open hydro-meteo time-series service (sensor HS, in cm); an example query for a past window is https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=50360SF&sensor_code=HS&date_from=202612250600&date_to=202612250800. For comparison, on 8 January 2026 the same station reported only about 26–42 cm, so the present snowpack is far above the recent norm. Medium-range outlooks issued around 23–26 December are uncertain: high pressure with sunshine was expected around 30 December–3 January, with a possibly unsettled, snowy spell around New Year (one 14-day model forecast for the Ahrntal mountains suggested roughly 25–30 cm of fresh snow on 31 December–1 January, followed by small daily amounts), and an ECMWF ensemble gave roughly a 50% chance of up to 88 cm of additional snow in the Alta Valle Aurina through 6 January — the highest of any South Tyrol forecast zone. The depth on 8 January will therefore depend mainly on how much snow falls in the first week of January and how much the existing snowpack settles.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "cm",
-      "open_time": "2026-12-29T10:42:03Z",
-      "close_time": "2026-12-29T13:42:03Z",
-      "cp_reveal_time": "2026-12-29T13:42:03Z",
-      "spot_scoring_time": "2026-12-29T13:42:03Z",
-      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 80.0,
-      "upper_bound": 250.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
-      "question_id": 47642,
-      "post_id": 47397,
-      "url": "https://www.metaculus.com/questions/47397",
-      "tournament": "minibench",
-      "type": "binary",
-      "title": "Will the JMA's 8 January 2027 Nankai Trough monthly assessment report list a deep low-frequency tremor / short-term slow slip episode in the Tokai region?",
-      "resolution_criteria": "This question resolves on the content of the 南海トラフ地震関連解説情報 (Nankai Trough Earthquake Related Explanation Information) that the Japan Meteorological Agency publishes after its regular 評価検討会／判定会 meeting scheduled for 8 January 2027 (JST). It resolves YES if, in section 1 (地震の観測状況) subsection （ゆっくりすべりに関係する現象） of that report, at least one numbered deep low-frequency tremor (深部低周波地震（微動）) episode has a location label containing the characters 東海 — for example \"東海：９月３日から９月４日\" or \"東海から紀伊半島北部：１０月２日から１０月１８日\". It resolves NO if no numbered episode in that subsection has a location label containing 東海, including the case where the subsection states that there was nothing notable. The report text is published at https://www.jma.go.jp/jma/press/hantei.html (index of 報道発表資料, where the January 2027 entry links to the full release) and listed at https://www.data.jma.go.jp/eew/data/nteq/index.html; if the two differ, the 報道発表資料 text governs.",
-      "fine_print": "Only the numbered deep low-frequency tremor list in section 1's （ゆっくりすべりに関係する現象） subsection counts. Occurrences of 東海 elsewhere in the document — section 2 (地殻変動の観測状況), the （顕著な地震活動に関係する現象） subsection, figure captions, or the description of the long-term slow slip near the Atsumi Peninsula and Lake Hamana — do not count, and neither does any 浅部超低周波地震 item. If the meeting scheduled for 8 January 2027 is postponed, the question resolves on the report published after the rescheduled meeting.",
-      "background_info": "Japan's Meteorological Agency (JMA) convenes the 南海トラフ沿いの地震に関する評価検討会 (Nankai Trough Earthquake Assessment Committee) together with the 地震防災対策強化地域判定会 roughly once a month, and after each regular meeting publishes a 南海トラフ地震関連解説情報 summarising earthquake and crustal-deformation activity around the Nankai Trough. The 112th meeting was held on 7 December 2026 and stated that the next regular meeting is scheduled for 8 January 2027 (令和９年１月８日), with the release at 17:00 JST that day.\n\nEach report follows a fixed structure. Section 1 (地震の観測状況) has two subsections: （顕著な地震活動に関係する現象）, covering notable earthquakes, and （ゆっくりすべりに関係する現象）, a numbered list of deep low-frequency earthquake/tremor (深部低周波地震（微動）) episodes, each with a region label and a date range. Region labels observed in 2026 include 東海 (Tokai), 紀伊半島北部／中部／西部 (northern/central/western Kii Peninsula), 四国東部／中部／西部 (eastern/central/western Shikoku), 豊後水道 and 日向灘. These tremor episodes are interpreted as accompanying short-term slow slip on the deep plate interface. Sections 2 and 3 cover crustal deformation and the committee's evaluation.\n\nTokai episodes in recent monthly reports: 7 July 2026 listed \"東海：６月２５日から６月２６日\"; 7 October 2026 listed \"東海：９月３日から９月４日\" and \"東海：１０月２日から継続中\"; 9 November 2026 listed \"東海から紀伊半島北部：１０月２日から１０月１８日\". The reports of 5 June, 7 August, 7 September and 7 December 2026 listed no Tokai episode. The 7 December 2026 report (第112回) listed three episodes — 四国西部 3–7 November, 四国西部 16–26 November, and 紀伊半島中部から紀伊半島西部 21–29 November — and separately noted an M5.7 earthquake in eastern Aichi Prefecture on 8 November 2026. Its accompanying data packet, covering 1 November to 3 December 2026, likewise shows no Tokai short-term tremor/slip episode in that window.\n\nTwo ongoing long-term slow slips appear in every recent report and are distinct from the short-term episodes counted here: one near the Atsumi Peninsula / Lake Hamana in the Tokai district, ongoing since early 2022 with its slip centre migrating east of Lake Hamana, and one in western Shikoku ongoing since around summer 2026.\n\nForecasters can monitor the raw inputs the committee uses: JMA's own deep low-frequency tremor maps in the report packet, NIED's Hi-net (https://www.hinet.bosai.go.jp/), AIST's strainmeter analyses, and the Geospatial Information Authority of Japan's committee materials index (https://www.gsi.go.jp/cais/HANTEIKAI-index.html). Whether an episode is listed depends on JMA's own detection and on its judgement of which episodes are 主なもの (notable), so brief or marginal tremor activity may not appear.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-29T10:44:36Z",
-      "close_time": "2026-12-29T13:44:36Z",
-      "cp_reveal_time": "2026-12-29T13:44:36Z",
-      "spot_scoring_time": "2026-12-29T13:44:36Z",
-      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": false
-    },
-    {
       "question_id": 47643,
       "post_id": 47398,
       "url": "https://www.metaculus.com/questions/47398",
@@ -62,7 +22,25 @@
       "upper_bound": 4.305,
       "open_lower_bound": true,
       "open_upper_bound": true
+    },
+    {
+      "question_id": 47644,
+      "post_id": 47399,
+      "url": "https://www.metaculus.com/questions/47399",
+      "tournament": "minibench",
+      "type": "binary",
+      "title": "Sunderland v Middlesbrough, FA Cup third round (9 Jan 2027): will Sunderland advance to the fourth round?",
+      "resolution_criteria": "This question resolves YES if Sunderland progress to the Emirates FA Cup fourth round from their third-round tie against Middlesbrough — scheduled to kick off at 12:15 GMT on 9 January 2027 at the Stadium of Light — whether they win in regulation time, in extra time, or on penalties; it resolves NO if Middlesbrough progress. Resolution is based on the result recorded on the BBC Sport FA Cup scores & fixtures page for January 2027 (https://www.bbc.co.uk/sport/football/fa-cup/scores-fixtures/2027-01), which shows the outcome of each third-round tie, including any extra-time or penalty shootout result.",
+      "fine_print": "If the tie is postponed or abandoned and not completed by 11 January 2027, the question is annulled. If the BBC Sport page is unavailable, [credible sources](https://www.metaculus.com/faq/#definitions) will be used to determine which club advanced.",
+      "background_info": "Sunderland and Middlesbrough meet in the Emirates FA Cup third round at the Stadium of Light on Saturday 9 January 2027, kicking off at 12:15 GMT (live on TNT Sports). It is the first Tees–Wear derby since the 2024-25 Championship season, when Sunderland won both meetings: 1-0 at the Stadium of Light and 3-2 at the Riverside.\n\nThe FA Cup has had no replays since 2024-25, so the tie is settled on the day: level after 90 minutes means 30 minutes of extra time and, if necessary, a penalty shootout. There is no second chance and no replay.\n\nStatus as of late December 2026: Sunderland are 16th in the Premier League with 14 points from 16 matches (3W-5D-8L), scoring 14 and conceding 25, and have failed to score in six of those 16 games — one of the weakest attacks in the division. Middlesbrough lead the Championship with 45 points from 22 matches (13W-6D-3L), scoring 41 and conceding 24, with an away record of 5W-3D-3L; they are three points clear at the top of the table.\n\nBoth clubs have pressing league priorities — Sunderland sit two points above the relegation zone, while Boro are chasing automatic promotion — so how strong a line-up each manager names, and how heavily either side prioritises the cup, is the central uncertainty. Ties between a lower-half Premier League side and the Championship leaders are close to a coin flip: home advantage and top-flight squad depth favour Sunderland, while Boro's superior current form and goalscoring make an upset well within reach.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "",
+      "open_time": "2026-12-29T13:37:40Z",
+      "close_time": "2026-12-29T16:37:40Z",
+      "cp_reveal_time": "2026-12-29T16:37:40Z",
+      "spot_scoring_time": "2026-12-29T16:37:40Z",
+      "scheduled_resolution_time": "2027-01-09T16:00:00Z",
+      "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-29T13:35:21.716267Z"
+  "generated_at": "2026-12-29T14:14:09.455718Z"
 }
