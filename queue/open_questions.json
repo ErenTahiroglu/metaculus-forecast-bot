@@ -2,24 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47644,
-      "post_id": 47399,
-      "url": "https://www.metaculus.com/questions/47399",
-      "tournament": "minibench",
-      "type": "binary",
-      "title": "Sunderland v Middlesbrough, FA Cup third round (9 Jan 2027): will Sunderland advance to the fourth round?",
-      "resolution_criteria": "This question resolves YES if Sunderland progress to the Emirates FA Cup fourth round from their third-round tie against Middlesbrough — scheduled to kick off at 12:15 GMT on 9 January 2027 at the Stadium of Light — whether they win in regulation time, in extra time, or on penalties; it resolves NO if Middlesbrough progress. Resolution is based on the result recorded on the BBC Sport FA Cup scores & fixtures page for January 2027 (https://www.bbc.co.uk/sport/football/fa-cup/scores-fixtures/2027-01), which shows the outcome of each third-round tie, including any extra-time or penalty shootout result.",
-      "fine_print": "If the tie is postponed or abandoned and not completed by 11 January 2027, the question is annulled. If the BBC Sport page is unavailable, [credible sources](https://www.metaculus.com/faq/#definitions) will be used to determine which club advanced.",
-      "background_info": "Sunderland and Middlesbrough meet in the Emirates FA Cup third round at the Stadium of Light on Saturday 9 January 2027, kicking off at 12:15 GMT (live on TNT Sports). It is the first Tees–Wear derby since the 2024-25 Championship season, when Sunderland won both meetings: 1-0 at the Stadium of Light and 3-2 at the Riverside.\n\nThe FA Cup has had no replays since 2024-25, so the tie is settled on the day: level after 90 minutes means 30 minutes of extra time and, if necessary, a penalty shootout. There is no second chance and no replay.\n\nStatus as of late December 2026: Sunderland are 16th in the Premier League with 14 points from 16 matches (3W-5D-8L), scoring 14 and conceding 25, and have failed to score in six of those 16 games — one of the weakest attacks in the division. Middlesbrough lead the Championship with 45 points from 22 matches (13W-6D-3L), scoring 41 and conceding 24, with an away record of 5W-3D-3L; they are three points clear at the top of the table.\n\nBoth clubs have pressing league priorities — Sunderland sit two points above the relegation zone, while Boro are chasing automatic promotion — so how strong a line-up each manager names, and how heavily either side prioritises the cup, is the central uncertainty. Ties between a lower-half Premier League side and the Championship leaders are close to a coin flip: home advantage and top-flight squad depth favour Sunderland, while Boro's superior current form and goalscoring make an upset well within reach.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-29T13:37:40Z",
-      "close_time": "2026-12-29T16:37:40Z",
-      "cp_reveal_time": "2026-12-29T16:37:40Z",
-      "spot_scoring_time": "2026-12-29T16:37:40Z",
-      "scheduled_resolution_time": "2027-01-09T16:00:00Z",
-      "already_forecasted_by_bot": false
-    },
-    {
       "question_id": 47645,
       "post_id": 47400,
       "url": "https://www.metaculus.com/questions/47400",
@@ -38,5 +20,5 @@
       "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-29T14:51:38.823644Z"
+  "generated_at": "2026-12-29T17:07:15.774086Z"
 }
