@@ -2,28 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47643,
-      "post_id": 47398,
-      "url": "https://www.metaculus.com/questions/47398",
-      "tournament": "minibench",
-      "type": "discrete",
-      "title": "What will the SOFR rate be for the January 7, 2027 value date?",
-      "resolution_criteria": "This question resolves based on the Secured Overnight Financing Rate (SOFR) that the Federal Reserve Bank of New York publishes for the 7 January 2027 value date on its SOFR data page, https://www.newyorkfed.org/markets/reference-rates/sofr, which is scheduled to appear at approximately 8:00 a.m. ET on 8 January 2027. The resolved value is the rate shown in the \"Rate (%)\" column of that page for 01/07/2027, expressed in percent — for example, if the published rate is 4.18 percent, the question resolves to 4.18. If the New York Fed never publishes a SOFR for the 7 January 2027 value date, the question is annulled.",
-      "fine_print": "If the fixing for the 7 January 2027 value date is published later than 8 January 2027, resolution waits for publication. If the New York Fed revises the figure for that value date after initial publication, the revised figure supersedes the originally published value.",
-      "background_info": "SOFR is the broad, transaction-based overnight financing rate for US Treasury repurchase agreements, administered by the Federal Reserve Bank of New York and published each business day at about 8:00 a.m. ET for the previous business day's value date. It is the benchmark for most USD floating-rate notes, loans and derivatives, and it is the market's main real-time read on how tight overnight dollar funding is.\n\nSOFR currently sits inside — and in recent weeks near the top of — the FOMC's 4.00%–4.25% target range. The Fed raised the range by 25 basis points on 9 December 2026 (its second hike of the year, after September), effective 10 December, lifting the interest rate on reserve balances (IORB) to 4.15%; the overnight reverse repo offering rate is 4.00% and the standing repo facility rate 4.25%. The effective federal funds rate has run at 4.14%, and three-month Treasury bills yield roughly 4.28–4.34%. The next FOMC meeting is 26–27 January 2027, so no policy decision is scheduled before this question resolves.\n\nRecent SOFR fixings (value date: rate) were 10 Dec 4.15, 11 Dec 4.13, 14 Dec 4.14, 15 Dec 4.20, 16 Dec 4.18, 17 Dec 4.17, 18 Dec 4.18, 21 Dec 4.17, 22 Dec 4.17 and 23 Dec 4.19. Daily volume has run at roughly $3.2–3.3 trillion, with the 99th-percentile transaction rate at 4.24–4.27% on the tightest days. The 23 December fixing was the seventh consecutive print above IORB, with overnight money fixing about 4 basis points over the administered rate.\n\nThe debate for the 7 January 2027 value date centres on two opposing forces. Arguing for lower fixings: the year-end balance-sheet and regulatory turn that pushed SOFR up in mid-December passes, and SOFR usually drifts back toward IORB in early January. Arguing for higher fixings: reserves are scarce — reserve balances stood at $2.996 trillion on 16 December, below $3 trillion for a ninth consecutive week — and the Treasury's cash balance at the Fed is projected to climb from about $850 billion at end-2026 toward a peak near $1.025 trillion in late January 2027, draining reserves while the New York Fed's Desk buys only about $10 billion a month of reserve-management Treasury bills plus reinvesting maturities through mid-January. In addition, 13-week, 26-week and 6-week Treasury bills all settle on 7 January 2027 itself, a sizeable one-day drain of cash from the banking system.\n\nThe SOFR page publishes, for each value date, the headline rate, the 1st/25th/75th/99th percentile transaction rates, and total volume, and it retains a searchable history, so the 7 January 2027 row can be read directly once posted.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "%",
-      "open_time": "2026-12-29T11:27:54Z",
-      "close_time": "2026-12-29T14:27:54Z",
-      "cp_reveal_time": "2026-12-29T14:27:54Z",
-      "spot_scoring_time": "2026-12-29T14:27:54Z",
-      "scheduled_resolution_time": "2027-01-08T13:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 4.045,
-      "upper_bound": 4.305,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47644,
       "post_id": 47399,
       "url": "https://www.metaculus.com/questions/47399",
@@ -42,5 +20,5 @@
       "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-29T14:14:09.455718Z"
+  "generated_at": "2026-12-29T14:32:29.043658Z"
 }
