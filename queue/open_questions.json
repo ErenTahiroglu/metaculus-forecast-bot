@@ -2,28 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47632,
-      "post_id": 47387,
-      "url": "https://www.metaculus.com/questions/47387",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "How many migrants will the Home Office report as prevented by French authorities from crossing the English Channel in the week ending 3 January 2027?",
-      "resolution_criteria": "This question resolves to the number of migrants reported as prevented in the week ending 3 January 2027 (Monday 28 December 2026 to Sunday 3 January 2027), as published by the UK Home Office in the \"Weekly summary of small boat arrivals and preventions\" at https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions — specifically the \"migrants prevented\" figure for the week ending 3 January 2027, in the weekly release due on Friday 8 January 2027, as first published (later revisions to the series are not applied). For example, a reported figure of 350 migrants prevented resolves as 350. If that page has already been superseded by a later week when checked, use the row for the week ending 3 January 2027 in sheet SB_02 of the time-series ODS linked from https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats. If the figure cannot be found in either source, [credible sources](https://www.metaculus.com/faq/#definitions) will be used; if the metric is no longer published anywhere, the question is annulled.",
-      "fine_print": "If the weekly release covering the week ending 3 January 2027 is delayed beyond Friday 8 January 2027, resolution waits until the figure for that week is published.",
-      "background_info": "Since April 2024 the UK Home Office has published weekly figures on \"French preventions\" — people stopped by French authorities from crossing the English Channel in small boats — alongside small-boat arrivals. The figures appear on the \"Weekly summary of small boat arrivals and preventions\" page (which displays the most recent week) and in the accompanying time-series ODS (sheet SB_02), where each row is one Monday–Sunday week dated by its closing Sunday. The weekly summary and the French prevention figures are normally updated every Friday; daily arrivals are published separately on the \"Small boat arrivals: last 7 days\" page, which is updated most days and currently runs about one day behind. Because New Year's Day 2027 falls on a Friday, the release that would have appeared on 1 January 2027 has been moved to Monday 4 January 2027 (covering the week ending 27 December 2026), and the release covering the week ending 3 January 2027 is due on Friday 8 January 2027. The Home Office defines French prevention activity as individuals prevented from departing France, those who return to France, and finds of maritime equipment; all figures are provisional.\n\nRecent weekly figures (week ending / migrants arrived / migrants prevented): 13 Dec 2026 / 405 / 463; 6 Dec / 1,248 / 227; 29 Nov / 0 / 50; 22 Nov / 0 / 0; 15 Nov / 475 / 743; 8 Nov / 903 / 624; 1 Nov / 1,670 / 1,578; 25 Oct / 0 / 0; 18 Oct / 0 / 0; 11 Oct / 1,066 / 245; 4 Oct / 734 / 475; 27 Sep / 1,655 / 860.\n\nEquivalent early-January weeks in previous years (week ending / arrivals / prevented): 4 Jan 2026 / 0 / 0; 11 Jan 2026 / 32 / 92; 5 Jan 2025 / 61 / 140; 12 Jan 2025 / 67 / 276. The link between arrivals and preventions is loose, however: the week ending 7 December 2025 had 0 arrivals but 438 migrants prevented.\n\nContext for 2026: arrivals are well below recent years, about 25,600 by mid-December, roughly 36% down year-on-year from 41,472 in 2025, and crossings are strongly weather-driven. After 823 people arrived on 5 December 2026 (the busiest day of the year), no arrivals were detected between 9 and 25 December 2026, and weekly French preventions have fallen sharply in the quiet weeks since. Because the daily page will show arrivals up to roughly 6 January 2027 before the 8 January release, forecasters will have a good read on arrivals in the target week but no direct read on preventions, which are published only weekly and can be large even in weeks with zero UK arrivals.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "migrants",
-      "open_time": "2026-12-29T05:23:48Z",
-      "close_time": "2026-12-29T08:23:48Z",
-      "cp_reveal_time": "2026-12-29T08:23:48Z",
-      "spot_scoring_time": "2026-12-29T08:23:48Z",
-      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 0.0,
-      "upper_bound": 1200.0,
-      "open_lower_bound": false,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47633,
       "post_id": 47388,
       "url": "https://www.metaculus.com/questions/47388",
@@ -126,12 +104,12 @@
       "cp_reveal_time": "2026-12-29T10:29:00Z",
       "spot_scoring_time": "2026-12-29T10:29:00Z",
       "scheduled_resolution_time": "2027-01-08T22:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "lower_bound": 50.0,
       "upper_bound": 120.0,
       "open_lower_bound": true,
       "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-29T07:41:33.428509Z"
+  "generated_at": "2026-12-29T08:28:52.330766Z"
 }
