@@ -2,76 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47638,
-      "post_id": 47393,
-      "url": "https://www.metaculus.com/questions/47393",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "What will the snow depth at Rein i.T. Tristenboden, South Tyrol, be on 8 January 2027?",
-      "resolution_criteria": "Resolves to the snow depth in centimetres recorded for Rein i.T. Tristenboden (Province of Bolzano hydro-meteo network, station 54100SF, 2,450 m) on 8 January 2027, taken from the station's 2026–27 daily series on SnowSure — JSON at https://snowsure.ai/api/v1/stations/it/bolzano-rein-i-t-tristenboden , human-readable page at https://www.snowsure.ai/stations/it/bolzano-rein-i-t-tristenboden . The value is the series entry dated 2027-01-08 (SnowSure's single value for that UTC day, i.e. the newest reading of that day) as displayed at the time of resolution, with the unrounded JSON figure taking precedence over the rounded figure shown on the station page; a reading of 182.1 cm would resolve as 182.1. If the series has no entry dated 2027-01-08, the most recent entry dated 2027-01-07 or 2027-01-06 is used instead; if it has none of these, the question is annulled.",
-      "fine_print": "If SnowSure permanently ceases publishing, the value used is the newest reading for this station before 00:00 UTC on 2027-01-09 in the Province of Bolzano hydro-meteo network (the upstream source of these readings).",
-      "background_info": "Snow depth in South Tyrol is measured by the Province of Bolzano's hydro-meteo network — roughly 85 automatic snow measuring points, from valley floors up to about 3,300 m, reporting snow height on the ground (HS) in centimetres and published under an open licence (CC0). Third parties mirror this network; SnowSure keeps the day-by-day series per station (one value per UTC day, the newest reading of that day), which is the series this question uses.\n\nRein i.T. Tristenboden (station 54100SF, 2,450 m, Ahrntal in the Zillertal Alps) holds the deepest snowpack reported anywhere in the province this season and, as of 26 December 2026, the deepest of any station in SnowSure's Italy list. Its recent daily readings: 156.2 cm on 24 December, 182.1 cm on 25 December (season high, after a three-day gain of about 61 cm), and 168.9 cm on 26 December — the snowpack is now settling after the pre-Christmas storm cycle.\n\nThe regional picture on 26 December 2026 shows a strong north-east/south-west gradient: Pfunders Stutzenalm 124.5 cm, Weissenbach Fadner Alm 119 cm, Gsies Pfinnalm 96.8 cm and Sexten Rotwandwiesen 70 cm, against 168.9 cm at Tristenboden.\n\nOutlook: ECMWF-based two-week guidance to 8 January 2027, as compiled in PeakVisor's South Tyrol snow report, makes the Upper Ahr Valley — Tristenboden's area — the snowiest forecast region with about 49 cm of new snow expected, followed by the Zillertal Alps South (44 cm), Stubai Alps South (41 cm), Durreck Range (40 cm) and Langtaufers (40 cm), with 27 of 29 forecast areas given better-than-even odds of at least 20 cm. Further accumulation at 2,450 m is therefore likely, but the balance between new snowfall and settlement or melt over the following two weeks is what determines the 8 January reading.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "cm",
-      "open_time": "2026-12-29T09:52:18Z",
-      "close_time": "2026-12-29T12:52:18Z",
-      "cp_reveal_time": "2026-12-29T12:52:18Z",
-      "spot_scoring_time": "2026-12-29T12:52:18Z",
-      "scheduled_resolution_time": "2027-01-09T12:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 100.0,
-      "upper_bound": 280.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
-      "question_id": 47639,
-      "post_id": 47394,
-      "url": "https://www.metaculus.com/questions/47394",
-      "tournament": "minibench",
-      "type": "discrete",
-      "title": "What will the preliminary January 2027 University of Michigan Index of Consumer Sentiment be?",
-      "resolution_criteria": "This question resolves to the value of the Index of Consumer Sentiment published by the University of Michigan's Surveys of Consumers in its preliminary January 2027 release, scheduled for Friday, January 8, 2027 at 10:00 a.m. ET. The resolution source is https://www.sca.isr.umich.edu/, where the release appears as a \"Preliminary Results for January 2027\" table; the question resolves to the figure in the \"Index of Consumer Sentiment\" row for January 2027 (this series is reported to one decimal place, e.g. the final December 2026 reading was 56.4, and a reading of 57.3 would resolve as 57.3). The preliminary figure governs even if it is later revised in the final January 2027 release. If the preliminary January 2027 reading is not published on January 8, 2027, resolution waits until it is published; if no preliminary January 2027 reading is ever published, the question is annulled.",
-      "fine_print": "The Index of Consumer Sentiment is the headline series; the Current Conditions and Expectations sub-indices and the inflation-expectations series do not resolve this question. If https://www.sca.isr.umich.edu/ cannot be accessed, the preliminary January 2027 figure as reported by [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
-      "background_info": "The University of Michigan's Surveys of Consumers publishes the Index of Consumer Sentiment twice a month: a preliminary reading mid-month and a final reading near month end, both at 10:00 a.m. ET. The index is based on telephone and web interviews with US households and is scaled so that 1966 = 100; it is a survey-based measure of real-world attitudes, not a projection of any other variable.\n\nThe most recent data, released December 18, 2026, were the final December 2026 results: Index of Consumer Sentiment 56.4 (up from 51.5 in November and 52.9 in December 2025), Current Economic Conditions 52.9 (from 49.4), and Index of Consumer Expectations 58.7 (from 52.9). The preliminary December reading had been 55.7, so the final figure was revised up by 0.7 points. Year-ahead inflation expectations eased to 3.5% from 3.7%, and 5-to-10-year expectations eased to 3.2% from 3.3%.\n\nThe 2026 monthly path of the headline index has been unusually volatile: Jan 56.4, Feb 56.6, Mar 53.3, Apr 49.8, May 44.8 (the year's low), Jun 49.5, Jul 55.2, Aug 51.7, Sep 48.1, Oct 48.0, Nov 51.5, Dec 56.4. Month-to-month moves in 2026 ranged from roughly -5.0 (Apr to May) to +5.7 (Jun to Jul), so a January 2027 preliminary reading anywhere from the high 40s to the low 60s is well within recent behavior.\n\nSentiment in late 2026 is being pulled in competing directions. On the supportive side: gasoline prices fell sharply (the CPI gasoline index dropped 8.6% in November 2026), holiday pricing improved buying conditions for durables, and expected business conditions improved, with consumers citing expected policy changes following the November 2026 midterm elections. On the negative side: inflation remains elevated (headline CPI 3.7% and core PCE 3.4% on 12-month measures in November 2026), the Fed has signaled higher rates, and for nine consecutive months at least half of respondents spontaneously cited high prices eroding their living standards. Notably, the Conference Board's Consumer Confidence Index moved in the opposite direction in December 2026, falling 10.2 points to 92.2, so the two headline confidence gauges disagree about the direction of late-2026 sentiment.\n\nThe next release is the preliminary January 2027 reading on Friday, January 8, 2027 at 10:00 a.m. ET; the final January 2027 reading is scheduled for January 22, 2027. Forecasters must judge whether December's roughly 5-point rebound continues, reverses, or stalls over the January survey window, which runs from mid-December through early January.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-29T10:22:58Z",
-      "close_time": "2026-12-29T13:22:58Z",
-      "cp_reveal_time": "2026-12-29T13:22:58Z",
-      "spot_scoring_time": "2026-12-29T13:22:58Z",
-      "scheduled_resolution_time": "2027-01-08T15:00:00Z",
-      "already_forecasted_by_bot": false,
-      "lower_bound": 45.95,
-      "upper_bound": 66.05,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
-      "question_id": 47640,
-      "post_id": 47395,
-      "url": "https://www.metaculus.com/questions/47395",
-      "tournament": "minibench",
-      "type": "multiple_choice",
-      "title": "Which danger level will the Euregio avalanche bulletin assign to the Upper Ahr Valley (Hinteres Ahrntal) for 8 January 2027?",
-      "resolution_criteria": "This question resolves according to the danger rating shown for the region \"Upper Ahr Valley\" (German: Hinteres Ahrntal; region ID IT-32-BZ-05-03) on the avalanche.report Euregio bulletin page dated 8 January 2027: https://avalanche.report/bulletin/2027-01-08?region=IT-32-BZ-05-03\n\nThe resolution value is the highest danger level listed for that region in the latest published version of that bulletin, on the European avalanche danger scale (1 = Low, 2 = Moderate, 3 = Considerable, 4 = High, 5 = Very High). Where the page gives separate ratings for different elevation bands (e.g. \"above 2,000 m\" and \"below 2,000 m\", or \"above treeline\" and \"below treeline\"), the higher of those ratings is the resolution value.\n\nThe bulletin for 8 January 2027 is the one whose validity period ends at 17:00 CET on 8 January 2027. Its final version is the one displayed for 8 January 2027 once that validity period has ended; if a morning update is published on 8 January 2027 it supersedes the 17:00 edition of 7 January 2027 and its rating is the resolution value, even if it is lower. Bulletins for later validity periods do not affect resolution.",
-      "fine_print": "The option matching the resolution value resolves YES and all other options resolve NO. Wording describing the expected trend or tendency of the danger (e.g. \"rising\", \"falling\", \"increasing during the day\") is not a danger rating and is disregarded. If the page at the primary URL cannot be loaded, the same bulletin will be read from the avalanche.report archive at https://avalanche.report/more/archive (8 January 2027, region Upper Ahr Valley).",
-      "background_info": "avalanche.report publishes the joint avalanche bulletin of the Euregio Tyrol–South Tyrol–Trentino. It is issued daily at 17:00 CET and is valid until 17:00 CET the following day, with an optional coordinated morning update (around 08:00 CET). Danger is rated on the five-level European avalanche danger scale: 1 Low, 2 Moderate, 3 Considerable, 4 High, 5 Very High. Ratings are frequently given separately for elevation bands (e.g. \"High above 2,000 m, Considerable below\").\n\nThe region \"Upper Ahr Valley\" (German: Hinteres Ahrntal, region ID IT-32-BZ-05-03) is the inner part of the Ahrntal in the South Tyrolean Tauern main ridge. A region-specific bulletin page exists for every date, e.g. https://avalanche.report/bulletin/2026-12-26?region=IT-32-BZ-05-03 , and all bulletins are archived at https://avalanche.report/more/archive .\n\nStatus as of 26 December 2026: a major snowfall of 60–100 cm fell from the morning of Thursday 24 December to the evening of Friday 25 December, accompanied by strong to stormy wind. The bulletin valid for 26 December rated the region Level 4 (High) above 2,000 m and Level 3 (Considerable) below, with fresh snow and wind slabs \"very easily\" triggerable on all aspects above about 2,000 m, remote triggering possible, plus a persistent weak layer and a gliding-snow problem; spontaneous avalanches were reported. For 27 December the rating eased to Level 3 (Considerable) above 2,200 m and Level 2 (Moderate) below, with a persistent weak layer at high altitude and increasing wetting of the snowpack below about 2,000 m. The preceding days were mostly at Level 3.\n\nSnow depths are exceptional for the season: Kasern in the inner Ahrntal measured 137 cm on Christmas Day, Stutzenalm in Pfunders 147 cm and Ladurns 127 cm, and new records were reported for the inner Ahrntal. Level 4 applied along the entire South Tyrolean stretch of the Alpine main ridge on 26 December, and several side valleys in Tyrol were cut off by avalanches.\n\nHistorical base rates for this region, from avalanche.report's season reports: in winter 2024/25 the region stood at Level 2 on about 66% of days, Level 3 on 28%, Level 1 on 4% and Level 4 on only two consecutive days in late January; Level 5 was never used. In winter 2025/26 it stood at Level 2 on 43% of days, Level 3 on 36%, Level 1 on 14% and Level 4 on 12 days (9 of them consecutive); Level 5 was again never used. South Tyrol's provincial government counted 19 days at Level 4 and a 32-day run at Level 3 from 25 January 2026 in that season.\n\nThe bulletin for 8 January 2027 is issued at 17:00 CET on 7 January 2027, so at the moment this question opens for forecasting the rating for 8 January is not yet known; forecasters will have the bulletin valid for 7 January and the preceding danger-level sequence. The most useful inputs are multi-day weather and snowfall forecasts for the Ahrntal / Tauern main ridge, the recent danger-level trend, and the state of the weak basal layers.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-29T10:33:38Z",
-      "close_time": "2026-12-29T13:33:38Z",
-      "cp_reveal_time": "2026-12-29T13:33:38Z",
-      "spot_scoring_time": "2026-12-29T13:33:38Z",
-      "scheduled_resolution_time": "2027-01-08T17:00:00Z",
-      "already_forecasted_by_bot": false,
-      "options": [
-        "Level 1 — Low",
-        "Level 2 — Moderate",
-        "Level 3 — Considerable",
-        "Level 4 — High",
-        "Level 5 — Very High",
-        "No danger rating published for the region for 8 January 2027"
-      ]
-    },
-    {
       "question_id": 47641,
       "post_id": 47396,
       "url": "https://www.metaculus.com/questions/47396",
@@ -134,5 +64,5 @@
       "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-29T12:48:06.462853Z"
+  "generated_at": "2026-12-29T13:35:21.716267Z"
 }
