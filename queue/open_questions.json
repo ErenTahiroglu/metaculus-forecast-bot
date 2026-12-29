@@ -2,24 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47628,
-      "post_id": 47383,
-      "url": "https://www.metaculus.com/questions/47383",
-      "tournament": "minibench",
-      "type": "binary",
-      "title": "Will Arsenal or Everton be eliminated from the FA Cup in their third-round ties on Friday 8 January 2027?",
-      "resolution_criteria": "This question resolves Yes if Arsenal or Everton fails to advance to the fourth round of the 2026-27 Emirates FA Cup from its third-round tie, both of which are scheduled for Friday 8 January 2027: Arsenal away at Bradford City (19:45 GMT) and Everton away at Wolverhampton Wanderers (19:30 GMT). Advancement is determined by the final result of each tie as shown on the BBC Sport FA Cup scores & fixtures page for January 2027 (https://www.bbc.co.uk/sport/football/fa-cup/scores-fixtures/2027-01); a club eliminated in extra time or on penalties counts as eliminated, and a club that advances via extra time or penalties does not. If both Arsenal and Everton advance to the fourth round, the question resolves No.",
-      "fine_print": "If either tie is postponed or abandoned and is not completed by 23:59 UTC on 15 January 2027, the question is annulled. If the BBC Sport page does not show the result of a tie, the FA's official fixtures page (https://www.thefa.com/competitions/thefacup/fixtures) or [credible sources](https://www.metaculus.com/faq/#definitions) will be used instead.",
-      "background_info": "The Emirates FA Cup third round proper runs from Friday 8 to Monday 11 January 2027 (32 ties), the stage at which Premier League and Championship clubs enter. Four ties are scheduled for Friday 8 January 2027, and only two of them involve a Premier League club: Everton visit Wolverhampton Wanderers (19:30 GMT, HBO Max) and Arsenal visit Bradford City (19:45 GMT, TNT Sports 1 and HBO Max). The other two Friday ties — Leicester City v Wigan Athletic and Southampton v Millwall — are same-division fixtures and cannot eliminate a Premier League club.\n\nArsenal are the strongest side in the round: they lead the Premier League with 37 points from 16 matches, six clear of Manchester City, and have conceded only 14 league goals. Their hosts Bradford City, however, are 4th in League One (34 points from 19, 21 scored and just 14 conceded), the tightest defence in the top half of that division, and Valley Parade is a classic third-round giant-killing venue. Everton are 14th in the Premier League with 18 points from 16 and in poor form (a run of D-L-D-L-L-L), while Wolverhampton Wanderers are 2nd in the Championship with 42 points from 22 (12 wins, 6 draws, 4 defeats, 38 goals scored) and are chasing automatic promotion. On league position and form, Wolves v Everton is close to a pick'em, which is the main driver of this question.\n\nThere are no replays in the competition proper: a tie level after 90 minutes goes to 30 minutes of extra time and then a penalty shoot-out, so both matches will be settled on the night. Cup team selection is the key research question — Arsenal and Everton must weigh rotation against Premier League commitments, while Wolves and Bradford can field full-strength sides. Results and advancement will be readable from the BBC Sport FA Cup scores & fixtures page for January 2027.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-29T02:50:21Z",
-      "close_time": "2026-12-29T05:50:21Z",
-      "cp_reveal_time": "2026-12-29T05:50:21Z",
-      "spot_scoring_time": "2026-12-29T05:50:21Z",
-      "scheduled_resolution_time": "2027-01-09T12:00:00Z",
-      "already_forecasted_by_bot": false
-    },
-    {
       "question_id": 47629,
       "post_id": 47384,
       "url": "https://www.metaculus.com/questions/47384",
@@ -57,7 +39,7 @@
       "cp_reveal_time": "2026-12-29T07:09:59Z",
       "spot_scoring_time": "2026-12-29T07:09:59Z",
       "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": false
+      "already_forecasted_by_bot": true
     },
     {
       "question_id": 47631,
@@ -75,8 +57,76 @@
       "cp_reveal_time": "2026-12-29T07:28:55Z",
       "spot_scoring_time": "2026-12-29T07:28:55Z",
       "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": false
+      "already_forecasted_by_bot": true
+    },
+    {
+      "question_id": 47632,
+      "post_id": 47387,
+      "url": "https://www.metaculus.com/questions/47387",
+      "tournament": "minibench",
+      "type": "numeric",
+      "title": "How many migrants will the Home Office report as prevented by French authorities from crossing the English Channel in the week ending 3 January 2027?",
+      "resolution_criteria": "This question resolves to the number of migrants reported as prevented in the week ending 3 January 2027 (Monday 28 December 2026 to Sunday 3 January 2027), as published by the UK Home Office in the \"Weekly summary of small boat arrivals and preventions\" at https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions — specifically the \"migrants prevented\" figure for the week ending 3 January 2027, in the weekly release due on Friday 8 January 2027, as first published (later revisions to the series are not applied). For example, a reported figure of 350 migrants prevented resolves as 350. If that page has already been superseded by a later week when checked, use the row for the week ending 3 January 2027 in sheet SB_02 of the time-series ODS linked from https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats. If the figure cannot be found in either source, [credible sources](https://www.metaculus.com/faq/#definitions) will be used; if the metric is no longer published anywhere, the question is annulled.",
+      "fine_print": "If the weekly release covering the week ending 3 January 2027 is delayed beyond Friday 8 January 2027, resolution waits until the figure for that week is published.",
+      "background_info": "Since April 2024 the UK Home Office has published weekly figures on \"French preventions\" — people stopped by French authorities from crossing the English Channel in small boats — alongside small-boat arrivals. The figures appear on the \"Weekly summary of small boat arrivals and preventions\" page (which displays the most recent week) and in the accompanying time-series ODS (sheet SB_02), where each row is one Monday–Sunday week dated by its closing Sunday. The weekly summary and the French prevention figures are normally updated every Friday; daily arrivals are published separately on the \"Small boat arrivals: last 7 days\" page, which is updated most days and currently runs about one day behind. Because New Year's Day 2027 falls on a Friday, the release that would have appeared on 1 January 2027 has been moved to Monday 4 January 2027 (covering the week ending 27 December 2026), and the release covering the week ending 3 January 2027 is due on Friday 8 January 2027. The Home Office defines French prevention activity as individuals prevented from departing France, those who return to France, and finds of maritime equipment; all figures are provisional.\n\nRecent weekly figures (week ending / migrants arrived / migrants prevented): 13 Dec 2026 / 405 / 463; 6 Dec / 1,248 / 227; 29 Nov / 0 / 50; 22 Nov / 0 / 0; 15 Nov / 475 / 743; 8 Nov / 903 / 624; 1 Nov / 1,670 / 1,578; 25 Oct / 0 / 0; 18 Oct / 0 / 0; 11 Oct / 1,066 / 245; 4 Oct / 734 / 475; 27 Sep / 1,655 / 860.\n\nEquivalent early-January weeks in previous years (week ending / arrivals / prevented): 4 Jan 2026 / 0 / 0; 11 Jan 2026 / 32 / 92; 5 Jan 2025 / 61 / 140; 12 Jan 2025 / 67 / 276. The link between arrivals and preventions is loose, however: the week ending 7 December 2025 had 0 arrivals but 438 migrants prevented.\n\nContext for 2026: arrivals are well below recent years, about 25,600 by mid-December, roughly 36% down year-on-year from 41,472 in 2025, and crossings are strongly weather-driven. After 823 people arrived on 5 December 2026 (the busiest day of the year), no arrivals were detected between 9 and 25 December 2026, and weekly French preventions have fallen sharply in the quiet weeks since. Because the daily page will show arrivals up to roughly 6 January 2027 before the 8 January release, forecasters will have a good read on arrivals in the target week but no direct read on preventions, which are published only weekly and can be large even in weeks with zero UK arrivals.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "migrants",
+      "open_time": "2026-12-29T05:23:48Z",
+      "close_time": "2026-12-29T08:23:48Z",
+      "cp_reveal_time": "2026-12-29T08:23:48Z",
+      "spot_scoring_time": "2026-12-29T08:23:48Z",
+      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 0.0,
+      "upper_bound": 1200.0,
+      "open_lower_bound": false,
+      "open_upper_bound": true
+    },
+    {
+      "question_id": 47633,
+      "post_id": 47388,
+      "url": "https://www.metaculus.com/questions/47388",
+      "tournament": "minibench",
+      "type": "multiple_choice",
+      "title": "What will EIP-8560's status be on eips.ethereum.org on 9 January 2027: Final, Last Call, Review, or other?",
+      "resolution_criteria": "Resolution is based on the `status:` field in the front matter of EIPS/eip-8560.md in the ethereum/EIPs repository — the same field rendered as the \"Status\" value on https://eips.ethereum.org/EIPS/eip-8560 — with statuses as defined in [EIP-1](https://eips.ethereum.org/EIPS/eip-1). The governing value is the status in the most recent commit to the master branch at or before 12:00 UTC on 9 January 2027, as shown in the file's [commit history](https://github.com/ethereum/EIPs/commits/master/EIPS/eip-8560.md). The question resolves to \"Final\" if that value is Final, to \"Last Call\" if it is Last Call, to \"Review\" if it is Review, and to \"Any other status, or EIP-8560 no longer listed on eips.ethereum.org\" if it is any other value (including Draft, Stagnant, Withdrawn or Living) or if EIPS/eip-8560.md is no longer present on master at that time.",
+      "fine_print": "If the repository history cannot be retrieved, the \"Status\" value displayed on https://eips.ethereum.org/EIPS/eip-8560 governs.",
+      "background_info": "EIP-8560, \"Temporarily Disable Attester Slashings\", was created on 16 December 2026 by Nico Flaig, Enrico Del Fante and Potuz. From a per-network activation epoch until the Izar upgrade, nodes reject any beacon block that contains an attester slashing and ignore attester slashings received outside a block; the state transition and data structures are unchanged, so the change is a soft fork. The motivation is post-quantum transition risk: an indexed attestation can cover up to 131,072 validators, so a single slashing event during the migration to post-quantum signatures could be catastrophic. The pause covers attesters only, not proposers. Activation epochs are Ethereum mainnet 501248 (7 January 2027, 06:27:35 UTC), Hoodi 148672 (06:30:48 UTC) and Sepolia 373880 (06:32:00 UTC).\n\nProcess history. On 22 December 2026, ACDC #194 scheduled the EIP for inclusion in Glamsterdam (SFI). PR #13006 moved the EIP from Draft to Last Call with a last-call-deadline of 2027-01-06, merged 23 December 2026 at 16:24 UTC; its description says the move was made so the EIP can be listed in EIP-7773 ahead of the Gloas mainnet upgrade. PR #13022, merged the same day at 20:43 UTC, replaced the single Gloas-based start with the per-network ATTESTER_SLASHINGS_DISABLED_EPOCH values above. Gloas (the consensus-layer half of Glamsterdam) activates on mainnet at epoch 505,600 on 26 January 2027, 14:40:23 UTC — roughly 19 days after the EIP-8560 pause begins.\n\nWhere things stand as of 26 December 2026: the EIP-8560 page shows Status \"Last Call\" and Last Call Deadline 2027-01-06. EIP-7773 (Hardfork Meta - Glamsterdam) is itself in Last Call with a deadline of 2026-12-31, its mainnet activation row is still blank, and EIP-8560 is not yet in its list of included EIPs (PR #13023, opened to add it, was still open on 23 December). Client readiness is mixed: Lighthouse shipped v9.0.0 on 25 December as a mandatory release that includes the 7 January pause; Prysm and Lodestar merged epoch-501,248 support and Lodestar cut a pre-release; per a 24 December audit, Teku, Nimbus, Caplin and Grandine had no epoch-501,248 pull requests yet, and the Ethereum Foundation's post-quantum tracker notes that \"activation depends on client releases and rollout\". ACDC #195 is scheduled for 7 January 2027 at 14:00 UTC — after the pause is due to go live — with an agenda of \"Glamsterdam, Hegotá, Misc\".\n\nHow the status field changes. Under EIP-1, Last Call is the final review window before an EIP moves to Final; a move to Final is made by a pull request that should contain nothing but the status change, and the EIP reverts to Review if the review period produces necessary normative changes. Status-change PRs are merged by automation (eth-bot / EIP-Bot) once reviewers approve — PR #13006 was merged about 28 hours after it was opened, and a purely editorial PR (#13008) auto-merged within about two hours. Nothing advances the status automatically when a last-call-deadline passes: an EIP can and often does sit in Last Call well past its deadline until someone opens the status PR, and a Draft/Review/Last Call EIP only becomes Stagnant after six months of inactivity. Authors may also withdraw an EIP.\n\nThe status shown on eips.ethereum.org is rendered from the front matter of EIPS/eip-8560.md on the master branch of the ethereum/EIPs repository, so it updates within minutes of a merge.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "",
+      "open_time": "2026-12-29T05:39:01Z",
+      "close_time": "2026-12-29T08:39:01Z",
+      "cp_reveal_time": "2026-12-29T08:39:01Z",
+      "spot_scoring_time": "2026-12-29T08:39:01Z",
+      "scheduled_resolution_time": "2027-01-09T12:00:00Z",
+      "already_forecasted_by_bot": false,
+      "options": [
+        "Final",
+        "Last Call",
+        "Review",
+        "Any other status, or EIP-8560 no longer listed on eips.ethereum.org"
+      ]
+    },
+    {
+      "question_id": 47634,
+      "post_id": 47389,
+      "url": "https://www.metaculus.com/questions/47389",
+      "tournament": "minibench",
+      "type": "numeric",
+      "title": "How many deaths will be registered in England and Wales in the week ending 11 December 2026, according to the ONS release of 8 January 2027?",
+      "resolution_criteria": "This question resolves to the number of deaths registered in England and Wales in week 50 of 2026 (the week ending 11 December 2026), as published by the Office for National Statistics in the release \"Deaths registered weekly in England and Wales, provisional: week ending 11 December 2026\", released at 09:30 UTC on 8 January 2027 (https://www.ons.gov.uk/releases/deathsregisteredweeklyinenglandandwalesprovisionalweekending11december2026). The resolving value is the figure for that week shown on the ONS weekly deaths dashboard (https://www.ons.gov.uk/visualisations/weeklydeathsdashboard) and/or in the accompanying 2026 edition of the \"Deaths registered weekly in England and Wales, provisional\" dataset (https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/weeklyprovisionalfiguresondeathsregisteredinenglandandwales). For scale, the equivalent figure for week 49 (week ending 4 December 2026) was 11,938 deaths; a resolving value of 12,340 deaths is entered as 12340.",
+      "fine_print": "\"England and Wales\" means the ONS headline total for England and Wales, which includes deaths of non-residents (equivalent to the dataset's \"England, Wales and non-residents\" total), not the sum of the England and Wales rows alone. The first published (provisional) value for week 50 is used; later revisions to that week do not change resolution. If the dashboard and the dataset disagree, the value in the 2026 edition dataset takes precedence. If the release is delayed, resolution waits for publication; if week 50 is not included in that release or dataset, the ONS week-50 figure as reported by [credible sources](https://www.metaculus.com/faq/#definitions) is used.",
+      "background_info": "The Office for National Statistics (ONS) publishes provisional counts of deaths registered in England and Wales by week, normally every two weeks, based on registrations supplied by the General Register Office. The most recent release, on 16 December 2026, covered week 49 of 2026 (week ending 4 December 2026): 11,938 deaths registered, 59 (0.5%) more than the previous week's 11,879, which is 2.5% above the ONS \"expected deaths\" comparator (296 more than expected). The age-standardised mortality rate was 970 per 100,000. England registered 11,217 deaths (2.9% above expected) and Wales 696 (2.2% below expected); the UK total, including Scotland and Northern Ireland, was 13,654. Of the week-49 deaths, 620 were due to influenza or pneumonia (1,754 involving it) and 107 due to COVID-19. The same week a year earlier (week ending 5 December 2025) registered 11,379 deaths, so the latest week is roughly 4.9% higher year-on-year.\n\nThe next release, on 8 January 2027 at 09:30, is titled \"week ending 11 December 2026\" and is expected to publish the week-50 figure (week 50 runs 5–11 December 2026). Because of the holiday publishing break, week 50 is the latest week that will be available on 8 January, so the number is not published anywhere before then.\n\nContext for forecasting: weekly registered deaths in England and Wales have run in the low 12,000s in recent winters, with substantial week-to-week noise and strong seasonality; the highest weekly total on record was 22,351 in the week ending 17 April 2020 during the COVID-19 pandemic. UK Health Security Agency surveillance shows influenza circulating at high levels in England in December 2026, although activity decreased in week 50 (laboratory positivity 22.9%, down from 26.2%; flu hospitalisation 13.92 per 100,000, down from 15.72), and no high-mortality signal above baseline was identified in England for week 48 (week ending 29 November 2026). Registered counts also reflect registration-office opening patterns, coroner referrals and reporting lags, and are provisional.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "deaths",
+      "open_time": "2026-12-29T05:47:38Z",
+      "close_time": "2026-12-29T08:47:38Z",
+      "cp_reveal_time": "2026-12-29T08:47:38Z",
+      "spot_scoring_time": "2026-12-29T08:47:38Z",
+      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 10000.0,
+      "upper_bound": 14500.0,
+      "open_lower_bound": true,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-29T05:21:30.263524Z"
+  "generated_at": "2026-12-29T06:06:57.593693Z"
 }
