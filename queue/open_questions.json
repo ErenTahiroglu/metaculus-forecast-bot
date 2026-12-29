@@ -2,28 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47629,
-      "post_id": 47384,
-      "url": "https://www.metaculus.com/questions/47384",
-      "tournament": "minibench",
-      "type": "discrete",
-      "title": "How many sanitary summary proceedings (sumarios sanitarios) will SEREMI de Salud Metropolitana have opened over the Mapocho contingency as of January 8, 2027?",
-      "resolution_criteria": "This question resolves to the total number of distinct sumarios sanitarios opened by the SEREMI de Salud Metropolitana in connection with the contamination of the Estero San Francisco and Río Mapocho by discharges from the Los Bronces mine (the \"Mapocho contingency\"). The value is established from reports by the health authority — the SEREMI de Salud Metropolitana or the Ministerio de Salud (MINSAL) — published on or before January 8, 2027, 23:59 Chile summer time (UTC−3), whether in MINSAL's official press releases at https://www.minsal.cl/category/noticias, on the government's Reporte Mapocho page, or in statements by those authorities quoted in [credible sources](https://www.metaculus.com/faq/#definitions). Where such a report gives a cumulative total, the highest cumulative total reported by the cutoff is used; a sumario sanitario reported separately by the health authority that is not already reflected in that cumulative total is added, and each proceeding is counted once. Reports that conflate sumarios sanitarios with other proceedings (for example SMA cargos) are disregarded. For example, if the highest cumulative total reported by the cutoff is four sumarios sanitarios, the question resolves to 4. If no figure is reported through any of those channels on or before the cutoff, the count reported in [credible sources](https://www.metaculus.com/faq/#definitions) is used.",
-      "fine_print": "Only sumarios sanitarios count, and only those opened by the SEREMI de Salud Metropolitana. Proceedings of other bodies do not count, including the Superintendencia del Medio Ambiente (SMA) sanctioning procedure and the cargos it formulated on 17 December 2026, criminal complaints filed with the Fiscalía, and congressional or Contraloría proceedings; nor do sumarios sanitarios opened by other regions' SEREMIs. The count is cumulative and includes the three proceedings already opened on 26 November, 1 December and 19 December 2026. A sumario sanitario opened against any natural or legal person in connection with this contingency counts — including against produce growers, vendors or market operators over Mapocho-irrigated produce — not only those opened against Anglo American or Los Bronces.",
-      "background_info": "In late November 2026, discharges of acidic mining solutions from Anglo American's Los Bronces copper mine entered the Estero San Francisco, a tributary of the Río Mapocho upstream of Santiago, triggering an environmental and public-health emergency in the Región Metropolitana. Manganese concentrations in the river reached roughly 30 times the level potable-water plants can treat, peaking near 47.7 mg/L at one intake on 19 December; Aguas Andinas closed multiple intakes, while authorities repeatedly stressed that tap water in Lo Barnechea, Vitacura, Las Condes and the rest of the region met the norm. MINSAL declared an \"alerta sanitaria\" for the Región Metropolitana on 19 December 2026 (published in the Diario Oficial on 22 December), and the government declared an agricultural emergency the same day.\n\nA sumario sanitario is the administrative investigation that a regional health ministry secretariat (SEREMI de Salud) opens under Chile's Código Sanitario to establish sanitary infractions, determine responsibility and impose sanctions. The SEREMI de Salud Metropolitana (regional minister Pía Venegas) has opened three such proceedings over this contingency — on 26 November, 1 December and 19 December 2026 — all of them against Anglo American/Los Bronces. On 23 December 2026, Public Health Undersecretary Alejandra Pizarro confirmed the three and said \"no descartamos que puedan cursarse aún más\" (we do not rule out more being opened); MINSAL's press release of 22 December likewise states that \"ya se han cursado tres sumarios sanitarios relacionados con este hecho\", and the government's Reporte Mapocho platform lists \"Seremi de Salud ha cursado 3 sumarios sanitarios\" in its Fiscalización section (last updated 23 December 2026).\n\nSeparate regulatory tracks exist and are not sumarios sanitarios: on 17 December 2026 the Superintendencia del Medio Ambiente formulated two charges (cargos) against Anglo American — one classified \"gravísimo\" for late and incomplete reporting of the contingency and one \"grave\" for environmental damage — with the company's descargos due on 20 January 2027; the government has also announced criminal complaints.\n\nSeveral open developments could plausibly generate additional sumarios sanitarios before 8 January 2027: the lettuce contamination episode (MINSAL banned on 24 December the sale of lettuce irrigated with Mapocho water, then on 26 December narrowed the restriction to the single predio where a contaminated sample was detected), the Agriculture Ministry's verification of the preventive destruction of the affected María Pinto crop and certification for compensation, and the Agriculture Undersecretary's admission that the origin of lettuce sold at street markets cannot be traced. As of 26 December 2026 the count stands at 3.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "sumarios",
-      "open_time": "2026-12-29T03:22:20Z",
-      "close_time": "2026-12-29T06:22:20Z",
-      "cp_reveal_time": "2026-12-29T06:22:20Z",
-      "spot_scoring_time": "2026-12-29T06:22:20Z",
-      "scheduled_resolution_time": "2027-01-09T12:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 2.5,
-      "upper_bound": 15.5,
-      "open_lower_bound": false,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47630,
       "post_id": 47385,
       "url": "https://www.metaculus.com/questions/47385",
@@ -75,7 +53,7 @@
       "cp_reveal_time": "2026-12-29T08:23:48Z",
       "spot_scoring_time": "2026-12-29T08:23:48Z",
       "scheduled_resolution_time": "2027-01-08T12:00:00Z",
-      "already_forecasted_by_bot": false,
+      "already_forecasted_by_bot": true,
       "lower_bound": 0.0,
       "upper_bound": 1200.0,
       "open_lower_bound": false,
@@ -126,7 +104,30 @@
       "upper_bound": 14500.0,
       "open_lower_bound": true,
       "open_upper_bound": true
+    },
+    {
+      "question_id": 47635,
+      "post_id": 47390,
+      "url": "https://www.metaculus.com/questions/47390",
+      "tournament": "minibench",
+      "type": "multiple_choice",
+      "title": "Will MediaTek's Q4 2026 revenue land below, within, or above its NT$210.1–221.8bn guidance range?",
+      "resolution_criteria": "This question resolves using MediaTek's published unaudited consolidated monthly revenue (NT$ million) for October 2026 (NT$55,026m), November 2026 (NT$71,505m) and December 2026, as listed in the monthly revenue table on MediaTek's Financial Information page (https://www.mediatek.com/investor-relations/financial-information) or, if that table is not updated, in the December 2026 monthly sales press release announced on MediaTek's investor calendar (https://www.mediatek.com/investor-relations/ir-events). Add the three monthly figures to obtain Q4 2026 consolidated revenue, then compare the total with the Q4 2026 guidance range of NT$210.1bn to NT$221.8bn issued on 30 October 2026: select \"Below NT$210.1bn\" if the total is less than NT$210,100m, \"Within NT$210.1–221.8bn (inclusive)\" if the total is at least NT$210,100m and at most NT$221,800m, and \"Above NT$221.8bn\" if the total exceeds NT$221,800m. MediaTek's investor calendar schedules the December 2026 monthly sales announcement for 8 January 2027, 17:00–18:00 GMT+8, and the question resolves once that figure is published.",
+      "fine_print": "All figures are used as MediaTek publishes them (unaudited consolidated net sales in NT$ million, covering MediaTek and its consolidated subsidiaries). The question resolves on those monthly figures and does not wait for MediaTek's audited Q4 2026 financial statements or its full-year results conference, scheduled for late January 2027.",
+      "background_info": "MediaTek Inc. (TWSE: 2454) is Taiwan's largest fabless chip designer, best known for Dimensity smartphone SoCs, smart-edge platforms and power ICs. In 2026 it added a second growth engine: custom data-centre AI accelerator (ASIC) chips for a US hyperscaler, with first shipments beginning in September 2026. Management has said it is confident of roughly US$2.5bn of accelerator revenue in Q4 2026 (about NT$79bn at the guidance exchange rate) and sees the 2027 accelerator programme at the high end of a ~US$16bn range.\n\n2026 monthly consolidated revenue (NT$ million, unaudited): Jan 46,977; Feb 38,954; Mar 63,219; Apr 46,737; May 47,434; Jun 58,012; Jul 48,475; Aug 64,183; Sep 55,399; Oct 55,026; Nov 71,505. January–November totals NT$595,922m, up 9.40% year-on-year (2025 Jan–Nov: NT$544,700m; full-year 2025: NT$595,966m). November's NT$71,505m was an all-time single-month record — up 29.95% month-on-month and 52.48% year-on-year — surpassing the previous record of NT$64,183m set in August 2026, which MediaTek attributed to rapidly rising shipments of its data-centre AI accelerator.\n\nOn 30 October 2026, alongside Q3 2026 results (revenue NT$168,058m, +10.4% QoQ / +18.3% YoY and above its own guidance; gross margin 46.3%; EPS NT$17.50), MediaTek guided Q4 2026 consolidated revenue to NT$210.1bn–221.8bn at an assumed exchange rate of NT$31.7 per US dollar, i.e. +25% to +32% quarter-on-quarter and +40% to +48% year-on-year (Q4 2025 actual: NT$150,188m). Gross margin was guided to 45% ±1.5pp and the operating expense ratio to 26% ±2pp.\n\nBecause October and November together produced NT$126,531m, December 2026 must come in at NT$83,569m to reach the low end of guidance and no more than NT$95,269m to stay inside the range (midpoint: NT$89,419m). Relative to November's record, that implies +16.9% month-on-month at the low end and +33.2% at the high end, versus historical November-to-December moves of +1.4% (2023), −7.9% (2024) and +9.3% (2025) — although 2026's monthly pattern has already broken from history. Note also that guidance is struck at NT$31.7/US$, while the NT dollar averaged 31.99 in Q3 2026, so currency moves of a few percent shift NT$-reported revenue for a given US$ performance.\n\nPublished views differ sharply. Third Moment Research (22 December 2026) put 70% on Q4 revenue being at or above the NT$210.1bn low end, observing that December needs \"17% more than November\". Bernstein (10 December 2026) estimated that meeting Q4 consensus required roughly US$3bn (~NT$99bn) of December revenue and argued MediaTek \"could meet or exceed\" expectations, reading November's unusual intra-quarter revenue distribution as evidence that volume TPU v8t shipments had begun. Historically the company has met or beaten its quarterly ranges: it landed at the top of its Q4 2025 guidance (NT$150.19bn) and came in above its Q3 2026 range.\n\nMediaTek publishes monthly sales around the 8th–10th of the following month; the December 2026 release is scheduled for 8 January 2027 at 17:00–18:00 GMT+8 (09:00–10:00 UTC). The audited Q4/full-year results conference follows in late January 2027, outside this question's window, so the December monthly figure is the decisive data point.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 4, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "",
+      "open_time": "2026-12-29T06:07:44Z",
+      "close_time": "2026-12-29T09:07:44Z",
+      "cp_reveal_time": "2026-12-29T09:07:44Z",
+      "spot_scoring_time": "2026-12-29T09:07:44Z",
+      "scheduled_resolution_time": "2027-01-08T12:00:00Z",
+      "already_forecasted_by_bot": false,
+      "options": [
+        "Below NT$210.1bn",
+        "Within NT$210.1–221.8bn (inclusive)",
+        "Above NT$221.8bn"
+      ]
     }
   ],
-  "generated_at": "2026-12-29T06:06:57.593693Z"
+  "generated_at": "2026-12-29T06:54:14.802134Z"
 }
