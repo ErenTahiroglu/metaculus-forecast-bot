@@ -2,33 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47627,
-      "post_id": 47382,
-      "url": "https://www.metaculus.com/questions/47382",
-      "tournament": "minibench",
-      "type": "multiple_choice",
-      "title": "Which nation will win the women's World Cup downhill in Val di Fassa on 9 January 2027?",
-      "resolution_criteria": "This question resolves based on the official FIS results for the Audi FIS Ski World Cup women's downhill at Val di Fassa (La VolatA course, Passo San Pellegrino, Italy) scheduled for 9 January 2027 at 11:30 CET, published at https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=131658. The option matching the national ski association of the first-placed athlete in that classification resolves Yes, and all other options resolve No. If the race is not held and completed at Val di Fassa on 9 January 2027 — for example because it is cancelled, postponed to a later date, or moved to another venue — the question resolves as Annulled. If the FIS results page is unavailable, the official classification as reported by [credible sources](https://www.metaculus.com/faq/#definitions) will be used.",
-      "fine_print": "\"Nation\" means the three-letter national ski association (NSA) code shown for the winning athlete in the official FIS results (e.g. AUT, ITA, SUI), regardless of dual citizenship or birthplace. If two or more athletes from different nations are classified first in a tie, the question resolves to the nation of the athlete with the lower bib number. Resolution uses the official classification as published on the FIS results page once the race is complete.",
-      "background_info": "The women's Audi FIS Ski World Cup returns to Val di Fassa on the weekend of 9–10 January 2027, with a downhill on Saturday 9 January (start 11:30 CET) and a super-G on Sunday 10 January, both on the La VolatA course at Passo San Pellegrino in the San Pellegrino Ski Area (Trentino, Italy). FIS lists two downhill training runs on 7 and 8 January; the technical delegate is Stefanie Wild (GER). La VolatA starts at about 2,510 m on the Col Margherita face and drops roughly 600–630 m over ~2,500 m, with an average gradient of 28.4% and pitches up to 47%; its northern exposure keeps the snow compact and grippy. The course was closed to the public from 27 December for preparation, the snowmaking system was upgraded, and the start was raised with jumps made less aggressive for early-January snow. Snow cover in the Dolomites is currently good after a Christmas storm brought 10–20 cm of new snow.\n\nThis is the third of nine scheduled women's downhills in 2026-27. The first two were held at Beaver Creek on 11 and 12 December 2026 and were both won by Cornelia Hütter (AUT): on 11 December ahead of Allison Mollin (USA) and Ester Ledecká (CZE), and on 12 December ahead of Ledecká and Sofia Goggia (ITA). Downhill standings after two races: Hütter 200, Ledecká 140, Goggia 110, Laura Pirovano (ITA) 85, Mollin 80, Ariane Rädler (AUT) 76, Isabella Wright (USA) 64, Jacqueline Wiles (USA) 62, Corinne Suter (SUI) 60, Ricarda Haaser (AUT) 59, Kira Weidle-Winkelmann (GER) 55, Marta Bassino (ITA) 54, Emma Aicher (GER) 50, Nicol Delago (ITA) 35. In the super-G races since then, Goggia won at Beaver Creek on 13 December (ahead of Bassino) and finished third at St. Moritz on 18 December, where she leads the super-G standings.\n\nVal di Fassa staged women's World Cup speed races in March 2026: Pirovano won both downhills by one hundredth of a second (ahead of Aicher, then Hütter), which launched her to the 2025-26 downhill crystal globe, and Elena Curtoni won the super-G. The 2024 edition was cancelled for weather reasons, and the venue's World Cup debut was in 2021.\n\nThe field is thinner than in recent seasons. Federica Brignone (ITA) retired on 25 November 2026 because of ongoing pain from the leg injury sustained in April 2025; Lara Gut-Behrami (SUI) has retired; and Lindsey Vonn (USA) is still recovering from November 2026 ACL surgery and has not returned to competition. Mikaela Shiffrin (USA) has started super-Gs but is not a downhill regular. That leaves Hütter, who has won both downhills so far and has a deep Austrian team behind her (Rädler, Haaser, Stephanie Venier, Mirjam Puchner, Nina Ortlieb), as the leading force, with an in-form Italian speed squad on home snow: Goggia (three straight World Cup podiums in December), Pirovano (defending downhill globe winner and winner of both Val di Fassa downhills last March), Bassino, Curtoni and the Delago sisters. Ledecká, Mollin, Suter, Aicher and Weidle-Winkelmann are the other realistic podium threats.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-29T02:13:31Z",
-      "close_time": "2026-12-29T05:13:31Z",
-      "cp_reveal_time": "2026-12-29T05:13:31Z",
-      "spot_scoring_time": "2026-12-29T05:13:31Z",
-      "scheduled_resolution_time": "2027-01-09T15:00:00Z",
-      "already_forecasted_by_bot": false,
-      "options": [
-        "Austria",
-        "Italy",
-        "Switzerland",
-        "United States",
-        "Germany",
-        "Czechia",
-        "Any other nation"
-      ]
-    },
-    {
       "question_id": 47628,
       "post_id": 47383,
       "url": "https://www.metaculus.com/questions/47383",
@@ -105,5 +78,5 @@
       "already_forecasted_by_bot": false
     }
   ],
-  "generated_at": "2026-12-29T04:34:12.451132Z"
+  "generated_at": "2026-12-29T05:21:30.263524Z"
 }
