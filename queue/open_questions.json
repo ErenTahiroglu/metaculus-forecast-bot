@@ -2,53 +2,6 @@
   "schema_version": 1,
   "questions": [
     {
-      "question_id": 47622,
-      "post_id": 47377,
-      "url": "https://www.metaculus.com/questions/47377",
-      "tournament": "minibench",
-      "type": "multiple_choice",
-      "title": "Which range will managed-money net positioning in NYMEX WTI crude oil futures fall into in the CFTC Commitments of Traders report released January 8, 2027?",
-      "resolution_criteria": "This question resolves using the Managed Money net position for the NYMEX WTI crude oil futures contract in the CFTC's Disaggregated Futures-Only Commitments of Traders report released on January 8, 2027 at 3:30 p.m. ET (covering positions as of January 6, 2027), published at https://www.cftc.gov/dea/futures/petroleum_lf.htm. The net position is the Managed Money long figure minus the Managed Money short figure for the market named \"WTI-PHYSICAL\" (New York Mercantile Exchange); for example, 150,200 long and 140,520 short resolves as +9,680. The question resolves to whichever option's range contains that net value. If the report covering positions as of January 6, 2027 is not released on January 8, 2027, the question resolves on that report whenever it is published.",
-      "fine_print": "The relevant series is futures only; the Futures-and-Options Combined report is not used, even though its Managed Money net figure for the same contract differs materially from the futures-only figure. Spread positions are not part of the net position. \"WTI-PHYSICAL\" on NYMEX (CFTC contract market code 067651) is the contract in question; other crude oil contracts listed on the same page, such as the separate \"CRUDE OIL, LIGHT SWEET-WTI\" market on a different exchange, are not used. If the current-report page has already been replaced by a later report when the question is resolved, the report covering positions as of January 6, 2027 in the CFTC's Historical Viewable archive (https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalViewable/index.htm) will be used.",
-      "background_info": "The Commitments of Traders (COT) report, published by the U.S. Commodity Futures Trading Commission (CFTC), breaks down reportable open interest by trader category. In the Disaggregated report, the \"Managed Money\" category captures hedge funds, commodity trading advisors and commodity pool operators - the speculative group whose positioning is most sensitive to price trends. \"Net position\" is long minus short, so a negative net means the group is net short.\n\nOn December 14, 2026 the CFTC announced that from December 16, 2026 COT reports are published twice a week instead of weekly: positions recorded on a Monday are published the following Wednesday, and positions recorded on a Wednesday are published the following Friday, both at 3:30 p.m. ET. Report latency fell from three days to two (CFTC Release 9336-26; schedule at https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm). The January 2027 publication dates are January 4 (delayed by the New Year's Day holiday), 6, 8, 13, 15, 20, 22, 27 and 29. Consequently the report released Friday, January 8, 2027 covers positions as of Wednesday, January 6, 2027, while the preceding report, released Wednesday, January 6, 2027, covers positions as of Monday, January 4, 2027.\n\nCurrent state as of December 26, 2026: in the report dated December 21, 2026 (released December 23), Managed Money in NYMEX WTI crude (\"WTI-PHYSICAL\", contract market code 067651) held 150,200 long against 140,520 short, a net long of +9,680 contracts, up +10,325 from the December 16 report, which showed -645. Recent reports: December 14 -7,675, December 8 -5,920, December 1 +11,962, November 24 +11,914. Open interest was 1,826,935 contracts. Positioning has collapsed from the 52-week high of +106,279 (September 15, 2026) and sits near the bottom of its three-year range (3-year COT index roughly 16/100). In the same report, producers/merchants/processors/users were net +393,212 and swap dealers net -434,050.\n\nMarket context: WTI crude settled at $80.93/bbl on December 24, 2026 (Brent $90.80), with WTI up roughly 40% year-to-date. Prices fell more than 3% on December 23 as President Trump ruled out immediate military action against Iran and U.S. commercial crude stocks rose unexpectedly by 828,000 barrels to 423.3 million; Middle East supply risk remains live (Hormuz shipping attacks, Houthi claims against Saudi energy infrastructure). NYMEX was closed on December 25.\n\nBecause the target report is only a two-trading-day update on the January 4 report published two days earlier, the decisive unknown is narrow: the net flow of January 5-6, driven by price action, headlines, and short-covering or fresh selling, layered on a level that has swung between roughly -8,000 and +12,000 contracts over the past month. Note that some data vendors quote a futures-and-options combined managed-money figure that is materially different from the futures-only figure used here.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "",
-      "open_time": "2026-12-28T21:59:17Z",
-      "close_time": "2026-12-29T00:59:17Z",
-      "cp_reveal_time": "2026-12-29T00:59:17Z",
-      "spot_scoring_time": "2026-12-29T00:59:17Z",
-      "scheduled_resolution_time": "2027-01-08T20:30:00Z",
-      "already_forecasted_by_bot": true,
-      "options": [
-        "Net short by more than 15,000 contracts (net below -15,000)",
-        "Net short by 15,000 contracts or less (net from -15,000 to under 0)",
-        "Zero or net long by under 15,000 contracts (net from 0 to under +15,000)",
-        "Net long by 15,000 to under 30,000 contracts (net from +15,000 to under +30,000)",
-        "Net long by 30,000 contracts or more (net at or above +30,000)"
-      ]
-    },
-    {
-      "question_id": 47623,
-      "post_id": 47378,
-      "url": "https://www.metaculus.com/questions/47378",
-      "tournament": "minibench",
-      "type": "numeric",
-      "title": "What will Stable's total DeFi TVL be on January 7, 2027, according to DefiLlama?",
-      "resolution_criteria": "This question resolves from DefiLlama's historical chain-TVL series for the Stable chain, published as JSON at https://api.llama.fi/v2/historicalChainTvl/Stable and charted at https://defillama.com/chain/stable. The resolved value is the `tvl` field, in US dollars, of the record whose `date` field corresponds to 2027-01-07T00:00:00Z (epoch seconds 1799280000), as that record stands once January 7, 2027 has ended (i.e. read on or after 2027-01-08T00:00:00Z) — for example, a record of {\"date\": 1799280000, \"tvl\": 409567926} resolves as 409,567,926. If that record is not yet published when the question is checked, resolution waits until it appears. If that record is never published, the January 7, 2027 data point on the TVL chart at https://defillama.com/chain/stable is used; if no DefiLlama TVL figure for that date exists at all, the question is annulled.",
-      "fine_print": "Only the daily historical record counts; the live intraday \"Total Value Locked in DeFi\" number displayed on the chain page is not used. \"Stable\" means the chain DefiLlama lists at https://defillama.com/chain/stable (StableChain, the USD₮-native Layer 1); TVL figures from other trackers (e.g. ChainTVL, Vylos, DigitalChartist) or for other chains are not used. DefiLlama's own methodology for what counts toward chain DeFi TVL is taken as given. If DefiLlama revises the January 7, 2027 record after it is first published, the value shown on the date the question is resolved applies.",
-      "background_info": "Stable (branded StableChain) is a USD₮-native Layer 1 built for stablecoin payments, with transactions settling in USD₮ and gas paid in USD₮. Its site lists Bitfinex, Tether, Franklin Templeton, PayPal Ventures, BTSE and KuCoin among backers/partners, and DefiLlama records a $28m seed round dated July 31, 2025. Its governance/staking token, STABLE, has a fixed 100 billion supply.\n\nDefiLlama began tracking DeFi TVL on the chain on December 8, 2025, at $14; the chain ended 2025 at about $33k. Growth through late 2026 was explosive: roughly $93m on November 22, $322.5m on December 14, and a then-record $381m on December 18. The chain had $375.5m on December 21, $408.95m on December 24, and $409.57m on December 26, 2026 — the most recent DefiLlama reading, up about 1% over 24 hours and good for roughly 15th place among tracked chains. Third-party mirrors of DefiLlama (ChainTVL, Vylos, DigitalChartist) show the same trajectory with small lags.\n\nThe composition is extremely concentrated. DefiLlama's protocol table for the chain shows Morpho Blue at about $408m of the $409.57m chain total — roughly 99.6% — with Galaxy Curation ($166.49m), Concrete ($68.78m), Gauntlet ($17.79m) and Stable Swap ($1.98m) as the next listings; these protocol-level figures overlap and do not sum to the chain total. Galaxy Digital curates more than $145m of PYUSD-denominated lending deposits on the chain, in a vault reported to use ether.fi's weETH as collateral. December 2026 coverage repeatedly noted that a single lending market accounted for about 99% of the chain's locked value (e.g. $373.3m of $375.5m on December 21).\n\nThat TVL is not payments activity, and it diverges from on-chain dollar balances. DefiLlama puts stablecoin market cap on the chain at $45.88m (about 11% of TVL), 65.8% of it PYUSD, and stablecoin supply actually fell 24.6% in the week to December 21 (PYUSD -$14.7m) while TVL rose. 24-hour DEX volume is a few thousand dollars ($2,314 on December 26). STABLE trades near $0.013, with a market cap of about $229m and FDV of about $1.27bn, far below its earlier peak.\n\nThe upshot for this question is that the figure is volatile in both directions and can move by tens of percent within days — it rose about 27% between December 14 and December 26 — while a single curator's or depositor's decision could remove a large share of it quickly. DefiLlama's historical series carries one record per UTC day, and the record for the current date updates with the live figure until that day ends; this question reads the record dated January 7, 2027 (00:00 UTC), which is frozen once that day is over, i.e. from 2027-01-08T00:00:00Z.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 4, \"resolvability\": 4, \"passes\": true}}}`",
-      "unit": "$",
-      "open_time": "2026-12-28T22:08:25Z",
-      "close_time": "2026-12-29T01:08:25Z",
-      "cp_reveal_time": "2026-12-29T01:08:25Z",
-      "spot_scoring_time": "2026-12-29T01:08:25Z",
-      "scheduled_resolution_time": "2027-01-08T06:00:00Z",
-      "already_forecasted_by_bot": true,
-      "lower_bound": 150000000.0,
-      "upper_bound": 800000000.0,
-      "open_lower_bound": true,
-      "open_upper_bound": true
-    },
-    {
       "question_id": 47624,
       "post_id": 47379,
       "url": "https://www.metaculus.com/questions/47379",
@@ -86,8 +39,30 @@
       "cp_reveal_time": "2026-12-29T03:40:51Z",
       "spot_scoring_time": "2026-12-29T03:40:51Z",
       "scheduled_resolution_time": "2027-01-08T18:00:00Z",
-      "already_forecasted_by_bot": false
+      "already_forecasted_by_bot": true
+    },
+    {
+      "question_id": 47626,
+      "post_id": 47381,
+      "url": "https://www.metaculus.com/questions/47381",
+      "tournament": "minibench",
+      "type": "discrete",
+      "title": "What will the U.S. oil-directed rig count be in the Baker Hughes weekly rig count release on Friday, January 8, 2027?",
+      "resolution_criteria": "This question resolves to the U.S. oil-directed rig count — the \"Oil\" figure in Baker Hughes' U.S. weekly rotary rig count — reported in the first Baker Hughes weekly rig count release published after December 30, 2026, which is scheduled for Friday, January 8, 2027. The primary source is the current North America Rig Count report linked from https://bakerhughesrigcount.gcs-web.com/na-rig-count; if that report is unavailable, the same figure as reported by [credible sources](https://www.metaculus.com/faq/#definitions) will be used. The answer is the integer rig count as first published in that release; for example, a reported oil-directed count of 481 resolves as 481.",
+      "fine_print": "The question concerns only the oil-directed U.S. count (\"Oil\"), not the total U.S. count, the gas-directed or miscellaneous counts, or the Canadian and international figures. Any later revision by Baker Hughes to that week's figure does not change the resolution.",
+      "background_info": "Baker Hughes has published a weekly U.S. rotary rig count since 1944 (and a Canadian count alongside it); the U.S. total is broken down into oil-directed, gas-directed and miscellaneous rigs. Releases normally appear on Fridays at about 1:00 p.m. ET, with data reflecting that week's count. Holiday scheduling has shifted recent releases: the Christmas-week count was published Wednesday, December 23, 2026, and the New Year-week count is scheduled for Wednesday, December 30, 2026 (in place of Friday, January 1, 2027); the following weekly release is scheduled for Friday, January 8, 2027.\n\nStatus as of the December 23, 2026 release: U.S. total 614 rigs (+2 week over week, +69 year over year), of which oil-directed 477 (+1), gas-directed 127 (+1) and miscellaneous 9-10. Recent oil-directed prints: 470 (week of Nov 25), 470 (Dec 4), 472 (Dec 11), 476 (Dec 18), 477 (Dec 23) — a gradual uptrend, with the oil count roughly 71 rigs above its level a year earlier (~406 in December 2025). The total U.S. count is at its highest level since April 2024, with the Permian (280 rigs) leading. The 2026 year-to-date average for the total U.S. count is about 573 versus 562 in 2025. Typical week-to-week moves in the oil-directed count are in the low single digits, though moves of 10+ rigs have occurred.\n\nContext for the near-term path: crude prices are high by recent standards — Brent around $90/bbl and WTI around $80/bbl in late December 2026, with 2026 set to be an up year of at least 40% — partly on Middle East/Iran risk. The EIA's December 2026 Short-Term Energy Outlook expects Brent to average about $96/bbl in 2026 but about $85/bbl in 2027, with WTI near $87 in 2026 and $79 in 2027, alongside a projected global inventory build and rising U.S. crude output (about 13.9 million b/d in 2026 to 14.3 million b/d in 2027). Rig counts respond to price and operator budgets with a lag of weeks to months, so near-term momentum, holiday/weather disruptions and Permian activity are the main week-to-week drivers. Notably, Primary Vision's frac spread count has fallen for four consecutive weeks (to 174 as of late December), a sign of softening completion activity even as rigs edge higher.\n\n`{\"format\": \"llm_question\", \"info\": {\"sdk_version\": \"0.9.0\", \"rating\": {\"quality\": 3, \"ambiguity\": 3, \"resolvability\": 4, \"passes\": true}}}`",
+      "unit": "rigs",
+      "open_time": "2026-12-29T00:58:48Z",
+      "close_time": "2026-12-29T03:58:48Z",
+      "cp_reveal_time": "2026-12-29T03:58:48Z",
+      "spot_scoring_time": "2026-12-29T03:58:48Z",
+      "scheduled_resolution_time": "2027-01-09T00:00:00Z",
+      "already_forecasted_by_bot": false,
+      "lower_bound": 454.5,
+      "upper_bound": 500.5,
+      "open_lower_bound": true,
+      "open_upper_bound": true
     }
   ],
-  "generated_at": "2026-12-29T00:45:07.113048Z"
+  "generated_at": "2026-12-29T01:11:58.260783Z"
 }
