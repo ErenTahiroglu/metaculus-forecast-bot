@@ -1,24 +1,5 @@
 {
   "schema_version": 1,
-  "questions": [
-    {
-      "question_id": 47507,
-      "post_id": 47261,
-      "url": "https://www.metaculus.com/questions/47261",
-      "tournament": "seasonal",
-      "type": "binary",
-      "title": "Will the Ram brand outsell the Jeep brand in the US in Q4 2026 (October–December), according to Stellantis?",
-      "resolution_criteria": "This question resolves Yes if Stellantis reports more US sales for RAM BRAND than for JEEP BRAND in the fourth quarter of 2026. Use the current-year Q4 column in the sales summary accompanying its first [US sales report](https://www.prnewswire.com/news/STELLANTIS/) for October–December 2026. A tie or a higher Jeep total resolves No.",
-      "fine_print": "Use the US brand totals exactly as Stellantis groups them. Exclude year-to-date figures, retail-only figures, shipments and non-US sales. If the report is inaccessible, use [credible sources](https://www.metaculus.com/faq/#definitions) reproducing those totals. Wait for a delayed report and ignore later revisions.",
-      "background_info": "In [Q4 2025](https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/attachments/FCAUS_2025_FY_Salesht2l2lr0to4ifflqee1b89lie7.pdf), Jeep led Ram 143,428 to 123,969. In [Q3 2026](https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/attachments/Sept_2026_US_Market_Press_Releasel9qhd0imgt5l6nmqkjh64vj4i.pdf), Ram led Jeep 134,072 to 128,542. Stellantis usually releases fourth-quarter US sales in early January.\nRam vs. Jeep in recent quarters (US sales, per Stellantis releases):\n- Q4 2025: Jeep 143,428 (+4% YoY) vs. Ram 123,969 (−4%; ProMaster van 12,295, down 51%). Full-year 2025: Jeep 593,401, Ram 431,670.\n- Q1 2026: Ram 112,160 (+20.1%). Q2 2026: Ram 123,147 (+11.3%).\n- Q3 2026: Ram 134,072 (+29.3%) vs. Jeep 128,542 (−19.9%) — the first quarter in 2026 that Ram outsold Jeep. Year-to-date through September: Jeep 413,793 (−8%), Ram 369,379 (+20%). Jeep's Q3 decline was driven mainly by Compass (−61.5%, partly due to planned production shutdowns) and Grand Cherokee (−30.3%); Wrangler rose 5.4%. Ram's light-duty pickups rose 73% in Q3 (https://www.goodcarbadcar.net/stellantis-sales-q3-2026-ram-up-jeep-down/).\n\nRecent context: Stellantis' Q3 financials cited Jeep shipments down about 60,000 units YoY due to planned downtime, while Ram rose ~17,000. Ram's revived Hemi V-8 and new trims have driven growth; the Ram 1500 \"Rumble Bee\" launched in December 2026 and reportedly sold out its initial allocation in hours. Jeep's refreshed Grand Cherokee, Wrangler and Gladiator are not due until the second half of 2027. Inventory is heavy at both brands: Cox Automotive's November 2026 report put Jeep at 180 days' supply and Ram at 162 (industry 92) (https://www.coxautoinc.com/insights/november-2026-new-vehicle-inventory). In December 2026 Stellantis launched a year-end \"Retail Confidence Program\" incentivizing dealers to take Ram pickups and Jeep Wranglers, and Jeep historically has a seasonally strong Q4 (Q4 2025 was its best quarter of 2025). In November 2026 Tim Kuniskis was given responsibility for US sales and the dealer network.\n\n`{\"format\": \"bot_tournament_question\", \"info\": {\"hash_id\": \"0667090398ae47d2\", \"sheet_id\": \"222\"}}`",
-      "unit": "",
-      "open_time": "2026-12-30T09:00:00Z",
-      "close_time": "2026-12-30T12:00:00Z",
-      "cp_reveal_time": "2026-12-30T12:00:00Z",
-      "spot_scoring_time": "2026-12-30T12:00:00Z",
-      "scheduled_resolution_time": "2027-01-08T00:00:00Z",
-      "already_forecasted_by_bot": true
-    }
-  ],
-  "generated_at": "2026-12-30T10:11:16.984136Z"
+  "questions": [],
+  "generated_at": "2026-12-30T12:06:23.654891Z"
 }
